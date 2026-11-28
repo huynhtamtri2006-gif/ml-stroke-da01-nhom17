@@ -1,4 +1,4 @@
-"""Tiền xử lý từng bước: điền BMI và mã hóa; chưa chuẩn hóa."""
+"""Tiền xử lý từng bước: điền BMI, one-hot và chuẩn hóa từ train."""
 
 import numpy as np
 import pandas as pd
@@ -108,6 +108,99 @@ class MaHoaDacTrung:
         )
 
 
+class ChuanHoaCotSo:
+    """Chuẩn hóa 3 biến liên tục, giữ nguyên nhị phân và one-hot.
+
+    z = (x - mean_train) / std_train; dùng std tổng thể (ddof=0).
+    Cột hằng trên train dùng mẫu số 1 để không chia cho 0.
+    """
+
+    COT_CHUAN_HOA = ["age", "avg_glucose_level", "bmi"]
+
+    def __init__(self):
+        self.mean_ = None
+        self.scale_ = None
+        self.feature_names_ = None
+
+    @staticmethod
+    def _kiem_tra(X):
+        cot_can_co = MaHoaDacTrung.COT_SO + [
+            f"{cot}_{muc}" for cot, cac_muc in MaHoaDacTrung.MUC_PHAN_LOAI.items()
+            for muc in cac_muc
+        ]
+        if (not isinstance(X, pd.DataFrame) or not X.columns.is_unique
+                or set(X.columns) != set(cot_can_co)):
+            raise ValueError("Cần bảng 21 cột sau điền BMI và one-hot.")
+        so = X.apply(pd.to_numeric, errors="raise").astype(float)
+        if not np.isfinite(so.to_numpy()).all():
+            raise ValueError("Đầu vào chuẩn hóa không được chứa NaN hoặc vô cực.")
+        return so
+
+    def fit(self, X_train):
+        self.mean_ = self.scale_ = self.feature_names_ = None
+        X_train = self._kiem_tra(X_train)
+        if X_train.empty:
+            raise ValueError("Không thể học chuẩn hóa từ train rỗng.")
+        so = X_train[self.COT_CHUAN_HOA]
+        self.mean_ = so.mean()
+        self.scale_ = so.std(ddof=0).replace(0.0, 1.0)
+        self.feature_names_ = X_train.columns.tolist()
+        return self
+
+    def transform(self, X):
+        if self.mean_ is None:
+            raise RuntimeError("Cần fit chuẩn hóa trên train trước khi transform.")
+        ket_qua = self._kiem_tra(X).loc[:, self.feature_names_].copy()
+        ket_qua[self.COT_CHUAN_HOA] = (
+            ket_qua[self.COT_CHUAN_HOA] - self.mean_
+        ) / self.scale_
+        return ket_qua
+
+
+class BoTienXuLy:
+    """Ghép điền BMI trung vị -> one-hot -> chuẩn hóa 3 biến liên tục.
+
+    Đầu vào: 10 đặc trưng gốc, không có id/stroke.
+    Đầu ra: DataFrame 21 cột số với thứ tự cố định.
+    Đây là cấu hình trung vị ban đầu, chưa bao gồm các phương án BMI khác.
+    """
+
+    def __init__(self):
+        self.bmi_ = None
+        self.ma_hoa_ = None
+        self.chuan_hoa_ = None
+        self.feature_names_ = None
+
+    @staticmethod
+    def _kiem_tra_dau_vao(X):
+        if (not isinstance(X, pd.DataFrame) or not X.columns.is_unique
+                or set(X.columns) != set(DAC_TRUNG)):
+            raise ValueError("Cần đúng 10 đặc trưng gốc, không chứa id hoặc stroke.")
+
+    def fit(self, X_train):
+        """Học đủ ba bước từ train; không dùng nhãn y hoặc validation/test."""
+        self.bmi_ = self.ma_hoa_ = self.chuan_hoa_ = self.feature_names_ = None
+        self._kiem_tra_dau_vao(X_train)
+        # Dùng biến cục bộ: chỉ công bố bộ đã fit nếu cả ba bước thành công.
+        bmi = DienKhuyetBMI().fit(X_train)
+        X_bmi = bmi.transform(X_train)
+        ma_hoa = MaHoaDacTrung().fit(X_bmi)
+        X_so = ma_hoa.transform(X_bmi)
+        chuan_hoa = ChuanHoaCotSo().fit(X_so)
+        self.bmi_, self.ma_hoa_, self.chuan_hoa_ = bmi, ma_hoa, chuan_hoa
+        self.feature_names_ = chuan_hoa.feature_names_.copy()
+        return self
+
+    def transform(self, X):
+        """Dùng lại các bước đã học, không gọi fit và không sửa bảng đầu vào."""
+        if self.chuan_hoa_ is None:
+            raise RuntimeError("Cần fit bộ tiền xử lý trên train trước khi transform.")
+        self._kiem_tra_dau_vao(X)
+        X_bmi = self.bmi_.transform(X)
+        X_so = self.ma_hoa_.transform(X_bmi)
+        return self.chuan_hoa_.transform(X_so)
+
+
 if __name__ == "__main__":
     # Ví dụ nhỏ để hiểu nguyên lý; không phải dữ liệu hay kết quả thực nghiệm.
     train = pd.DataFrame({"bmi": [20.0, 30.0, None]})
@@ -133,3 +226,29 @@ if __name__ == "__main__":
     print("Số cột sau mã hóa:", Z.shape[1])
     print("gender_Other:", Z["gender_Other"].iloc[0])
     print("smoking_status_Unknown:", Z["smoking_status_Unknown"].iloc[0])
+    print("\nVÍ DỤ CHUẨN HÓA, không phải CSV Stroke.")
+    train_chuan_hoa = pd.concat([mau_train, mau_train], ignore_index=True)
+    train_chuan_hoa["age"] = [20.0, 40.0]
+    encoder_demo = MaHoaDacTrung().fit(train_chuan_hoa)
+    train_so = encoder_demo.transform(train_chuan_hoa)
+    scaler_demo = ChuanHoaCotSo().fit(train_so)
+    validation_demo = mau_validation.copy()
+    validation_demo["age"] = 100.0
+    print("Tuổi train trước chuẩn hóa:", train_chuan_hoa["age"].tolist())
+    print("Mean tuổi từ train:", scaler_demo.mean_["age"])
+    print("Std tuổi từ train:", scaler_demo.scale_["age"])
+    print("Tuổi train sau chuẩn hóa:", scaler_demo.transform(train_so)["age"].tolist())
+    print("Tuổi validation 100 sau chuẩn hóa:",
+          scaler_demo.transform(encoder_demo.transform(validation_demo))["age"].iloc[0])
+    print("\nVÍ DỤ BỘ TIỀN XỬ LÝ GHÉP, không phải CSV Stroke.")
+    train_ghep = train_chuan_hoa.copy()
+    train_ghep.loc[1, "bmi"] = np.nan
+    validation_ghep = validation_demo.copy()
+    validation_ghep["bmi"] = np.nan
+    bo_xu_ly = BoTienXuLy().fit(train_ghep)
+    print("Kích thước train sau xử lý:", bo_xu_ly.transform(train_ghep).shape)
+    print("Kích thước validation sau xử lý:", bo_xu_ly.transform(validation_ghep).shape)
+    print("Trung vị BMI đã học:", bo_xu_ly.bmi_.trung_vi_)
+    print("Cùng thứ tự cột:",
+          bo_xu_ly.transform(train_ghep).columns.equals(
+              bo_xu_ly.transform(validation_ghep).columns))
