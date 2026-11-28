@@ -12,14 +12,17 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.model_selection import train_test_split
+from pandas.testing import assert_frame_equal
 
 from data.chia_du_lieu import FILE_CHIA, SEED, TY_LE_TEST
 from data.nap import DUONG_DAN_CSV, nap_du_lieu
 from data.tien_xu_ly import BoTienXuLy
+from data.luu_tien_xu_ly import luu_bo_tien_xu_ly, nap_bo_tien_xu_ly
 
 
 BAO_CAO = (Path(__file__).resolve().parents[1] / "results" / "preprocessing"
            / "kiem_tra_tien_xu_ly.json")
+HIEN_VAT = Path(__file__).resolve().parent / "processed" / "bo_tien_xu_ly_demo.joblib"
 
 
 def kiem_tra_ban_chia(manifest, n_rows, source_sha256):
@@ -41,7 +44,7 @@ def kiem_tra_ban_chia(manifest, n_rows, source_sha256):
         raise ValueError("Bản chia không đúng giao thức holdout 80/20 phân tầng.")
 
 
-def thu_tien_xu_ly(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
+def thu_tien_xu_ly(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA, file_hien_vat=None):
     duong_dan, file_chia = Path(duong_dan), Path(file_chia)
     source_sha256 = hashlib.sha256(duong_dan.read_bytes()).hexdigest()
     X, y = nap_du_lieu(duong_dan)
@@ -73,7 +76,7 @@ def thu_tien_xu_ly(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
             or not np.isfinite(validation_so.to_numpy()).all()):
         raise ValueError("Đầu ra không hữu hạn hoặc khác cấu trúc cột.")
 
-    return {
+    bao_cao = {
         "purpose": "preprocessing_smoke_check_not_model_evaluation",
         "source_sha256": source_sha256,
         "holdout_manifest_sha256": hashlib.sha256(split_bytes).hexdigest(),
@@ -96,10 +99,25 @@ def thu_tien_xu_ly(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
         "same_feature_order": True, "finite_outputs": True,
         "train_statistics_unchanged_after_transform": True,
     }
+    if file_hien_vat is not None:
+        luu_bo_tien_xu_ly(bo, file_hien_vat, {
+            "source_sha256": source_sha256,
+            "holdout_manifest_sha256": bao_cao["holdout_manifest_sha256"],
+            "purpose": bao_cao["purpose"],
+            "inner_demo_seed": SEED,
+            "train_indices": train_idx.tolist(),
+            "validation_indices": validation_idx.tolist(),
+        })
+        da_nap, _ = nap_bo_tien_xu_ly(file_hien_vat, source_sha256=source_sha256)
+        assert_frame_equal(train_so, da_nap.transform(X_train), check_exact=True)
+        assert_frame_equal(validation_so, da_nap.transform(X_validation), check_exact=True)
+        bao_cao["save_load_outputs_identical"] = True
+        bao_cao["artifact_sha256"] = hashlib.sha256(Path(file_hien_vat).read_bytes()).hexdigest()
+    return bao_cao
 
 
 if __name__ == "__main__":
-    bao_cao = thu_tien_xu_ly()
+    bao_cao = thu_tien_xu_ly(file_hien_vat=HIEN_VAT)
     BAO_CAO.parent.mkdir(parents=True, exist_ok=True)
     BAO_CAO.write_text(json.dumps(bao_cao, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("KIỂM TRA TIỀN XỬ LÝ TRÊN CSV THẬT, chưa huấn luyện mô hình.")
@@ -113,4 +131,6 @@ if __name__ == "__main__":
           bao_cao["missing_train_after"], "/", bao_cao["missing_validation_after"])
     print("Trung vị BMI học từ train:", bao_cao["bmi_median_train"])
     print("Cùng thứ tự cột, đầu ra hữu hạn, thông số train không đổi: đạt.")
+    print("Đầu ra giống hệt sau lưu/nạp:", bao_cao["save_load_outputs_identical"])
+    print("Hiện vật demo:", HIEN_VAT)
     print("Báo cáo:", BAO_CAO)

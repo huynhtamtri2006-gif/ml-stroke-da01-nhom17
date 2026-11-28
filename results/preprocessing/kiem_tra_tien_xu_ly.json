@@ -4152,5 +4152,7 @@
   ],
   "same_feature_order": true,
   "finite_outputs": true,
-  "train_statistics_unchanged_after_transform": true
+  "train_statistics_unchanged_after_transform": true,
+  "save_load_outputs_identical": true,
+  "artifact_sha256": "4e02815939f4006099a8b68114b0bad54727a1ca0494f0f50dedfd483fa22d79"
 }
