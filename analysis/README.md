@@ -23,3 +23,15 @@ Nhóm không có mẫu được ghi rõ, tỷ lệ để thiếu thay vì gán 0
 Vẫn cần đọc nhận xét và rà soát nhiệm vụ; chưa tự xác nhận DA01-009 hoàn thành.
 
 AI hỗ trợ tạo mã; mỗi thành viên ghi nhận riêng kết quả trực tiếp chạy và nhận xét.
+
+## Phân cụm PCA — DA01-019
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m analysis.phan_cum
+```
+
+`phan_cum.py` chỉ fit tiền xử lý/PCA/K-means trên train demo. PCA giữ >=90%
+phương sai; chọn số cụm 2..6 bằng silhouette mẫu train cố định, không dùng stroke
+hoặc validation chọn cụm. Validation chỉ predict cluster. Nhãn stroke chỉ thống kê
+sau khi khóa mô hình. Chi tiết, bảng cụm và các hình đã lưu tại `results/phan_cum/`.
+Đây là mô tả dữ liệu, không phải mô hình dự đoán hoặc kết quả test cuối.

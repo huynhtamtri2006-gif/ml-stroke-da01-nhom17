@@ -1,0 +1,85 @@
+subset,cluster,feature,category,n,proportion
+train,0,gender,Female,1216,0.6297255308130503
+train,0,gender,Male,715,0.3702744691869498
+train,0,ever_married,No,195,0.10098394614189539
+train,0,ever_married,Yes,1736,0.8990160538581046
+train,0,work_type,Govt_job,312,0.16157431382703263
+train,0,work_type,Never_worked,1,0.0005178663904712584
+train,0,work_type,Private,1223,0.6333505955463491
+train,0,work_type,Self-employed,395,0.20455722423614708
+train,0,Residence_type,Rural,924,0.4785085447954428
+train,0,Residence_type,Urban,1007,0.5214914552045572
+train,0,smoking_status,Unknown,388,0.20093215950284826
+train,0,smoking_status,formerly smoked,381,0.19730709476954947
+train,0,smoking_status,never smoked,820,0.4246504401864319
+train,0,smoking_status,smokes,342,0.17711030554117038
+train,1,gender,Female,479,0.5437003405221339
+train,1,gender,Male,401,0.4551645856980704
+train,1,gender,Other,1,0.0011350737797956867
+train,1,ever_married,No,863,0.9795686719636776
+train,1,ever_married,Yes,18,0.02043132803632236
+train,1,work_type,Govt_job,36,0.04086265607264472
+train,1,work_type,Never_worked,10,0.011350737797956867
+train,1,work_type,Private,377,0.4279228149829739
+train,1,work_type,Self-employed,22,0.024971623155505107
+train,1,work_type,children,436,0.4948921679909194
+train,1,Residence_type,Rural,456,0.5175936435868331
+train,1,Residence_type,Urban,425,0.48240635641316687
+train,1,smoking_status,Unknown,534,0.6061293984108967
+train,1,smoking_status,formerly smoked,55,0.06242905788876277
+train,1,smoking_status,never smoked,223,0.25312145289443816
+train,1,smoking_status,smokes,69,0.07832009080590238
+train,2,gender,Female,232,0.5065502183406113
+train,2,gender,Male,226,0.49344978165938863
+train,2,ever_married,No,40,0.08733624454148471
+train,2,ever_married,Yes,418,0.9126637554585153
+train,2,work_type,Govt_job,82,0.17903930131004367
+train,2,work_type,Private,260,0.5676855895196506
+train,2,work_type,Self-employed,116,0.25327510917030566
+train,2,Residence_type,Rural,220,0.48034934497816595
+train,2,Residence_type,Urban,238,0.519650655021834
+train,2,smoking_status,Unknown,72,0.1572052401746725
+train,2,smoking_status,formerly smoked,119,0.259825327510917
+train,2,smoking_status,never smoked,186,0.40611353711790393
+train,2,smoking_status,smokes,81,0.17685589519650655
+validation,0,gender,Female,313,0.626
+validation,0,gender,Male,187,0.374
+validation,0,ever_married,No,47,0.094
+validation,0,ever_married,Yes,453,0.906
+validation,0,work_type,Govt_job,82,0.164
+validation,0,work_type,Private,318,0.636
+validation,0,work_type,Self-employed,100,0.2
+validation,0,Residence_type,Rural,266,0.532
+validation,0,Residence_type,Urban,234,0.468
+validation,0,smoking_status,Unknown,93,0.186
+validation,0,smoking_status,formerly smoked,122,0.244
+validation,0,smoking_status,never smoked,187,0.374
+validation,0,smoking_status,smokes,98,0.196
+validation,1,gender,Female,121,0.5353982300884956
+validation,1,gender,Male,105,0.4646017699115044
+validation,1,ever_married,No,221,0.9778761061946902
+validation,1,ever_married,Yes,5,0.022123893805309734
+validation,1,work_type,Govt_job,11,0.048672566371681415
+validation,1,work_type,Never_worked,3,0.01327433628318584
+validation,1,work_type,Private,93,0.41150442477876104
+validation,1,work_type,Self-employed,9,0.03982300884955752
+validation,1,work_type,children,110,0.48672566371681414
+validation,1,Residence_type,Rural,112,0.49557522123893805
+validation,1,Residence_type,Urban,114,0.504424778761062
+validation,1,smoking_status,Unknown,140,0.6194690265486725
+validation,1,smoking_status,formerly smoked,8,0.035398230088495575
+validation,1,smoking_status,never smoked,59,0.2610619469026549
+validation,1,smoking_status,smokes,19,0.084070796460177
+validation,2,gender,Female,52,0.5652173913043478
+validation,2,gender,Male,40,0.43478260869565216
+validation,2,ever_married,No,13,0.14130434782608695
+validation,2,ever_married,Yes,79,0.8586956521739131
+validation,2,work_type,Govt_job,9,0.09782608695652174
+validation,2,work_type,Private,61,0.6630434782608695
+validation,2,work_type,Self-employed,22,0.2391304347826087
+validation,2,Residence_type,Rural,33,0.358695652173913
+validation,2,Residence_type,Urban,59,0.6413043478260869
+validation,2,smoking_status,Unknown,14,0.15217391304347827
+validation,2,smoking_status,formerly smoked,28,0.30434782608695654
+validation,2,smoking_status,never smoked,35,0.3804347826086957
+validation,2,smoking_status,smokes,15,0.16304347826086957
