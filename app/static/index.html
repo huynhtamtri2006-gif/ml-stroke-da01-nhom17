@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Tổng quan dữ liệu</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/tong-quan.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng">
+      <a href="/" aria-current="page">Tổng quan</a>
+      <button disabled title="Chưa triển khai">Dự đoán</button>
+      <button disabled title="Chưa triển khai">Huấn luyện</button>
+      <button disabled title="Chưa triển khai">Giảm chiều</button>
+      <button disabled title="Chưa triển khai">So sánh</button>
+      <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
+    </nav>
+  </header>
+  <main id="main" aria-busy="true">
+    <div class="page-heading">
+      <div><p class="eyebrow">STROKE PREDICTION DATASET</p><h1>Tổng quan dữ liệu</h1>
+        <p>Khám phá cấu trúc, phân bố nhãn và dữ liệu thiếu trước khi xây dựng mô hình.</p></div>
+      <button id="reload" class="primary" type="button">Tải lại thống kê</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Đang tải thống kê…</p>
+    <div id="content" hidden>
+      <p class="notice"><strong>Phạm vi: toàn bộ CSV gốc.</strong> Các số liệu này mô tả dữ liệu,
+        không phải kết quả mô hình. Phần EDA trong báo cáo sử dụng riêng tập phát triển.</p>
+      <section class="cards" aria-label="Thống kê chính">
+        <article class="card"><h2>Hồ sơ</h2><p class="value" id="rows">—</p></article>
+        <article class="card"><h2>Cột dữ liệu</h2><p class="value" id="columns">—</p></article>
+        <article class="card"><h2>Nhãn đột quỵ</h2><p class="value" id="positive">—</p><p id="positive-rate"></p></article>
+        <article class="card"><h2>BMI bị thiếu</h2><p class="value" id="bmi">—</p><p id="bmi-rate"></p></article>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <h2>Phân bố nhãn stroke</h2>
+          <p>Nhãn 0: không có nhãn đột quỵ. Nhãn 1: có nhãn đột quỵ.</p>
+          <div class="distribution">
+            <div class="bar-heading"><strong>Nhãn 0</strong><span id="label-zero"></span></div>
+            <div class="track"><div id="bar-zero" class="bar zero"></div></div>
+            <div class="bar-heading"><strong>Nhãn 1</strong><span id="label-one"></span></div>
+            <div class="track"><div id="bar-one" class="bar one"></div></div>
+          </div>
+          <p class="hint">Luôn đoán lớp đông hơn có thể đạt accuracy cao nhưng bỏ sót toàn bộ lớp hiếm.</p>
+          <p class="notice" id="model-state">Chưa có mô hình dự đoán. Các màn hình khác chưa được triển khai.</p>
+        </section>
+        <section class="panel">
+          <h2>Dữ liệu thiếu theo cột</h2>
+          <div class="table-wrap"><table>
+            <caption>Số lượng và tỷ lệ ô thiếu trên toàn CSV</caption>
+            <thead><tr><th scope="col">Cột</th><th scope="col">Số ô thiếu</th><th scope="col">Tỷ lệ</th></tr></thead>
+            <tbody id="missing-rows"></tbody>
+          </table></div>
+          <p class="hint">Unknown trong smoking_status là một nhóm riêng, không được tự đổi thành never smoked.</p>
+        </section>
+      </div>
+      <section class="panel samples">
+        <h2>Hồ sơ mẫu từ train</h2>
+        <p class="hint">Thuộc lượt chia kiểm tra tiền xử lý trong tập phát triển, chưa phải train mô hình cuối.
+          Bảng giữ dữ liệu gốc, gồm 10 đặc trưng và nhãn; BMI thiếu được ghi rõ.</p>
+        <p id="sample-status" role="status" aria-live="polite">Đang tải mẫu train…</p>
+        <div id="sample-wrap" class="table-wrap" hidden tabindex="0" aria-label="Bảng mẫu train, cuộn ngang để xem các cột">
+          <table id="sample-table"><caption id="sample-caption"></caption>
+            <thead><tr id="sample-head"></tr></thead><tbody id="sample-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">csv_row_position là vị trí dòng từ 0, không tính tiêu đề; không phải đặc trưng đầu vào.</p>
+      </section>
+      <section class="panel source">
+        <h2>Nguồn và phiên bản dữ liệu</h2>
+        <p><a id="source-link" target="_blank" rel="noopener noreferrer">Xem nguồn trên Kaggle</a> · Data files © Original Authors</p>
+        <dl><dt>Tên file</dt><dd id="filename"></dd><dt>SHA-256</dt><dd id="sha256" class="hash"></dd>
+          <dt>Thời điểm tính thống kê</dt><dd id="generated"></dd></dl>
+        <div id="warnings" hidden><h3>Thông tin cần đối chiếu</h3><ul id="warning-list"></ul></div>
+      </section>
+    </div>
+  </main>
+  <footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body>
+</html>

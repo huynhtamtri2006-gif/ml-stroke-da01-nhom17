@@ -12,7 +12,23 @@ Repository: **[ml-stroke-da01-nhom17](https://github.com/huynhtamtri2006-gif/ml-
 
 Repository lưu trữ quá trình nghiên cứu và phát triển đồ án, từ phân tích dữ liệu, tự xây dựng thuật toán đến thực nghiệm và ứng dụng minh họa. Người mới tham gia có thể làm theo hướng dẫn bên dưới để tải tài liệu, xác định nhiệm vụ và đóng góp bằng tài khoản GitHub cá nhân.
 
-> **Trạng thái hiện tại:** repository Public đã có bộ dữ liệu Stroke Prediction Dataset dạng CSV, tài liệu nghiên cứu, từ điển dữ liệu, công cụ kiểm kê và kế hoạch phân công. Mọi người có thể đọc và clone; thành viên cần quyền collaborator để push nhánh vào repo. Phần thuật toán học máy và ứng dụng minh họa sẽ được xây dựng theo từng giai đoạn.
+> **Trạng thái hiện tại:** repository Public đã có CSV, kiểm kê, bộ nạp/tiền xử lý, EDA và màn hình Tổng quan chạy cục bộ với API thống kê/mẫu train. Chưa có mô hình dự đoán hoặc kết quả thực nghiệm phân loại; các màn khác đang chờ triển khai. Mọi người có thể đọc và clone; thành viên cần quyền phù hợp để push nhánh vào repo.
+
+## Chạy màn hình Tổng quan hiện có
+
+Từ thư mục gốc repository, trên Windows có Python 3.12:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 -m uvicorn app.main:app --reload
+```
+
+Mở http://127.0.0.1:8000/ và giữ Terminal chạy máy chủ; Ctrl+C để dừng.
+Không mở trực tiếp `app/static/index.html`. Nếu đã có `.venv` thì không cần tạo lại.
+Các lệnh cài thư viện cần mạng hoặc bộ gói đã chuẩn bị; chưa có bộ cài offline hoàn chỉnh.
+Phiên bản đã kiểm tra trên máy Trí, chưa xác nhận cài lại trên máy Luân.
+Chi tiết tại [hướng dẫn ứng dụng](app/README.md).
 
 ## 1. Thành viên và trách nhiệm
 

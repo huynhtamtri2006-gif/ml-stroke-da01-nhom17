@@ -1,0 +1,59 @@
+:root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #17283b; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+[hidden] { display: none !important; }
+a { color: #155eaa; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ba4b18; outline-offset: 4px; }
+.topbar { background: white; border-bottom: 1px solid #d7e0eb; padding: 18px max(24px, calc((100% - 1280px) / 2)); }
+.brand { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.brand strong { background: #173e67; color: white; padding: 6px 12px; border-radius: 7px; }
+.brand span { color: #4c5e73; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+nav a, nav button { padding: 9px 15px; border: 0; border-radius: 6px; font-size: 15px; text-decoration: none; }
+nav a { background: #e5effa; color: #123f70; font-weight: 600; }
+nav button:disabled { color: #58697b; background: #f1f4f8; cursor: not-allowed; opacity: 1; }
+main { max-width: 1328px; margin: auto; padding: 32px 24px; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 16px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 6px 0 12px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+h3 { font-size: 16px; }
+p { margin: 0 0 12px; }
+.eyebrow { font-size: 12px; letter-spacing: .1em; font-weight: 700; color: #3b5f85; }
+.primary { background: #174d81; color: white; border: 0; border-radius: 7px; padding: 10px 16px; white-space: nowrap; }
+.primary:disabled { opacity: .7; cursor: wait; }
+#status { padding: 10px 14px; border-radius: 6px; background: #e6eef7; }
+#status[data-kind="error"] { color: #8e251d; background: #fceae7; }
+.notice { background: #eaf0f7; padding: 12px 16px; border-radius: 7px; font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0; }
+.card, .panel { background: white; border: 1px solid #dbe3ed; border-radius: 10px; padding: 23px; }
+.card h2 { font-size: 15px; color: #4c5e73; }
+.card .value { font-size: 34px; line-height: 1.2; font-weight: 700; margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+.bar-heading { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin: 20px 0 8px; }
+.track { height: 24px; background: #edf1f6; border-radius: 4px; overflow: hidden; }
+.bar { height: 100%; }
+.zero { background: #376795; }
+.one { background: repeating-linear-gradient(45deg, #a44428, #a44428 6px, #cc8060 6px, #cc8060 9px); }
+.distribution { margin-bottom: 22px; }
+.hint { color: #4c5e73; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; color: #4c5e73; margin-bottom: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e3e9f1; }
+th { background: #f0f4f9; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+.source dl { display: grid; grid-template-columns: 190px 1fr; gap: 10px 16px; font-size: 14px; margin-bottom: 0; }
+dt { color: #4c5e73; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.hash { font-family: Consolas, monospace; }
+.samples { margin-bottom: 22px; }
+#sample-table { min-width: 1280px; }
+#sample-table td, #sample-table th { text-align: left; white-space: nowrap; }
+#sample-status[data-kind="error"] { color: #8e251d; }
+.table-wrap:focus-visible { outline: 3px solid #174d81; outline-offset: 3px; }
+footer { text-align: center; color: #4c5e73; font-size: 13px; padding: 12px 24px 28px; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { main { padding: 24px 16px; } .page-heading { align-items: flex-start; flex-direction: column; } h1 { font-size: 28px; } .cards { gap: 10px; } .card, .panel { padding: 16px; } .card .value { font-size: 28px; } .source dl { grid-template-columns: 1fr; gap: 4px; } dd { margin-bottom: 12px; } }
