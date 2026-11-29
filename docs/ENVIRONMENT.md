@@ -23,4 +23,17 @@ Sau cài chạy import/version smoke test, ghi lỗi thật, sửa tương thíc
 
 Lỗi phổ biến: ModuleNotFoundError → kiểm tra đúng .venv/python; không tìm Python 3.12 → cài từ nguồn chính thức hoặc thống nhất phiên bản có sẵn; quyền activate → dùng đường dẫn python trực tiếp; thiếu wheel khi offline → chuẩn bị trên cùng Python/OS/kiến trúc. Không cài thư viện vào base Conda chỉ để chữa lỗi dự án.
 
-Chưa có lệnh chạy app/experiment. Mỗi thành phần sau này kèm giải thích, một bài kiểm thử có ý nghĩa và hướng dẫn chạy trước khi chuyển thành phần tiếp theo.
+## Cập nhật 29/11/2026
+
+Môi trường dự án trên máy Trí đã dùng Python 3.12.10, có bộ nạp/tiền xử lý,
+EDA và API/giao diện Tổng quan. `requirements.txt` ghi nhận các phiên bản
+đang cài đã chạy kiểm thử, chưa xác nhận tái lập trên máy Luân.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 -m uvicorn app.main:app --reload
+```
+
+Mở http://127.0.0.1:8000/ qua máy chủ, không mở file HTML trực tiếp.
+Chưa có thuật toán/mô hình và lệnh chạy thực nghiệm đầy đủ.
+Không cần cài seaborn hoặc pytest ở bước hiện tại; kiểm thử dùng unittest.
