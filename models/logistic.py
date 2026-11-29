@@ -6,6 +6,11 @@ Triển khai trong phiên của Trí, có AI hỗ trợ; chưa ghi nhận Luân 
 
 import numpy as np
 import warnings
+from time import perf_counter
+
+
+class DungHuanLuyen(RuntimeError):
+    """Tác vụ nhận yêu cầu dừng; mô hình đang học không được công bố là đã fit."""
 
 
 def sigmoid(z):
@@ -97,8 +102,36 @@ class LogisticNumpy:
         self.converged_ = False
         self.gradient_norm_ = None
 
-    def fit(self, X, y):
+    def fit(self, X, y, *, on_progress=None, should_stop=None, max_seconds=None):
+        """Huấn luyện; tùy chọn callback tiến độ, cờ dừng và hạn thời gian.
+
+        Dừng theo cơ chế hợp tác ở biên vòng lặp, không ngắt giữa phép toán NumPy.
+        Callback nhận số bước/loss thật; số bước tối đa không phải % hội tụ.
+        """
         self._xoa_trang_thai()
+        started = perf_counter()
+        for hook in [on_progress, should_stop]:
+            if hook is not None and not callable(hook):
+                raise ValueError("Callback tiến độ/cờ dừng phải là hàm hoặc None.")
+        if max_seconds is not None and (
+            isinstance(max_seconds, (bool, np.bool_))
+            or not isinstance(max_seconds, (int, float, np.integer, np.floating))
+            or not np.isfinite(max_seconds) or max_seconds <= 0
+        ):
+            raise ValueError("max_seconds phải là số hữu hạn dương hoặc None.")
+
+        def kiem_tra_dung():
+            if should_stop is not None and should_stop():
+                raise DungHuanLuyen("Đã dừng huấn luyện theo yêu cầu; không lưu mô hình dang dở.")
+            if max_seconds is not None and perf_counter() - started >= max_seconds:
+                raise TimeoutError("Huấn luyện vượt giới hạn thời gian; không lưu mô hình dang dở.")
+
+        def bao_tien_do(iteration, current_loss, grad_w, grad_b):
+            if on_progress is not None:
+                on_progress({"iteration": iteration, "max_iter": int(self.max_iter),
+                             "loss": float(current_loss),
+                             "gradient_norm": float(np.linalg.norm(np.r_[grad_w, grad_b])),
+                             "elapsed_seconds": perf_counter() - started})
         for ten in ["l2", "learning_rate", "tol"]:
             value = getattr(self, ten)
             if (isinstance(value, (bool, np.bool_)) or not np.isscalar(value)
@@ -119,15 +152,19 @@ class LogisticNumpy:
             raise ValueError("Train phải có đủ hai lớp 0 và 1.")
         s = trong_so_can_bang(y) if self.class_weight == "balanced" else None
         w, b = np.zeros(X.shape[1]), 0.0
+        kiem_tra_dung()
         loss, gw, gb = loss_va_gradient(X, y, w, b, self.l2, s)
         history = [loss]
         n_iter = 0
+        bao_tien_do(n_iter, loss, gw, gb)
         for _ in range(self.max_iter):
+            kiem_tra_dung()
             norm = float(np.linalg.norm(np.r_[gw, gb]))
             if norm <= self.tol:
                 break
             step = self.learning_rate
             for _ in range(60):
+                kiem_tra_dung()
                 new_w, new_b = w - step * gw, b - step * gb
                 try:
                     candidate = loss_va_gradient(X, y, new_w, new_b, self.l2, s)
@@ -142,6 +179,8 @@ class LogisticNumpy:
             loss, gw, gb = candidate
             history.append(loss)
             n_iter += 1
+            bao_tien_do(n_iter, loss, gw, gb)
+        kiem_tra_dung()
         norm = float(np.linalg.norm(np.r_[gw, gb]))
         self.coef_, self.intercept_ = w.copy(), b
         self.classes_ = np.array([0, 1])

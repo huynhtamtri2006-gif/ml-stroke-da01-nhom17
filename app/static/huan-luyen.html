@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Huấn luyện</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/huan-luyen.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng">
+      <a href="/">Tổng quan</a><a href="/du-doan">Dự đoán</a>
+      <a href="/huan-luyen" aria-current="page">Huấn luyện</a>
+      <button disabled title="Chưa triển khai">Giảm chiều</button>
+      <button disabled title="Chưa triển khai">So sánh</button>
+      <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">LOGISTIC NUMPY</p>
+    <h1>Huấn luyện demo</h1>
+    <p class="notice">Huấn luyện trên train trong tập phát triển, giữ riêng test cuối.
+      Tác vụ này không thay mô hình đang dùng ở màn Dự đoán. Kết quả chỉ lưu trong
+      phiên máy chủ, mất khi khởi động lại.</p>
+    <section class="panel training-panel">
+      <h2>Cấu hình huấn luyện</h2>
+      <p class="hint">Mỗi lần chạy một tác vụ, tối đa 5.000 mẫu train.
+        Tác vụ nhỏ có thể hoàn tất trước khi bạn kịp bấm Dừng.</p>
+      <form id="training-form">
+        <fieldset id="training-fields" aria-label="Cấu hình Logistic">
+          <div class="form-grid">
+            <label for="train-l2">Hệ số L2
+              <input id="train-l2" name="l2" type="number" min="0.001" max="10" step="any" value="0.1" required>
+            </label>
+            <label for="train-iterations">Số bước tối đa
+              <input id="train-iterations" name="max_iter" type="number" min="50" max="5000" step="1" value="2000" required>
+            </label>
+            <label for="train-weight">Trọng số lớp
+              <select id="train-weight" name="class_weight">
+                <option value="balanced">Cân bằng từ nhãn train</option>
+                <option value="none">Không dùng trọng số</option>
+              </select>
+            </label>
+            <label for="train-time">Giới hạn thời gian (giây)
+              <input id="train-time" name="time_limit_seconds" type="number" min="1" max="25" step="any" value="20" required>
+            </label>
+          </div>
+        </fieldset>
+        <div class="form-actions">
+          <button id="train-start" class="primary" type="submit" disabled>Bắt đầu huấn luyện</button>
+          <button id="train-stop" class="secondary" type="button" disabled>Dừng tác vụ</button>
+          <button id="train-refresh" class="secondary" type="button">Tải lại trạng thái</button>
+        </div>
+      </form>
+      <p id="training-status" role="status" aria-live="polite">Đang đọc trạng thái tác vụ…</p>
+    </section>
+    <section id="training-job" class="panel training-panel" hidden aria-labelledby="job-heading">
+      <h2 id="job-heading">Tiến độ tác vụ</h2>
+      <dl class="training-details">
+        <dt>Mã tác vụ</dt><dd id="train-job-id" class="hash"></dd>
+        <dt>Trạng thái</dt><dd id="train-state"></dd>
+        <dt>Cấu hình tác vụ</dt><dd id="train-job-config"></dd>
+        <dt>Số bước đã cập nhật / giới hạn</dt><dd id="train-steps"></dd>
+        <dt>Loss gần nhất</dt><dd id="train-loss"></dd>
+        <dt>Thời gian đã dùng</dt><dd id="train-elapsed"></dd>
+      </dl>
+      <label for="train-budget">Ngân sách bước đã dùng</label>
+      <progress id="train-budget" max="2000" value="0"></progress>
+      <p class="hint">Thanh này thể hiện số bước đã dùng so với giới hạn, không phải phần trăm hội tụ.
+        Huấn luyện có thể hội tụ và kết thúc sớm. Yêu cầu dừng được xử lý giữa các phép toán.</p>
+    </section>
+    <section id="training-result" class="panel training-panel" hidden aria-labelledby="training-result-heading">
+      <h2 id="training-result-heading">Kết quả lượt huấn luyện demo</h2>
+      <dl class="training-details">
+        <dt>Hội tụ</dt><dd id="train-converged"></dd>
+        <dt>Train / validation</dt><dd id="train-counts"></dd>
+        <dt>Số mẫu test cuối được dùng</dt><dd id="train-test-used"></dd>
+        <dt>Số đặc trưng sau tiền xử lý</dt><dd id="train-feature-count"></dd>
+        <dt>Loss ban đầu → cuối</dt><dd id="train-loss-change"></dd>
+      </dl>
+      <h3>Số đếm trên validation ở ngưỡng 0,5</h3>
+      <dl class="training-details">
+        <dt>Âm đúng (TN)</dt><dd id="train-tn"></dd>
+        <dt>Âm bị đoán dương (FP)</dt><dd id="train-fp"></dd>
+        <dt>Dương bị bỏ sót (FN)</dt><dd id="train-fn"></dd>
+        <dt>Dương đúng (TP)</dt><dd id="train-tp"></dd>
+      </dl>
+      <p class="notice">Chỉ là một lượt chia demo; chưa phải kết quả CV hoặc test cuối.
+        Xác suất chưa hiệu chuẩn, ngưỡng 0,5 chưa tối ưu. Không dùng validation này
+        làm kết quả cuối sau khi thử và chọn cấu hình nhiều lần.</p>
+    </section>
+  </main>
+  <footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body>
+</html>

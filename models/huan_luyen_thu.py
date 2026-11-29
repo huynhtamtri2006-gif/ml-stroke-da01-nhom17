@@ -13,15 +13,26 @@ from data.nap import DUONG_DAN_CSV
 from data.nap import nap_du_lieu
 from data.thu_tien_xu_ly import kiem_tra_ban_chia
 from data.tien_xu_ly import BoTienXuLy
-from models.logistic import LogisticNumpy
+from models.logistic import DungHuanLuyen, LogisticNumpy
 
 
 BAO_CAO = Path(__file__).resolve().parents[1] / "results" / "training" / "logistic_demo.json"
 
 
-def huan_luyen_thu(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
+def huan_luyen_thu(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA, *,
+                   l2=.1, max_iter=20000, class_weight="balanced", on_progress=None,
+                   should_stop=None, max_seconds=None, max_train_rows=None):
     """Trả (bộ tiền xử lý, mô hình, báo cáo); chưa lưu bundle hoặc phục vụ API."""
     duong_dan, file_chia = Path(duong_dan), Path(file_chia)
+    start = perf_counter()
+
+    def kiem_tra_dung():
+        if should_stop is not None and should_stop():
+            raise DungHuanLuyen("Đã dừng huấn luyện demo.")
+        if max_seconds is not None and perf_counter() - start >= max_seconds:
+            raise TimeoutError("Tác vụ demo vượt giới hạn thời gian.")
+
+    kiem_tra_dung()
     csv_hash = hashlib.sha256(duong_dan.read_bytes()).hexdigest()
     X, y = nap_du_lieu(duong_dan)
     split_bytes = file_chia.read_bytes()
@@ -32,13 +43,18 @@ def huan_luyen_thu(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
     if (set(train_idx) & set(val_idx)
             or set(train_idx) | set(val_idx) != set(dev)):
         raise ValueError("Train/validation không tạo thành phân hoạch của development.")
-    start = perf_counter()
+    if max_train_rows is not None and len(train_idx) > max_train_rows:
+        raise ValueError("Train vượt giới hạn số mẫu của demo.")
+    kiem_tra_dung()
     bo = BoTienXuLy().fit(X.iloc[train_idx])
     X_train = bo.transform(X.iloc[train_idx])
     X_val = bo.transform(X.iloc[val_idx])
-    # Cấu hình minh họa cố định trước khi chạy; chưa tuning hoặc chọn ngưỡng.
-    model = LogisticNumpy(l2=.1, class_weight="balanced", tol=1e-7, max_iter=20000)
-    model.fit(X_train.to_numpy(), y.iloc[train_idx].to_numpy())
+    # Cấu hình demo, không chọn ngưỡng bằng validation hoặc test cuối.
+    model = LogisticNumpy(l2=l2, class_weight=class_weight, tol=1e-7, max_iter=max_iter)
+    kiem_tra_dung()
+    remaining = None if max_seconds is None else max_seconds - (perf_counter() - start)
+    model.fit(X_train.to_numpy(), y.iloc[train_idx].to_numpy(),
+              on_progress=on_progress, should_stop=should_stop, max_seconds=remaining)
     if not model.converged_:
         raise RuntimeError("Chưa hội tụ; không công bố demo là đã huấn luyện thành công.")
     p = model.predict_proba(X_val.to_numpy())[:, 1]
@@ -53,6 +69,7 @@ def huan_luyen_thu(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
         raise ValueError("CSV thay đổi trong lúc chạy; không dùng kết quả này.")
     if file_chia.read_bytes() != split_bytes:
         raise ValueError("Bản chia thay đổi trong lúc chạy.")
+    kiem_tra_dung()
     report = {
         "scope": "development_inner_split_training_demo_not_final_evaluation",
         "source_sha256": csv_hash,
@@ -65,7 +82,7 @@ def huan_luyen_thu(duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
         "validation_class_counts": {str(k): int((truth == k).sum()) for k in [0, 1]},
         "n_features": X_train.shape[1], "feature_names": bo.feature_names_,
         "bmi_median_train": float(bo.bmi_.trung_vi_),
-        "config": {"l2": .1, "class_weight": "balanced", "threshold": .5,
+        "config": {"l2": l2, "class_weight": class_weight, "threshold": .5,
                    "calibration": "none", "selection": "fixed_demo_not_tuned"},
         "converged": model.converged_, "n_iter": model.n_iter_,
         "gradient_norm": model.gradient_norm_,

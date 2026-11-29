@@ -1,11 +1,33 @@
 # app
 
-Hiện có giao diện Tổng quan và Dự đoán bằng Logistic demo đã lưu.
+Hiện có Tổng quan, Dự đoán bằng Logistic demo đã lưu và màn Huấn luyện chạy nền.
 Giao diện gọi API thật, có thẻ thống kê, phân bố nhãn, bảng thiếu, nguồn/hash,
-loading/error/thử lại. Sáu mục điều hướng đã có, Tổng quan và Dự đoán hoạt động.
+loading/error/thử lại. Sáu mục điều hướng đã có, ba màn đầu hoạt động.
 Bảng 5 mẫu lấy qua `/api/mau` từ train của lượt kiểm tra tiền xử lý,
 có đủ 10 đặc trưng và nhãn. Bản chia/báo cáo phải khớp hash, chỉ số không lẫn test.
 Các màn còn lại chưa triển khai.
+
+Màn Huấn luyện: mở `/huan-luyen`, giữ cấu hình mặc định và bấm Bắt đầu huấn luyện.
+Trang tự theo dõi tác vụ, hiển thị số bước/loss và kết quả validation. Dừng tác
+vụ gửi yêu cầu hợp tác; không có tác dụng nếu tác vụ đã hoàn tất. Tải lại trạng
+thái phục hồi theo dõi sau lỗi mạng; mở lại trang đọc tác vụ gần nhất của máy chủ.
+Thanh bước chỉ thể hiện ngân sách bước đã dùng, không phải % hội tụ.
+
+API huấn luyện nền:
+
+- `POST /api/huan-luyen`: JSON `{}` dùng cấu hình mặc định, trả 202 và `job_id`.
+- `GET /api/huan-luyen`: tác vụ gần nhất hoặc `job: null` nếu chưa có.
+- `GET /api/huan-luyen/{job_id}`: xem bước/loss và trạng thái.
+- `POST /api/huan-luyen/{job_id}/dung`: yêu cầu dừng; chờ trạng thái `cancelled`.
+
+Trạng thái: queued/running/cancelling/completed/cancelled/timed_out/failed.
+Tác vụ nhỏ có thể completed trước lần đọc tiến độ đầu tiên. Mỗi máy chủ chỉ cho
+một tác vụ, không xếp hàng; chạy trùng trả 409. Kết quả chỉ lưu RAM, tối đa 10
+tác vụ, mất khi restart. Cấu hình cho phép l2 0.001–10, max_iter 50–5000,
+class_weight balanced hoặc null, time_limit_seconds 1–25; train tối đa 5000 mẫu.
+Request không nhận đường dẫn dữ liệu từ người dùng. Worker tạo mô hình riêng,
+không thay gói đang phục vụ dự đoán hoặc lưu bundle. Dừng/timeout hợp tác giữa
+các phép toán; chạy Uvicorn một worker, không dùng nhiều `--workers` ở bản này.
 
 Tạo gói demo trước khi mở máy chủ:
 
