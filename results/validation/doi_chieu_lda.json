@@ -1,0 +1,90 @@
+{
+  "scope": "synthetic_lda_direction_check_not_stroke_evaluation",
+  "seed": 20262027,
+  "numpy_version": "2.5.5",
+  "sklearn_version": "1.9.1",
+  "reference": "https://scikit-learn.org/stable/modules/lda_qda.html",
+  "cases": [
+    {
+      "case": "six_sample_full_rank",
+      "n_train": 6,
+      "n_features": 2,
+      "within_rank": 2,
+      "ridge": 0.0,
+      "priors": [
+        0.5,
+        0.5
+      ],
+      "covariance_definition": "S_W/n + ridge*I; empirical class priors",
+      "reference_solver": "lsqr",
+      "reference_direction": "coef_[0] normalized to unit length",
+      "reference_projection": "explicit centered projection, not sklearn transform()",
+      "cosine_abs": 1.0,
+      "cosine_required": 0.999,
+      "covariance_max_abs_error": 2.7755575615628914e-17,
+      "aligned_projection_max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "case": "imbalanced_empirical_priors",
+      "n_train": 150,
+      "n_features": 4,
+      "within_rank": 4,
+      "ridge": 0.0,
+      "priors": [
+        0.8,
+        0.2
+      ],
+      "covariance_definition": "S_W/n + ridge*I; empirical class priors",
+      "reference_solver": "lsqr",
+      "reference_direction": "coef_[0] normalized to unit length",
+      "reference_projection": "explicit centered projection, not sklearn transform()",
+      "cosine_abs": 1.0,
+      "cosine_required": 0.999,
+      "covariance_max_abs_error": 2.220446049250313e-16,
+      "aligned_projection_max_abs_error": 2.220446049250313e-15,
+      "passed": true
+    },
+    {
+      "case": "rank_deficient_pseudoinverse",
+      "n_train": 6,
+      "n_features": 3,
+      "within_rank": 2,
+      "ridge": 0.0,
+      "priors": [
+        0.5,
+        0.5
+      ],
+      "covariance_definition": "S_W/n + ridge*I; empirical class priors",
+      "reference_solver": "lsqr",
+      "reference_direction": "coef_[0] normalized to unit length",
+      "reference_projection": "explicit centered projection, not sklearn transform()",
+      "cosine_abs": 1.0,
+      "cosine_required": 0.999,
+      "covariance_max_abs_error": 2.7755575615628914e-17,
+      "aligned_projection_max_abs_error": 1.7763568394002505e-15,
+      "passed": true
+    },
+    {
+      "case": "null_space_with_ridge",
+      "n_train": 4,
+      "n_features": 2,
+      "within_rank": 1,
+      "ridge": 0.05,
+      "priors": [
+        0.5,
+        0.5
+      ],
+      "covariance_definition": "S_W/n + ridge*I; empirical class priors",
+      "reference_solver": "lsqr",
+      "reference_direction": "coef_[0] normalized to unit length",
+      "reference_projection": "explicit centered projection, not sklearn transform()",
+      "cosine_abs": 1.0,
+      "cosine_required": 0.999,
+      "covariance_max_abs_error": 0.0,
+      "aligned_projection_max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

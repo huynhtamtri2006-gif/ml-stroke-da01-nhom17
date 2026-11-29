@@ -95,6 +95,100 @@ class PCANumpy:
         return X
 
 
+class LDANumpy:
+    """Fisher LDA nhị phân: chiếu về một chiều, không phải bộ phân loại.
+
+    C = S_W/n dùng prior thực nghiệm n_lớp/n. Hướng giải
+    (C + ridge*I)w = mean_1 - mean_0, rồi chuẩn hóa độ dài bằng 1.
+    ridge=0 dùng giả nghịch đảo trên không gian có phương sai trong lớp.
+    """
+
+    def __init__(self, ridge=0.0):
+        self.ridge = ridge
+        self._xoa_trang_thai()
+
+    def _xoa_trang_thai(self):
+        self.mean_ = None
+        self.class_means_ = None
+        self.class_counts_ = None
+        self.priors_ = None
+        self.classes_ = None
+        self.scatter_within_ = None
+        self.scatter_between_ = None
+        self.within_covariance_ = None
+        self.components_ = None
+        self.n_features_in_ = None
+        self.rank_ = None
+
+    def fit(self, X, y):
+        self._xoa_trang_thai()
+        if (isinstance(self.ridge, (bool, np.bool_))
+                or not isinstance(self.ridge, (int, float, np.integer, np.floating))
+                or not np.isfinite(self.ridge) or self.ridge < 0):
+            raise ValueError("ridge phải là số hữu hạn không âm.")
+        X = PCANumpy._ma_tran(X)
+        y = np.asarray(y)
+        if y.shape != (len(X),) or not np.isin(y, [0, 1]).all():
+            raise ValueError("y phải cùng số dòng X và chỉ có nhãn 0/1.")
+        counts = np.array([(y == c).sum() for c in [0, 1]])
+        if (counts < 2).any():
+            raise ValueError("Demo LDA cần ít nhất hai mẫu train ở mỗi lớp.")
+        means = np.array([X[y == c].mean(axis=0) for c in [0, 1]])
+        mean = X.mean(axis=0)
+        sw = np.zeros((X.shape[1], X.shape[1]))
+        sb = np.zeros_like(sw)
+        for c in [0, 1]:
+            centered = X[y == c] - means[c]
+            sw += centered.T @ centered
+            delta_c = means[c] - mean
+            sb += counts[c] * np.outer(delta_c, delta_c)
+        covariance = sw / len(X)
+        delta = means[1] - means[0]
+        if not np.isfinite(covariance).all() or not np.isfinite(delta).all() or not np.isfinite(sb).all():
+            raise ValueError("Scatter/trung bình bị tràn; kiểm tra dữ liệu.")
+        if np.linalg.norm(delta) == 0:
+            raise ValueError("Hai lớp có cùng trung bình; không có hướng Fisher phân biệt.")
+        values, vectors = np.linalg.eigh(covariance)
+        values = np.maximum(values, 0.)
+        cutoff = max(X.shape) * np.finfo(float).eps * values.max()
+        positive = values > cutoff
+        rank = int(positive.sum())
+        if self.ridge > 0:
+            direction = vectors @ ((vectors.T @ delta) / (values + self.ridge))
+        else:
+            supported = vectors[:, positive]
+            residual = delta - supported @ (supported.T @ delta)
+            if rank == 0 or np.linalg.norm(residual) > 1e-10 * max(1., np.linalg.norm(delta)):
+                raise ValueError("Chênh lệch trung bình có phần trong không gian null của scatter; cần ridge dương.")
+            direction = supported @ ((supported.T @ delta) / values[positive])
+        norm = np.linalg.norm(direction)
+        if not np.isfinite(norm) or norm == 0:
+            raise ValueError("Không tìm được hướng LDA hữu hạn khác 0.")
+        direction /= norm
+        # Chọn chiều dương hướng từ trung bình lớp 0 sang lớp 1.
+        if direction @ delta < 0:
+            direction *= -1
+        self.mean_, self.class_means_ = mean.copy(), means.copy()
+        self.class_counts_, self.priors_ = counts.copy(), counts / counts.sum()
+        self.classes_ = np.array([0, 1])
+        self.scatter_within_, self.scatter_between_ = sw, sb
+        self.within_covariance_ = covariance
+        self.components_ = direction[None, :]
+        self.n_features_in_, self.rank_ = X.shape[1], rank
+        return self
+
+    def transform(self, X):
+        if self.components_ is None:
+            raise RuntimeError("Cần fit LDA bằng train và nhãn train trước.")
+        X = PCANumpy._ma_tran(X)
+        if X.shape[1] != self.n_features_in_:
+            raise ValueError("Số đặc trưng không khớp LDA đã fit.")
+        Z = (X - self.mean_) @ self.components_.T
+        if not np.isfinite(Z).all():
+            raise ValueError("Phép chiếu LDA bị tràn.")
+        return Z
+
+
 if __name__ == "__main__":
     # Bốn điểm có phương sai lớn hơn theo trục x; không dùng CSV Stroke.
     X = np.array([[-2., 0.], [2., 0.], [0., -1.], [0., 1.]]) + [10., -3.]

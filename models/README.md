@@ -33,7 +33,31 @@ Dừng/timeout không giữ mô hình đang học. Chạy minh họa bằng
 `python -m models.thu_dung_huan_luyen`; chưa có worker hoặc giao diện nền ở bước này.
 
 Phân công theo kế hoạch: Cao Minh Luân. Triển khai trong phiên của Trí có AI hỗ
-trợ; không ghi nhận Luân đã thực hiện. LDA sẽ bổ sung sau.
+trợ; không ghi nhận Luân đã thực hiện.
+
+LDA: `LDANumpy` trong `giam_chieu.py` tính trung bình từng lớp, scatter trong
+lớp S_W, scatter giữa lớp S_B, và hướng Fisher một chiều cho nhãn 0/1.
+Quy ước covariance `C=S_W/n`, prior thực nghiệm `n_lớp/n`. Hướng giải
+`(C + ridge*I)w = mean_1-mean_0`, chuẩn hóa dài 1, chiều dương hướng lớp 0→1;
+transform dùng trung bình toàn train. Đây là phép giảm chiều, chưa có classifier.
+
+`ridge=0` dùng giả nghịch đảo trên không gian phương sai dương. Nếu chênh lệch
+trung bình có thành phần trong null space, báo cần ridge dương thay vì âm thầm
+bỏ tín hiệu đó. Ridge là hệ số cộng vào covariance, không phải hệ số shrinkage
+của sklearn. Khi đối chiếu phải khớp quy ước này. Demo yêu cầu ít nhất hai mẫu
+train mỗi lớp. Chạy ví dụ sáu hồ sơ bằng `python -m models.thu_lda_minh_hoa`.
+Đối chiếu: `python -m models.doi_chieu_lda`, báo cáo tại
+`results/validation/doi_chieu_lda.json`. Tham chiếu sklearn solver lsqr, cùng prior
+thực nghiệm và covariance. Với ridge dương, dùng estimator covariance sklearn
+cộng ridge*I cho mỗi lớp; không đánh đồng ridge với shrinkage. So cosine tuyệt
+đối của hướng đơn vị, yêu cầu >=0.999. lsqr không có transform; phép chiếu tham
+chiếu được tính rõ từ coef_ sau chuẩn hóa và cùng trung bình train.
+Khảo sát LDA trên CSV: `python -m models.thu_lda`, kết quả tại `results/lda/`.
+Fit tiền xử lý và LDA chỉ trên train của lượt demo, validation chỉ transform.
+Ridge cố định 1e-6 để xử lý covariance của one-hot thiếu hạng; chưa tuning.
+Xuất tọa độ, hướng chiếu, tóm tắt và biểu đồ phân bố 1D có chuẩn hóa riêng theo
+lớp. Đây chưa phải đánh giá phân loại, chưa nối LDA vào API hoặc dùng test cuối.
+Tham khảo [LDA sklearn](https://scikit-learn.org/stable/modules/lda_qda.html).
 
 PCA: `giam_chieu.py` có `PCANumpy` dùng NumPy SVD sau khi trừ trung bình train.
 `transform` giảm chiều; `inverse_transform` khôi phục gần đúng. Phương sai là
