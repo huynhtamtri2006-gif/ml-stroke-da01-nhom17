@@ -1,0 +1,33 @@
+{
+  "subset": "development_only",
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "n_development": 4088,
+  "n_test_used_for_eda": 0,
+  "holdout_seed": 20262027,
+  "versions": {
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1"
+  },
+  "label_counts": {
+    "0": 3889,
+    "1": 199
+  },
+  "purpose": "descriptive_eda_not_model_performance",
+  "columns": [
+    "age",
+    "avg_glucose_level"
+  ],
+  "units": {
+    "age": "years",
+    "avg_glucose_level": "unconfirmed"
+  },
+  "n_points": 4088,
+  "sampling": "none",
+  "jitter": false,
+  "draw_order": [
+    0,
+    1
+  ],
+  "note": "Điểm có thể chồng lấn; không suy ra hiệu năng mô hình hoặc quan hệ nhân quả."
+}
