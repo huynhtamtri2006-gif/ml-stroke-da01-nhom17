@@ -2,12 +2,15 @@
 
 from pathlib import Path
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.du_doan import router as du_doan_router
+from app.api.huan_luyen import router as huan_luyen_router
+from app.tac_vu_huan_luyen import QuanLyHuanLuyen
 from models.luu_mo_hinh import GOI_DEMO, nap_goi
 
 from data.kiem_ke import inspect_csv
@@ -21,9 +24,18 @@ BAO_CAO_TRAIN = STATIC.parents[1] / "results" / "preprocessing" / "kiem_tra_tien
 
 def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
                  file_bao_cao_train=BAO_CAO_TRAIN, thu_muc_mo_hinh=None):
-    ung_dung = FastAPI(title="DA-01 — Phân tích dữ liệu đột quỵ", version="0.1.0")
+    @asynccontextmanager
+    async def lifespan(application):
+        try:
+            yield
+        finally:
+            application.state.huan_luyen_jobs.close()
+
+    ung_dung = FastAPI(title="DA-01 — Phân tích dữ liệu đột quỵ", version="0.1.0", lifespan=lifespan)
     ung_dung.include_router(du_doan_router)
+    ung_dung.include_router(huan_luyen_router)
     duong_dan_csv = Path(duong_dan_csv)
+    ung_dung.state.huan_luyen_jobs = QuanLyHuanLuyen(duong_dan_csv, file_chia)
     # Chỉ nạp một lần khi tạo ứng dụng; request không fit hoặc đọc lại bundle.
     ung_dung.state.goi_mo_hinh = None
     if thu_muc_mo_hinh is not None:
@@ -41,6 +53,10 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     @ung_dung.get("/du-doan", include_in_schema=False)
     def man_du_doan():
         return FileResponse(STATIC / "du-doan.html")
+
+    @ung_dung.get("/huan-luyen", include_in_schema=False)
+    def man_huan_luyen():
+        return FileResponse(STATIC / "huan-luyen.html")
 
     @ung_dung.get("/api/thong-ke")
     def thong_ke():

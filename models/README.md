@@ -27,6 +27,11 @@ Armijo. Chỉ ghi `converged_ = True` khi chuẩn gradient <= `tol`; hết `max_
 mà chưa đạt sẽ cảnh báo. `loss_history_` gồm loss ban đầu và sau từng cập nhật.
 Nếu fit lại bị lỗi, trạng thái mô hình cũ được xóa để tránh dùng nhầm.
 
+Chuẩn bị huấn luyện nền: `fit` nhận `on_progress(info)` để báo bước/loss thật,
+`should_stop()` để yêu cầu dừng và `max_seconds` để giới hạn thời gian hợp tác.
+Dừng/timeout không giữ mô hình đang học. Chạy minh họa bằng
+`python -m models.thu_dung_huan_luyen`; chưa có worker hoặc giao diện nền ở bước này.
+
 Phân công theo kế hoạch: Cao Minh Luân. Triển khai trong phiên của Trí có AI hỗ
 trợ; không ghi nhận Luân đã thực hiện. LDA sẽ bổ sung sau.
 
