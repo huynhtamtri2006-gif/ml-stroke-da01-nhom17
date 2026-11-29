@@ -14,7 +14,9 @@ Giữ và commit bản chia này để Trí và Luân dùng cùng danh sách m�
 - 20% là **test cuối**, không dùng để chọn cách xử lý, mô hình, k hoặc ngưỡng.
 - Phân tầng theo `stroke`, seed holdout cố định `20262027`.
 - Seed cố định phục vụ tái lập, không thay nhiều seed để tìm kết quả đẹp.
-- Chưa có 25 bộ chia CV; đây chỉ là bước holdout ban đầu.
+- `cv_5x5.json` bổ sung 25 bộ chia trong development; xem `experiments/README.md`.
+  Tạo bằng `python -m experiments.chia_fold`, đọc qua `nap_cac_fold()` để kiểm tra
+  nguồn và khôi phục train từ phần bù evaluation. Chưa huấn luyện hoặc đánh giá CV.
 - Chưa học bất cứ thông số điền khuyết, chuẩn hóa, PCA/LDA hoặc mô hình nào.
 
 Khi sử dụng sau này: kiểm tra SHA-256, số dòng và tính hợp lệ chỉ số trước,

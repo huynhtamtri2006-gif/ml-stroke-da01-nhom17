@@ -1,5 +1,20 @@
 # models
 
+Metrics: `metrics.py` tự tính TP/FP/TN/FN, precision/recall/F1 cho lớp 1, đường
+precision-recall, PR-AUC hình thang và AP bằng NumPy. Chạy ví dụ:
+`python -m models.metrics`. Dự đoán dương khi score >= threshold; mẫu số 0 của
+precision/recall/F1 trả 0. PR yêu cầu ít nhất một nhãn dương; nếu thiếu thì báo
+lỗi để kiểm tra fold, không âm thầm ghi AUC. Điểm phải hữu hạn, có thể là score
+âm/dương chứ không bắt buộc nằm trong [0,1].
+
+Gom điểm bằng nhau trước khi tính PR, threshold tăng dần, recall giảm dần, thêm
+endpoint precision=1/recall=0 không có threshold tương ứng. Tích phân hình thang
+đảo sang recall tăng. AP là tổng bước recall nhân precision, lưu riêng với
+PR-AUC hình thang. Với score hằng, AP bằng tỷ lệ dương, còn AUC hình thang theo
+endpoint này bằng (1+tỷ lệ dương)/2. Không thay score bằng nhãn trước tính AUC.
+Kiểm thử đối chiếu sklearn precision_recall_curve/auc/average_precision_score
+và metrics nhị phân với zero_division=0.
+
 `logistic.py` hiện có sigmoid ổn định, trọng số cân bằng từ train và weighted
 Logistic loss/gradient và gradient descent bằng NumPy. `LogisticNumpy.fit` học hệ
 số, `predict_proba` trả hai cột theo `classes_ = [0, 1]`; `predict` dùng ngưỡng
