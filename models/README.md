@@ -28,7 +28,32 @@ mà chưa đạt sẽ cảnh báo. `loss_history_` gồm loss ban đầu và sau
 Nếu fit lại bị lỗi, trạng thái mô hình cũ được xóa để tránh dùng nhầm.
 
 Phân công theo kế hoạch: Cao Minh Luân. Triển khai trong phiên của Trí có AI hỗ
-trợ; không ghi nhận Luân đã thực hiện. PCA/LDA sẽ bổ sung sau.
+trợ; không ghi nhận Luân đã thực hiện. LDA sẽ bổ sung sau.
+
+PCA: `giam_chieu.py` có `PCANumpy` dùng NumPy SVD sau khi trừ trung bình train.
+`transform` giảm chiều; `inverse_transform` khôi phục gần đúng. Phương sai là
+`singular_values²/(n_train-1)`; tỷ lệ chia cho tổng phương sai của mọi chiều.
+PCA không tự chuẩn hóa, không dùng nhãn. Khi dùng CSV, cần tiền xử lý train-only
+trước PCA. Chạy ví dụ bằng `python -m models.giam_chieu`.
+
+Cột hằng/hạng thiếu có thể tạo chiều phương sai 0; không tự giảm k. Nếu toàn bộ
+train không có phương sai thì báo lỗi rõ ràng. Hướng PCA có thể đổi dấu mà vẫn
+đúng. Với nhóm trị riêng bằng nhau, so không gian chiếu của cả nhóm; nếu k cắt
+ngang nhóm bằng nhau, không được yêu cầu hai triển khai chọn cùng cơ sở con.
+Đối chiếu bằng `python -m models.doi_chieu_pca`, báo cáo tại
+`results/validation/doi_chieu_pca.json`. Sklearn dùng `svd_solver="full"`,
+`whiten=False`, cùng dữ liệu train và k. Ngưỡng sai lệch tuyệt đối là 1e-8.
+So ma trận chiếu `components.T @ components` và khôi phục ở trường hợp không
+cắt nhóm trị riêng bằng nhau. Nếu k cắt nhóm đó, so phương sai tối ưu của từng
+cơ sở trực chuẩn, không khẳng định hai phép chiếu/khôi phục phải giống nhau.
+Kiểm tra bao gồm phương sai khác nhau, hạng thiếu, giữ cả nhóm bằng nhau và
+cắt ngang nhóm bằng nhau. Chưa có kết quả PCA trên CSV Stroke.
+Tham khảo [PCA sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html).
+
+Khảo sát CSV: `python -m models.thu_pca` fit tiền xử lý/PCA trên 3270 mẫu train,
+transform 818 mẫu validation, giữ riêng test cuối. Xuất bảng phương sai, hệ số
+hướng chiếu và biểu đồ tích lũy tại `results/pca/`. Các mốc 80/90/95% chọn từ
+phương sai train; chưa chọn k theo hiệu năng phân loại hoặc nối PCA vào API.
 
 Demo dữ liệu thật: `python -m models.huan_luyen_thu`, báo cáo ở
 `results/training/logistic_demo.json`. Chia development thành train/validation
