@@ -1,0 +1,2 @@
+fold_id,repeat,fold,seed,n_train,n_evaluation,train_positive,evaluation_positive,n_test_used,n_features,bmi_median_train,converged,n_iter,loss_initial,loss_final,tp,fp,tn,fn,precision,recall,f1,threshold,pr_auc_trapezoid,average_precision,elapsed_seconds
+r01_f01,1,1,20262027,3270,818,159,40,0,21,28.0,True,435,0.6931471805599441,0.5522323220802995,34,225,553,6,0.13127413127413126,0.85,0.22742474916387959,0.5,0.2051387742503482,0.22027319449299293,0.11978009999984351

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "scope": "development_cv_smoke_check_partial",
+  "model_id": "logistic_numpy_balanced_fixed_l2_0_1",
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "cv_manifest_sha256": "379e2ce2a1f8b3bad631a010915098fc3028659cf55b177d5b4fdc0fbfe931e8",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1"
+  },
+  "config": {
+    "l2": 0.1,
+    "class_weight": "balanced",
+    "max_iter": 20000,
+    "tol": 1e-07,
+    "threshold": 0.5,
+    "selection": "fixed_a_priori_no_search",
+    "calibration": "none",
+    "projection": "none"
+  },
+  "n_development": 4088,
+  "n_test_reserved": 1022,
+  "n_test_used": 0,
+  "n_folds_expected": 25,
+  "n_folds_completed": 1,
+  "complete_25_folds": false,
+  "folds": [
+    {
+      "fold_id": "r01_f01",
+      "repeat": 1,
+      "fold": 1,
+      "seed": 20262027,
+      "n_train": 3270,
+      "n_evaluation": 818,
+      "train_positive": 159,
+      "evaluation_positive": 40,
+      "n_test_used": 0,
+      "n_features": 21,
+      "bmi_median_train": 28.0,
+      "converged": true,
+      "n_iter": 435,
+      "loss_initial": 0.6931471805599441,
+      "loss_final": 0.5522323220802995,
+      "tp": 34,
+      "fp": 225,
+      "tn": 553,
+      "fn": 6,
+      "precision": 0.13127413127413126,
+      "recall": 0.85,
+      "f1": 0.22742474916387959,
+      "threshold": 0.5,
+      "pr_auc_trapezoid": 0.2051387742503482,
+      "average_precision": 0.22027319449299293,
+      "elapsed_seconds": 0.11978009999984351
+    }
+  ],
+  "summary": {},
+  "elapsed_seconds": 0.12062570000034611,
+  "limitations": [
+    "fixed configuration, no inner tuning performed",
+    "no final holdout evaluation",
+    "uncalibrated scores and fixed threshold 0.5",
+    "no baseline or PCA/LDA comparison yet",
+    "repeated fold scores are dependent; sample std is descriptive, not a standard error",
+    "no model artifact saved or connected to API"
+  ]
+}
