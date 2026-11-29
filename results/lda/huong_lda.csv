@@ -1,0 +1,22 @@
+feature,LD1
+age,0.5050135338716248
+hypertension,0.30073295809913086
+heart_disease,0.5723613966833269
+avg_glucose_level,0.12917912123749736
+bmi,-0.0602488698963589
+gender_Female,0.1140603297430929
+gender_Male,0.09839734811973738
+gender_Other,-0.21245767795504908
+ever_married_No,0.10432680022041425
+ever_married_Yes,-0.10432680022765989
+work_type_Govt_job,-0.12451937528560167
+work_type_Never_worked,0.14392702880102445
+work_type_Private,-0.06542859799351464
+work_type_Self-employed,-0.25993411734669075
+work_type_children,0.30595506188365856
+Residence_type_Rural,0.002028281759847471
+Residence_type_Urban,-0.002028281772132419
+smoking_status_Unknown,-0.03732641988068364
+smoking_status_formerly smoked,0.08951336391847517
+smoking_status_never smoked,-0.0738269643387586
+smoking_status_smokes,0.021640020348306498
