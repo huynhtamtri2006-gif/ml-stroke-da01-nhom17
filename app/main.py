@@ -1,10 +1,14 @@
-"""Màn Tổng quan ban đầu và API thống kê CSV; chưa có mô hình dự đoán."""
+"""Màn Tổng quan và dự đoán bằng gói Logistic demo đã lưu."""
 
 from pathlib import Path
+import logging
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+from app.api.du_doan import router as du_doan_router
+from models.luu_mo_hinh import GOI_DEMO, nap_goi
 
 from data.kiem_ke import inspect_csv
 from data.nap import DUONG_DAN_CSV
@@ -16,14 +20,27 @@ BAO_CAO_TRAIN = STATIC.parents[1] / "results" / "preprocessing" / "kiem_tra_tien
 
 
 def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
-                 file_bao_cao_train=BAO_CAO_TRAIN):
+                 file_bao_cao_train=BAO_CAO_TRAIN, thu_muc_mo_hinh=None):
     ung_dung = FastAPI(title="DA-01 — Phân tích dữ liệu đột quỵ", version="0.1.0")
+    ung_dung.include_router(du_doan_router)
     duong_dan_csv = Path(duong_dan_csv)
+    # Chỉ nạp một lần khi tạo ứng dụng; request không fit hoặc đọc lại bundle.
+    ung_dung.state.goi_mo_hinh = None
+    if thu_muc_mo_hinh is not None:
+        try:
+            ung_dung.state.goi_mo_hinh = nap_goi(thu_muc_mo_hinh, duong_dan_csv, file_chia)
+        except Exception:
+            logging.getLogger(__name__).warning(
+                "Không nạp được gói Logistic demo; API dự đoán sẽ trả 503.", exc_info=True)
     ung_dung.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @ung_dung.get("/", include_in_schema=False)
     def tong_quan():
         return FileResponse(STATIC / "index.html")
+
+    @ung_dung.get("/du-doan", include_in_schema=False)
+    def man_du_doan():
+        return FileResponse(STATIC / "du-doan.html")
 
     @ung_dung.get("/api/thong-ke")
     def thong_ke():
@@ -51,7 +68,7 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
             },
             "generated_at_utc": bao_cao["generated_at_utc"],
             "warnings": bao_cao["warnings"],
-            "model_status": "not_implemented",
+            "model_status": "demo_ready" if ung_dung.state.goi_mo_hinh is not None else "unavailable",
         }
 
     @ung_dung.get("/api/mau")
@@ -67,4 +84,4 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     return ung_dung
 
 
-app = tao_ung_dung()
+app = tao_ung_dung(thu_muc_mo_hinh=GOI_DEMO)

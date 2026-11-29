@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Dự đoán</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/du-doan.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng">
+      <a href="/">Tổng quan</a><a href="/du-doan" aria-current="page">Dự đoán</a>
+      <button disabled title="Chưa triển khai">Huấn luyện</button>
+      <button disabled title="Chưa triển khai">Giảm chiều</button>
+      <button disabled title="Chưa triển khai">So sánh</button>
+      <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">STROKE PREDICTION DATASET</p>
+    <h1>Dự đoán từ hồ sơ</h1>
+    <p class="notice" id="model-notice">Đang kiểm tra trạng thái mô hình…</p>
+    <section class="panel">
+      <h2>Thông tin đầu vào</h2>
+      <p class="hint">Nhập đủ 10 trường. Với BMI chưa biết, chọn “Không có BMI”.
+        Các giá trị được gửi đến máy chủ để kiểm tra, không ghi hồ sơ vào file.</p>
+      <form id="prediction-form">
+        <fieldset id="profile-fields" aria-label="10 đặc trưng đầu vào">
+        <div class="form-grid">
+          <label for="gender">Giới tính
+            <select id="gender" name="gender" required><option value="">Chọn giới tính</option>
+              <option value="Female">Nữ</option><option value="Male">Nam</option><option value="Other">Khác</option></select></label>
+          <label for="age">Tuổi (năm)
+            <input id="age" name="age" type="number" min="0" step="any" required></label>
+          <label for="hypertension">Tăng huyết áp
+            <select id="hypertension" name="hypertension" required><option value="">Chọn</option>
+              <option value="0">Không</option><option value="1">Có</option></select></label>
+          <label for="heart_disease">Bệnh tim
+            <select id="heart_disease" name="heart_disease" required><option value="">Chọn</option>
+              <option value="0">Không</option><option value="1">Có</option></select></label>
+          <label for="ever_married">Đã từng kết hôn
+            <select id="ever_married" name="ever_married" required><option value="">Chọn</option>
+              <option value="No">Chưa</option><option value="Yes">Rồi</option></select></label>
+          <label for="work_type">Nhóm công việc
+            <select id="work_type" name="work_type" required><option value="">Chọn công việc</option>
+              <option value="Govt_job">Cơ quan nhà nước</option><option value="Never_worked">Chưa từng làm việc</option>
+              <option value="Private">Tư nhân</option><option value="Self-employed">Tự kinh doanh</option>
+              <option value="children">Trẻ em</option></select></label>
+          <label for="Residence_type">Nơi cư trú
+            <select id="Residence_type" name="Residence_type" required><option value="">Chọn nơi cư trú</option>
+              <option value="Rural">Nông thôn</option><option value="Urban">Thành thị</option></select></label>
+          <label for="avg_glucose_level">Đường huyết trung bình (theo dữ liệu nguồn)
+            <input id="avg_glucose_level" name="avg_glucose_level" type="number" min="0" step="any" required></label>
+          <div>
+            <label for="bmi">BMI<input id="bmi" name="bmi" type="number" min="0" step="any" required></label>
+            <label class="checkbox-label" for="bmi-missing"><input id="bmi-missing" type="checkbox">Không có BMI</label>
+          </div>
+          <label for="smoking_status">Tình trạng hút thuốc
+            <select id="smoking_status" name="smoking_status" required><option value="">Chọn tình trạng</option>
+              <option value="Unknown">Không rõ (Unknown)</option><option value="formerly smoked">Đã từng hút</option>
+              <option value="never smoked">Chưa từng hút</option><option value="smokes">Đang hút</option></select></label>
+        </div>
+        </fieldset>
+        <div class="form-actions">
+          <button type="button" id="fill-example">Điền ví dụ minh họa</button>
+          <button type="submit" id="predict-submit" class="primary">Dự đoán</button>
+        </div>
+      </form>
+      <p id="prediction-status" role="status" aria-live="polite">Chưa gửi hồ sơ.</p>
+      <section id="prediction-result" class="prediction-result" hidden aria-labelledby="result-title">
+        <h2 id="result-title">Kết quả từ mô hình demo</h2>
+        <dl>
+          <dt>Xác suất lớp 1 (chưa hiệu chuẩn)</dt><dd id="result-probability"></dd>
+          <dt>Nhãn tại ngưỡng đã lưu</dt><dd id="result-label"></dd>
+          <dt>Ngưỡng</dt><dd id="result-threshold"></dd>
+          <dt>Mô hình</dt><dd id="result-model"></dd>
+          <dt>Thời gian xử lý trên máy chủ</dt><dd id="result-time"></dd>
+        </dl>
+        <p id="result-warning" class="notice"></p>
+      </section>
+    </section>
+  </main>
+  <footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body>
+</html>

@@ -1,11 +1,21 @@
 # app
 
-Hiện có giao diện Tổng quan ban đầu và API thống kê; chưa có mô hình dự đoán.
+Hiện có giao diện Tổng quan và Dự đoán bằng Logistic demo đã lưu.
 Giao diện gọi API thật, có thẻ thống kê, phân bố nhãn, bảng thiếu, nguồn/hash,
-loading/error/thử lại. Sáu mục điều hướng đã có, chỉ Tổng quan hoạt động.
+loading/error/thử lại. Sáu mục điều hướng đã có, Tổng quan và Dự đoán hoạt động.
 Bảng 5 mẫu lấy qua `/api/mau` từ train của lượt kiểm tra tiền xử lý,
 có đủ 10 đặc trưng và nhãn. Bản chia/báo cáo phải khớp hash, chỉ số không lẫn test.
-Các màn khác chưa triển khai; cần kiểm tra giao diện trước nghiệm thu DA01-011.
+Các màn còn lại chưa triển khai.
+
+Tạo gói demo trước khi mở máy chủ:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m models.luu_mo_hinh
+```
+
+Lệnh huấn luyện chỉ dùng train trong tập phát triển, không dùng test cuối,
+lưu bộ tiền xử lý/mô hình trong `app/models/logistic_demo/` và kiểm tra lưu/nạp.
+Gói không nằm trên Git; phải tái tạo khi clone hoặc đổi phiên bản môi trường.
 
 Từ thư mục gốc dự án, dùng môi trường đã cài FastAPI/Uvicorn:
 
@@ -15,6 +25,16 @@ Từ thư mục gốc dự án, dùng môi trường đã cài FastAPI/Uvicorn:
 
 Mở `http://127.0.0.1:8000/` để xem giao diện.
 Mở `http://127.0.0.1:8000/api/thong-ke` để xem JSON.
+Mở `http://127.0.0.1:8000/du-doan` để nhập hồ sơ hoặc điền ví dụ.
+`GET /api/mo-hinh` báo trạng thái gói; `POST /api/du-doan` trả xác suất lớp 1,
+nhãn theo ngưỡng 0.5, định danh mô hình, thời gian inference trên máy chủ và giới hạn.
+Đây là mô hình demo chưa hiệu chuẩn, không phải nguy cơ đột quỵ theo thời gian.
+Thời gian trả về không bao gồm độ trễ mạng hoặc toàn bộ xử lý HTTP.
+
+Gói được nạp một lần khi khởi tạo app; request không fit hoặc nạp lại. Khi tái tạo
+gói trong lúc máy chủ đang chạy, phải khởi động lại máy chủ để dùng gói mới.
+Thiếu/sai gói hoặc lỗi inference trả 503; hồ sơ sai trả 422. Trang Tổng quan vẫn
+hoạt động khi chưa có gói mô hình. Chi tiết tại `docs/artifact-contract.md`.
 Không mở index.html bằng file:// hoặc Live Server; dùng cùng máy chủ FastAPI.
 Giữ Terminal đang chạy; Ctrl+C dừng máy chủ.
 `app.main:app` nghĩa là lấy đối tượng `app` từ file `app/main.py`.

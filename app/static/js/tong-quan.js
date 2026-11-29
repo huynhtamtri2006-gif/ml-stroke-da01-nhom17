@@ -34,6 +34,9 @@ function hienThi(data) {
   text("filename", data.source.filename);
   text("sha256", data.source.sha256);
   text("generated", new Date(data.generated_at_utc).toLocaleString("vi-VN"));
+  text("model-state", data.model_status === "demo_ready"
+    ? "Đã nạp Logistic demo. Mở màn Dự đoán để thử; mô hình chưa đánh giá test cuối hoặc hiệu chuẩn."
+    : "Chưa nạp được mô hình. Màn Dự đoán sẽ báo chưa sẵn sàng.");
   const warnings = byId("warning-list");
   warnings.replaceChildren();
   for (const warning of data.warnings) {
