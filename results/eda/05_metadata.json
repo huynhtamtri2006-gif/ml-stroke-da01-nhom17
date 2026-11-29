@@ -1,0 +1,31 @@
+{
+  "subset": "development_only",
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "n_development": 4088,
+  "n_test_used_for_eda": 0,
+  "holdout_seed": 20262027,
+  "versions": {
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1"
+  },
+  "label_counts": {
+    "0": 3889,
+    "1": 199
+  },
+  "purpose": "descriptive_eda_not_model_performance",
+  "columns": [
+    "age",
+    "hypertension",
+    "heart_disease",
+    "avg_glucose_level",
+    "bmi"
+  ],
+  "method": "pearson",
+  "missing_strategy": "pairwise_complete_observations",
+  "imputed": false,
+  "target_included": false,
+  "id_included": false,
+  "pair_counts_file": "05_so_mau_tung_cap.csv",
+  "note": "Chỉ mô tả quan hệ tuyến tính; không chứng minh nhân quả hoặc hiệu năng phân loại."
+}

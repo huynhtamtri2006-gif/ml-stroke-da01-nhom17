@@ -1,0 +1,17 @@
+cot,nhom,stroke_0,stroke_1,tong_ho_so,ty_le_nhan_1_phan_tram
+gender,Female,2301,112,2413,4.641525072523829
+gender,Male,1587,87,1674,5.197132616487455
+gender,Other,1,0,1,0.0
+ever_married,No,1360,19,1379,1.3778100072516315
+ever_married,Yes,2529,180,2709,6.64451827242525
+work_type,Govt_job,504,28,532,5.263157894736842
+work_type,Never_worked,14,0,14,0.0
+work_type,Private,2213,119,2332,5.102915951972556
+work_type,Self-employed,614,50,664,7.530120481927711
+work_type,children,544,2,546,0.3663003663003663
+Residence_type,Rural,1918,93,2011,4.624564893088015
+Residence_type,Urban,1971,106,2077,5.1035146846413095
+smoking_status,Unknown,1204,37,1241,2.9814665592264302
+smoking_status,formerly smoked,652,61,713,8.55539971949509
+smoking_status,never smoked,1443,67,1510,4.437086092715232
+smoking_status,smokes,590,34,624,5.448717948717949
