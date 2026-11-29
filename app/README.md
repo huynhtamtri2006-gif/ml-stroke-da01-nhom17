@@ -74,3 +74,26 @@ Mã và kiểm thử có AI hỗ trợ. Trí trực tiếp kiểm tra rồi quy�
 Giao diện dùng HTML/CSS/JS cục bộ, không tải thư viện giao diện qua CDN.
 Các kiểm thử kiểm tra API và truy cập tài nguyên; bố cục thực tế cần kiểm tra
 trên trình duyệt ở các kích thước theo đề trước khi nghiệm thu.
+
+## Giảm chiều
+
+Sinh hiện vật từ train demo trước khi mở màn hình:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m analysis.ve_hinh
+```
+
+Mở `http://127.0.0.1:8000/giam-chieu` trên máy chủ FastAPI. Trang đọc kết quả đã
+lưu, không fit lại khi truy cập. Chọn k=2..21 để xem phương sai giữ lại và hệ số
+các hướng được giữ. PC1–PC2 cố định khi đổi k; không có chuyển động điểm giả.
+Các nút 80/90/95% chọn k tối thiểu theo phương sai train. Hệ số hiển thị là phần
+tử vector riêng đơn vị trên đặc trưng sau tiền xử lý, không phải feature importance.
+
+API `/api/giam-chieu` kiểm tra schema/hash/partition/hệ số trước khi trả dữ liệu.
+API `/api/giam-chieu/tep/{ten_tep}` chỉ cho các PNG/CSV/JSON đã định trước;
+PNG/CSV được đối chiếu SHA-256. Không cho đường dẫn tùy ý. Thiếu/sai hiện vật
+trả 503 và giao diện cho tải lại. Có thể tải CSV tọa độ và JSON để xem sau khi tắt app.
+
+Đây là một lượt chia demo development, không phải kết quả 25-fold CV, hiệu năng
+phân loại hoặc test cuối. Tọa độ LDA không phải xác suất. Kết quả gốc, hình và
+giới hạn tại `results/giam_chieu/README.md`.

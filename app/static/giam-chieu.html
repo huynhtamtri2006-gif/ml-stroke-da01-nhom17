@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Giảm chiều</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/giam-chieu.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng">
+      <a href="/">Tổng quan</a><a href="/du-doan">Dự đoán</a><a href="/huan-luyen">Huấn luyện</a>
+      <a href="/giam-chieu" aria-current="page">Giảm chiều</a>
+      <button disabled title="Chưa triển khai">So sánh</button>
+      <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
+    </nav>
+  </header>
+  <main id="reduction-main" aria-busy="true">
+    <div class="page-heading">
+      <div><p class="eyebrow">PCA &amp; FISHER LDA</p><h1>Giảm chiều</h1>
+        <p>Khám phá phương sai và tọa độ chiếu của dữ liệu.</p></div>
+      <button id="reduction-reload" class="primary" type="button">Tải lại kết quả</button>
+    </div>
+    <p id="reduction-status" role="status" aria-live="polite">Đang tải kết quả…</p>
+    <div id="reduction-content" hidden>
+      <p class="notice">Tiền xử lý, PCA và LDA chỉ học trên train của một lượt chia demo.
+        Validation chỉ được biến đổi. Đây là hình mô tả, chưa phải so sánh hiệu năng phân loại hoặc kết quả CV.</p>
+      <section class="panel reduction-panel">
+        <h2>Phạm vi dữ liệu</h2><p id="reduction-scope"></p>
+        <p class="hint">PCA không dùng nhãn khi học hướng; nhãn chỉ tô màu sau khi chiếu. LDA dùng nhãn train.</p>
+        <details><summary>Nguồn và tải kết quả</summary><p id="reduction-hash" class="hash"></p>
+          <div class="form-actions">
+            <a href="/api/giam-chieu/tep/giam_chieu.json" download>Báo cáo JSON</a>
+            <a href="/api/giam-chieu/tep/toa_do_pca.csv" download>Tọa độ PCA (CSV)</a>
+            <a href="/api/giam-chieu/tep/toa_do_lda.csv" download>Tọa độ LDA (CSV)</a>
+          </div>
+        </details>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Chọn số chiều PCA</h2>
+        <label for="pca-k">Số chiều giữ lại k: <output id="pca-k-value" for="pca-k">—</output></label>
+        <input id="pca-k" type="range" min="2" max="21" step="1" value="2" disabled>
+        <div class="form-actions" id="variance-presets">
+          <button class="secondary" type="button" data-target="0.80">Giữ ≥ 80%</button>
+          <button class="secondary" type="button" data-target="0.90">Giữ ≥ 90%</button>
+          <button class="secondary" type="button" data-target="0.95">Giữ ≥ 95%</button>
+        </div>
+        <p id="pca-k-summary" role="status" aria-live="polite"></p>
+        <p class="hint">Phương sai giữ lại không phải độ chính xác dự đoán. Đổi k chỉ cập nhật thông tin số chiều;
+          tọa độ PC1–PC2 vẫn giữ nguyên với k ≥ 2.</p>
+        <figure><img id="variance-image" alt="Biểu đồ phương sai từng thành phần PCA và phương sai tích lũy trên train">
+          <figcaption>Phương sai được tính trên train, không phải validation.</figcaption></figure>
+        <details><summary>Bảng phương sai đầy đủ</summary>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng phương sai PCA">
+            <table><thead><tr><th>Thành phần</th><th>Phương sai</th><th>Tỷ lệ</th><th>Tích lũy</th><th>Giữ lại</th></tr></thead>
+              <tbody id="variance-rows"></tbody></table>
+          </div>
+        </details>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Tọa độ PC1–PC2</h2>
+        <figure><img id="scatter-image" alt="Các tọa độ PC1–PC2 thật, riêng train và validation; nhãn 0 hình tròn, nhãn 1 hình tam giác">
+          <figcaption>Hai lớp có thể chồng lấp. Không suy ra hiệu năng phân loại chỉ từ hình chiếu.</figcaption></figure>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Hệ số hướng PCA (loadings)</h2>
+        <p class="hint">Hệ số trong vector riêng đơn vị trên các đặc trưng sau tiền xử lý;
+          không phải độ quan trọng dự đoán hoặc hệ số tương quan. Dấu của cả hướng có thể đảo mà giữ cùng phép chiếu.</p>
+        <label for="pca-component">Xem hệ số của <select id="pca-component" disabled></select></label>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng hệ số hướng PCA">
+          <table><thead><tr><th>Đặc trưng sau tiền xử lý</th><th>Hệ số có dấu</th></tr></thead>
+            <tbody id="coefficient-rows"></tbody></table>
+        </div>
+        <details><summary>Hình hệ số PC1 và PC2</summary>
+          <figure><img id="coefficient-image" alt="Hệ số có dấu của 21 đặc trưng trong hai hướng PC1 và PC2"></figure>
+        </details>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Phân bố LDA một chiều</h2><p id="lda-summary"></p>
+        <figure><img id="lda-image" alt="Histogram tọa độ LD1 của hai lớp, riêng train và validation">
+          <figcaption>Trục dọc là tỷ lệ trong từng lớp, không phản ánh tỷ lệ mắc trong toàn bộ mẫu.
+            LD1 là tọa độ chiếu, không phải xác suất.</figcaption></figure>
+        <p class="notice">Chưa có kết quả so sánh phân loại sau PCA/LDA. Chưa chọn k hoặc ridge bằng inner tuning;
+          không dùng các hình này làm kết quả test cuối.</p>
+      </section>
+    </div>
+  </main>
+  <footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body>
+</html>
