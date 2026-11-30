@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · Ngưỡng cảnh báo</title><link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/nguong.js?v=2" defer></script></head>
+<body>
+  <header class="topbar"><div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng"><a href="/">Tổng quan</a><a href="/du-doan">Dự đoán</a>
+      <a href="/huan-luyen">Huấn luyện</a><a href="/giam-chieu">Giảm chiều</a><a href="/so-sanh">So sánh</a>
+      <a href="/nguong-canh-bao" aria-current="page">Ngưỡng cảnh báo</a></nav></header>
+  <main id="threshold-main" aria-busy="true">
+    <div class="page-heading"><div><p class="eyebrow">KHÁM PHÁ TRÊN VALIDATION DEMO</p><h1>Ngưỡng cảnh báo</h1>
+      <p>Xem ngưỡng thay đổi cảnh báo, FP và FN như thế nào.</p></div>
+      <button id="threshold-reload" class="primary" type="button">Tải lại dữ liệu</button></div>
+    <p id="threshold-status" role="status" aria-live="polite">Đang tải dữ liệu…</p>
+    <div id="threshold-content" hidden>
+      <section class="panel reduction-panel">
+        <h2>Cấu hình và phạm vi</h2>
+        <label>Cấu hình có hiện vật tương thích <select aria-label="Cấu hình mô hình"><option>Logistic NumPy balanced · BMI trung vị train · chưa hiệu chuẩn</option></select></label>
+        <p id="threshold-scope" class="notice"></p>
+        <p>Logistic dùng đủ 21 đặc trưng; PCA 2D và LDA 1D chỉ minh họa cùng hồ sơ.
+          Cả bộ tiền xử lý, Logistic, PCA và LDA đều học trên train của lượt demo.</p>
+        <p class="notice">Ngưỡng đang thử không phải ngưỡng tối ưu và không được lưu thành ngưỡng mô hình chính.
+          Đây là khám phá validation, chưa phải kết quả 25-fold CV hoặc test cuối.
+          Score chưa hiệu chuẩn, không phải nguy cơ đột quỵ theo thời gian.</p>
+        <details><summary>Nguồn và tải dữ liệu</summary><p id="threshold-source" class="hash"></p>
+          <div class="form-actions"><a href="/api/nguong/tep/validation.csv" download>Score và tọa độ validation CSV</a>
+            <a href="/api/nguong/tep/nguong.json" download>Metadata JSON</a></div></details>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Thử ngưỡng</h2>
+        <label for="threshold-slider">Ngưỡng hiện tại: <output id="threshold-value">0,5</output></label>
+        <input id="threshold-slider" type="range" min="0" max="1" step="any" value="0.5">
+        <label for="threshold-number">Nhập ngưỡng từ 0 đến 1 <input id="threshold-number" type="number" min="0" max="1" step="any" value="0.5"></label>
+        <button id="threshold-reset" class="secondary" type="button">Về 0,5</button>
+        <p id="threshold-error" class="hint" role="status"></p>
+        <p class="hint">Cảnh báo khi score ≥ ngưỡng. Đổi ngưỡng không đổi score, tọa độ hoặc PR-AUC/AP.
+          Precision/Recall/F1 trả 0 khi mẫu số bằng 0.</p>
+        <div class="cards threshold-cards" aria-live="polite">
+          <article class="card"><h3>Precision</h3><p id="threshold-precision" class="value"></p></article>
+          <article class="card"><h3>Recall</h3><p id="threshold-recall" class="value"></p></article>
+          <article class="card"><h3>F1</h3><p id="threshold-f1" class="value"></p></article>
+          <article class="card"><h3>Số cảnh báo</h3><p id="threshold-alerts" class="value"></p></article>
+        </div>
+        <div class="table-wrap"><table class="confusion"><caption>Ma trận trên toàn bộ validation đang hiển thị, không gồm điểm nhập thử</caption>
+          <thead><tr><th>Nhãn thật ↓ / Dự đoán →</th><th>0 · không cảnh báo</th><th>1 · cảnh báo</th></tr></thead>
+          <tbody><tr><th>0</th><td id="threshold-tn"></td><td id="threshold-fp"></td></tr>
+            <tr><th>1</th><td id="threshold-fn"></td><td id="threshold-tp"></td></tr></tbody></table></div>
+        <p id="threshold-auc" class="hint"></p>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Hai hình chiếu cùng hồ sơ</h2>
+        <p>Chấm xanh: nhãn thật 0; tam giác nâu: nhãn thật 1. Viền cam: đang cảnh báo.
+          Viền đen lớn: hồ sơ đang chọn. Hình thoi tím: hồ sơ nhập thử, chưa có nhãn.</p>
+        <label>Chọn hồ sơ validation <select id="threshold-point"></select></label>
+        <p id="threshold-selection" class="notice" aria-live="polite"></p>
+        <div class="grid threshold-plots">
+          <figure><svg id="threshold-pca" viewBox="0 0 600 360" role="img" aria-label="PCA hai chiều, các hồ sơ validation"></svg><figcaption>PC1–PC2. Bấm điểm để chọn cùng hồ sơ trên cả hai hình.</figcaption></figure>
+          <figure><svg id="threshold-lda" viewBox="0 0 600 180" role="img" aria-label="LDA một chiều, các hồ sơ validation trên cùng một đường"></svg><figcaption>LD1 trên một đường ngang, không thêm chiều LDA giả. Các điểm có thể chồng nhau.</figcaption></figure>
+        </div>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Nhập hồ sơ giả định và chiếu điểm</h2>
+        <p class="hint">Nhập 10 đặc trưng, không nhập nhãn. Hồ sơ được gửi để inference, không lưu vào file;
+          điểm mới không tham gia confusion matrix hoặc các độ đo.</p>
+        <form id="threshold-form"><fieldset id="threshold-fields"><div class="form-grid">
+          <label>Giới tính<select name="gender" required><option value="Female">Nữ</option><option value="Male">Nam</option><option value="Other">Khác</option></select></label>
+          <label>Tuổi (năm)<input name="age" type="number" min="0" step="any" required></label>
+          <label>Tăng huyết áp<select name="hypertension" required><option value="0">Không</option><option value="1">Có</option></select></label>
+          <label>Bệnh tim<select name="heart_disease" required><option value="0">Không</option><option value="1">Có</option></select></label>
+          <label>Đã từng kết hôn<select name="ever_married" required><option value="No">Chưa</option><option value="Yes">Rồi</option></select></label>
+          <label>Công việc<select name="work_type" required><option value="Govt_job">Cơ quan nhà nước</option><option value="Never_worked">Chưa làm việc</option><option value="Private">Tư nhân</option><option value="Self-employed">Tự kinh doanh</option><option value="children">Trẻ em</option></select></label>
+          <label>Nơi cư trú<select name="Residence_type" required><option value="Rural">Nông thôn</option><option value="Urban">Thành thị</option></select></label>
+          <label>Đường huyết trung bình (theo dữ liệu nguồn)<input name="avg_glucose_level" type="number" min="0" step="any" required></label>
+          <div><label>BMI<input name="bmi" type="number" min="0" step="any" required></label>
+            <label class="checkbox-label"><input id="threshold-missing" type="checkbox">Không có BMI</label></div>
+          <label>Hút thuốc<select name="smoking_status" required><option value="Unknown">Không rõ</option><option value="formerly smoked">Đã từng hút</option><option value="never smoked">Chưa từng hút</option><option value="smokes">Đang hút</option></select></label>
+        </div></fieldset><div class="form-actions"><button id="threshold-example" class="secondary" type="button">Điền ví dụ minh họa</button>
+          <button id="threshold-submit" class="primary" type="submit">Dự đoán và chiếu điểm</button>
+          <button id="threshold-clear" class="secondary" type="button">Xóa điểm nhập thử</button></div></form>
+        <p id="threshold-profile-status" role="status" aria-live="polite">Chưa gửi hồ sơ.</p>
+      </section>
+    </div>
+  </main><footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body></html>

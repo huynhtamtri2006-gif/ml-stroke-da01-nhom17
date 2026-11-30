@@ -1,9 +1,9 @@
 # app
 
 Hiện có Tổng quan, Dự đoán bằng Logistic demo đã lưu, Huấn luyện chạy nền,
-Giảm chiều và So sánh kết quả CV.
+Giảm chiều, So sánh kết quả CV và Ngưỡng cảnh báo.
 Giao diện gọi API thật, có thẻ thống kê, phân bố nhãn, bảng thiếu, nguồn/hash,
-loading/error/thử lại. Năm màn hoạt động; Ngưỡng cảnh báo chưa triển khai.
+loading/error/thử lại. Sáu màn đã có mã; màn Ngưỡng đang chờ kiểm tra trình duyệt.
 Bảng 5 mẫu lấy qua `/api/mau` từ train của lượt kiểm tra tiền xử lý,
 có đủ 10 đặc trưng và nhãn. Bản chia/báo cáo phải khớp hash, chỉ số không lẫn test.
 
@@ -124,3 +124,29 @@ thông báo riêng, mất mạng/timeout cho thử lại và ẩn số liệu c�
 Kiểm tra trên trình duyệt: ba phạm vi có 29/8/6 dòng; đổi PR-AUC/AP/F1; tải CSV
 tổng hợp/từng fold đúng phạm vi; bố cục 1920/768; thử mất mạng rồi tải lại.
 Kiểm thử API không thay thế kiểm tra bố cục và tải file trực tiếp trên trình duyệt.
+
+## Ngưỡng cảnh báo và hai hình chiếu
+
+Sinh demo offline trước khi mở trang:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m analysis.nguong
+```
+
+Mở `http://127.0.0.1:8000/nguong-canh-bao`. Dùng toàn bộ 818 validation demo
+cho metrics, PCA2D và LDA1D; không dùng test cuối. Một cấu hình Logistic balanced
+L2=.1 cố định, BMI trung vị train, chưa hiệu chuẩn. Slider/ô số [0,1] đồng bộ,
+p>=t cảnh báo; score/tọa độ/PR-AUC/AP không đổi khi đổi ngưỡng. Không ghi ngưỡng
+đang thử thành ngưỡng mô hình chính. Ma trận mặc định .5: TN573/FP205/FN9/TP31.
+
+Chọn điểm hoặc mã dòng để liên kết hai hình; LDA có một trục, không chiều giả.
+Form 10 đặc trưng, BMI có thể thiếu; POST `/api/nguong/chieu` chỉ inference
+bằng tham số JSON đã lưu, không fit. Hồ sơ mới không lưu file và không tính
+vào metrics khi chưa có nhãn. GET `/api/nguong` kiểm tra schema/hash/phân hoạch
+và score/tọa độ; thiếu/sai hiện vật 503. CSV/JSON tải qua whitelist
+`/api/nguong/tep/{name}`. Không thay bundle của màn Dự đoán hoặc kết quả CV.
+
+Kiểm tra trình duyệt: thử ngưỡng 0/.5/1; số cảnh báo không tăng khi tăng ngưỡng;
+chọn cùng điểm ở hai hình; điền ví dụ và thêm/xóa điểm tím không đổi tổng 818;
+BMI thiếu/input sai; mất mạng/tải lại; bố cục 1920/768. Chưa tự động xác nhận
+các tương tác trình duyệt; xem `docs/notes/DA01_023_NGUONG_CANH_BAO.md`.

@@ -67,6 +67,17 @@ dd { margin: 0; overflow-wrap: anywhere; }
 #comparison-status[data-kind="error"] { background: #fceae7; color: #8e251d; }
 .comparison-table { min-width: 1120px; }
 .comparison-table td, .comparison-table th { white-space: nowrap; }
+#threshold-status { padding: 12px 16px; border-radius: 6px; background: #eaf0f7; }
+#threshold-status[data-kind="error"] { color: #8e251d; background: #fceae7; }
+#threshold-slider { display: block; width: 100%; margin: 20px 0; accent-color: #174d81; }
+#threshold-number { font: inherit; padding: 8px; width: 120px; margin: 0 12px 12px 0; }
+#threshold-fields { margin: 0; padding: 0; border: 0; min-width: 0; }
+#threshold-point { max-width: 100%; }
+.threshold-plots { align-items: start; margin-top: 20px; }
+.threshold-plots figure { min-width: 0; margin: 0; }
+.threshold-plots svg { display: block; width: 100%; height: auto; background: #f8fafc; border-radius: 8px; }
+.threshold-cards .value { font-size: 26px; }
+.confusion { min-width: 460px; }
 .samples { margin-bottom: 22px; }
 #sample-table { min-width: 1280px; }
 #sample-table td, #sample-table th { text-align: left; white-space: nowrap; }
