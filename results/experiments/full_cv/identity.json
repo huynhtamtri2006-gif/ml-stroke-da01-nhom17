@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "cv_manifest_sha256": "f95f82b8a4d2f928ecc74dd526d7e640fec46bdf3a7b2aa730c0360bd41f332d",
+  "configs": [
+    {
+      "config_id": "always_negative",
+      "model_id": "always_negative",
+      "projection": "full"
+    },
+    {
+      "config_id": "logistic_numpy_unweighted",
+      "model_id": "logistic_numpy_unweighted",
+      "projection": "full"
+    },
+    {
+      "config_id": "logistic_sklearn_balanced",
+      "model_id": "logistic_sklearn_balanced",
+      "projection": "full"
+    },
+    {
+      "config_id": "random_forest_balanced",
+      "model_id": "random_forest_balanced",
+      "projection": "full"
+    },
+    {
+      "config_id": "weighted_lr_full",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "full"
+    },
+    {
+      "config_id": "pca_k02",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 2
+    },
+    {
+      "config_id": "pca_k03",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 3
+    },
+    {
+      "config_id": "pca_k04",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 4
+    },
+    {
+      "config_id": "pca_k05",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 5
+    },
+    {
+      "config_id": "pca_k06",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 6
+    },
+    {
+      "config_id": "pca_k07",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 7
+    },
+    {
+      "config_id": "pca_k08",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 8
+    },
+    {
+      "config_id": "pca_k09",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 9
+    },
+    {
+      "config_id": "pca_k10",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 10
+    },
+    {
+      "config_id": "pca_k11",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 11
+    },
+    {
+      "config_id": "pca_k12",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 12
+    },
+    {
+      "config_id": "pca_k13",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 13
+    },
+    {
+      "config_id": "pca_k14",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 14
+    },
+    {
+      "config_id": "pca_k15",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 15
+    },
+    {
+      "config_id": "pca_k16",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 16
+    },
+    {
+      "config_id": "pca_k17",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 17
+    },
+    {
+      "config_id": "pca_k18",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 18
+    },
+    {
+      "config_id": "pca_k19",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 19
+    },
+    {
+      "config_id": "pca_k20",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 20
+    },
+    {
+      "config_id": "pca_k21",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "k": 21
+    },
+    {
+      "config_id": "pca_var80",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "variance_target": 0.8
+    },
+    {
+      "config_id": "pca_var90",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "variance_target": 0.9
+    },
+    {
+      "config_id": "pca_var95",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "pca",
+      "variance_target": 0.95
+    },
+    {
+      "config_id": "lda_1d",
+      "model_id": "logistic_numpy_balanced",
+      "projection": "lda",
+      "ridge": 1e-06
+    }
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1"
+  },
+  "code_sha256": {
+    "experiments/chay_day_du.py": "7678bf7800be9e898c67c04ed82d6b653e23728c30e3a7345d742ec72fa32032",
+    "experiments/cau_hinh.py": "cd9b7244af1dd2b1821be4119fe330a9092f5ab59e73bad6882ff471ffe5aae4",
+    "models/baselines.py": "66e126f4e4ce8259e954a1c256be19cc8d816c023dd488394c7a230c59d532c9",
+    "models/logistic.py": "5e21832096083f2273b158d1edba64ac9797e84fe2b89e8287407ebd6aa9679c",
+    "models/giam_chieu.py": "5d83e2d84dd00fbffd4f15ccb5426e846cc7f2932b0b1e6f655a1febd3dd031f",
+    "models/metrics.py": "2816af8264c11135533b8349b5f8bf8e4272246771ce80b7aa57db574da1d922",
+    "models/thu_pca.py": "e25f8fe8db5edfb4989a8ecd26937418b793a74dd0b88964a3c4caaea976af6b",
+    "data/tien_xu_ly.py": "aea278994d52fc198cd90b2db69fc6a821e7886a8fe66c03ca4a00f896305604",
+    "experiments/chia_fold.py": "8564b863249602126bf2e4758f47bd4bde832ecebd083f62eea7f5e1c5433ad0",
+    "data/nap.py": "3a7deea9a3f9fac3ac941319932690431fc11a099f086306e01e8ff2ea6e3e7f",
+    "data/chia_du_lieu.py": "9940ae244f24615dc0ab5b5df3068b7a47d4710c9c960e305e0279d236bbbb8d",
+    "data/thu_tien_xu_ly.py": "5371184f35624189838961a6a857b95fbe352a7de401f15d22a3b7f88c97e907"
+  },
+  "threshold": 0.5,
+  "calibration": "none"
+}

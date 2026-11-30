@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "audited_at_utc": "2026-11-30T14:01:41.453836+00:00",
+  "audited_by": "AI artifact audit; experiment execution by Tri confirmed in terminal screenshot",
+  "run_signature": "b9e1ec96e3b61be5f95a49eb65d2577a3ea856c2399c59fd5a0dba1fa8570e3a",
+  "n_configurations": 29,
+  "n_outer_folds": 25,
+  "n_metric_records": 725,
+  "n_predictions": 592760,
+  "n_test_used": 0,
+  "metrics_file_sha256": "214fb98b698ad60f7b1ac600138784216ea126bc536c9561b38fbe19c930cd01",
+  "checks": {
+    "resume_verified_all_checkpoint_sources_scores_labels_metrics": true,
+    "exactly_25_unique_fold_ids_per_configuration": true,
+    "aggregate_csv_matches_checkpoint_metrics": true,
+    "inner_splits_partition_outer_train_only": true,
+    "selected_params_match_inner_tuning_rule": true,
+    "all_thresholds_fixed_0_5": true
+  },
+  "scope": "development_nested_cv_artifact_audit_not_final_holdout_or_statistical_comparison"
+}
