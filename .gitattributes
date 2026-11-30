@@ -1,2 +1,6 @@
 # Preserve the original CSV bytes and SHA-256 on clone across operating systems.
 data/raw/healthcare-dataset-stroke-data.csv -text
+# Numeric threshold artifacts are verified byte-for-byte by their manifest.
+results/threshold/nguong.json -text
+results/threshold/pipeline.json -text
+results/threshold/validation.csv -text
