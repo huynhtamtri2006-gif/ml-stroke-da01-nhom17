@@ -13,7 +13,7 @@
     <nav aria-label="Các màn hình của ứng dụng">
       <a href="/">Tổng quan</a><a href="/du-doan">Dự đoán</a><a href="/huan-luyen">Huấn luyện</a>
       <a href="/giam-chieu" aria-current="page">Giảm chiều</a>
-      <button disabled title="Chưa triển khai">So sánh</button>
+      <a href="/so-sanh">So sánh</a>
       <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
     </nav>
   </header>
@@ -82,8 +82,8 @@
         <figure><img id="lda-image" alt="Histogram tọa độ LD1 của hai lớp, riêng train và validation">
           <figcaption>Trục dọc là tỷ lệ trong từng lớp, không phản ánh tỷ lệ mắc trong toàn bộ mẫu.
             LD1 là tọa độ chiếu, không phải xác suất.</figcaption></figure>
-        <p class="notice">Chưa có kết quả so sánh phân loại sau PCA/LDA. Chưa chọn k hoặc ridge bằng inner tuning;
-          không dùng các hình này làm kết quả test cuối.</p>
+        <p class="notice">Kết quả phân loại qua 25 fold nằm ở màn <a href="/so-sanh">So sánh</a>.
+          Các hình demo ở đây không dùng để chọn k hoặc ridge; không dùng làm kết quả test cuối.</p>
       </section>
     </div>
   </main>

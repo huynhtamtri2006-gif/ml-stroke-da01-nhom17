@@ -1,11 +1,11 @@
 # app
 
-Hiện có Tổng quan, Dự đoán bằng Logistic demo đã lưu và màn Huấn luyện chạy nền.
+Hiện có Tổng quan, Dự đoán bằng Logistic demo đã lưu, Huấn luyện chạy nền,
+Giảm chiều và So sánh kết quả CV.
 Giao diện gọi API thật, có thẻ thống kê, phân bố nhãn, bảng thiếu, nguồn/hash,
-loading/error/thử lại. Sáu mục điều hướng đã có, ba màn đầu hoạt động.
+loading/error/thử lại. Năm màn hoạt động; Ngưỡng cảnh báo chưa triển khai.
 Bảng 5 mẫu lấy qua `/api/mau` từ train của lượt kiểm tra tiền xử lý,
 có đủ 10 đặc trưng và nhãn. Bản chia/báo cáo phải khớp hash, chỉ số không lẫn test.
-Các màn còn lại chưa triển khai.
 
 Màn Huấn luyện: mở `/huan-luyen`, giữ cấu hình mặc định và bấm Bắt đầu huấn luyện.
 Trang tự theo dõi tác vụ, hiển thị số bước/loss và kết quả validation. Dừng tác
@@ -97,3 +97,30 @@ trả 503 và giao diện cho tải lại. Có thể tải CSV tọa độ và J
 Đây là một lượt chia demo development, không phải kết quả 25-fold CV, hiệu năng
 phân loại hoặc test cuối. Tọa độ LDA không phải xác suất. Kết quả gốc, hình và
 giới hạn tại `results/giam_chieu/README.md`.
+
+## So sánh
+
+Sau khi DA01-020 có đủ 725 dòng và khảo sát BMI có đủ 350 dòng:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m analysis.so_sanh
+```
+
+Lệnh kiểm tra lại checkpoint/score và tổng hợp offline, không fit. Sinh JSON,
+CSV tổng hợp/từng fold và 15 PNG tại `results/comparison/`. Mở
+`http://127.0.0.1:8000/so-sanh` trên cùng máy chủ FastAPI.
+
+Ba phạm vi riêng: full CV 29 cấu hình, BMI có quan sát 8 cấu hình, BMI toàn
+evaluation 6 cấu hình. Không gộp cohort. Mỗi cấu hình 25 fold, mean ± sample std
+(ddof=1), ngưỡng 0.5, chưa hiệu chuẩn, test cuối 0. Có số mẫu/ca dương bị loại,
+số chiều và phương sai PCA90 train. Chưa có Wilcoxon/kết luận phương án thắng.
+
+`GET /api/so-sanh` chỉ đọc báo cáo có kiểm tra schema/hash nguồn, kết quả nguồn,
+số fold/cohort. `GET /api/so-sanh/tep/{name}` kiểm tra SHA-256 và whitelist cho
+PNG/CSV/JSON, hỗ trợ download. Đổi phạm vi cập nhật bảng/biểu đồ và các liên kết
+CSV tương ứng; không gọi runner. Thiếu/sai dữ liệu trả 503, lỗi tải hình có
+thông báo riêng, mất mạng/timeout cho thử lại và ẩn số liệu cũ.
+
+Kiểm tra trên trình duyệt: ba phạm vi có 29/8/6 dòng; đổi PR-AUC/AP/F1; tải CSV
+tổng hợp/từng fold đúng phạm vi; bố cục 1920/768; thử mất mạng rồi tải lại.
+Kiểm thử API không thay thế kiểm tra bố cục và tải file trực tiếp trên trình duyệt.

@@ -97,7 +97,7 @@ class APIGiamChieuTest(unittest.IsolatedAsyncioTestCase):
         page = (await self.request("/giam-chieu")).text
         self.assertIn('aria-current="page">Giảm chiều', page)
         self.assertIn('id="pca-k"', page)
-        self.assertIn("Chưa có kết quả so sánh", page)
+        self.assertIn("Kết quả phân loại qua 25 fold", page)
         for path in ("/static/css/style.css", "/static/js/giam-chieu.js"):
             self.assertEqual((await self.request(path)).status_code, 200)
         self.assertEqual((await self.request("/api/giam-chieu/tep/data.csv")).status_code, 404)

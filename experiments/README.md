@@ -100,3 +100,20 @@ Sau kiểm tra có thể chạy `--so-fold 25` để tiếp tục; không fit l�
 fold, tổng 725 dòng. Một fold có 29 dòng, chưa phải kết quả cuối. Tuning, mẫu
 dự đoán và metadata từng fold nằm trong thư mục `folds/`. Chi tiết thiết kế,
 phân công và giới hạn: `docs/notes/TRI_14_THI_NGHIEM.md`.
+
+## Khảo sát BMI — DA01-021
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m experiments.khao_sat_bmi --so-fold 1
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p "test_khao_sat_bmi.py" -v
+```
+
+Bốn phương án BMI x full/PCA90: tám cấu hình dùng cùng outer/inner split.
+Tuning L2 trên inner validation có BMI quan sát; thống kê điền, scaler, PCA,
+model học riêng trong train. Bảng chính cùng evaluation có BMI quan sát cho
+cả bốn phương án; bảng bổ sung toàn evaluation chỉ cho ba phương án điền.
+Không gộp hai cohort trong cùng summary hoặc kết luận so trực tiếp với drop_rows.
+
+Đầu ra `results/bmi_cv/` có checkpoint và counts rõ ràng. Tổng 14 nhóm metrics/cohort
+mỗi fold, cần 350 dòng cho 25 fold. Sau kiểm tra dùng `--so-fold 25` để chạy tiếp.
+Thiết kế/giới hạn: `docs/notes/DA01_021_BMI_SO_SANH.md`. Chưa nối vào màn So sánh.

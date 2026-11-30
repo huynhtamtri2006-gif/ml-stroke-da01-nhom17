@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "cv_manifest_sha256": "f95f82b8a4d2f928ecc74dd526d7e640fec46bdf3a7b2aa730c0360bd41f332d",
+  "methods": [
+    "drop_rows",
+    "median",
+    "age_group",
+    "median_indicator"
+  ],
+  "views": [
+    "full",
+    "pca90"
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1"
+  },
+  "age_boundaries": [
+    18.0,
+    40.0,
+    60.0
+  ],
+  "pca_target": 0.9,
+  "l2_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "inner_folds": 3,
+  "inner_selection_cohort": "observed_bmi_common",
+  "selection": "max_mean_inner_pr_auc_common_ties_1e_12_first_candidate",
+  "threshold": 0.5,
+  "calibration": "none",
+  "code_sha256": {
+    "experiments/khao_sat_bmi.py": "bebe54c7decc0634d540a98771524bdd5e2d12c6e4de6938228a1b2b7f1f3620",
+    "data/bmi.py": "03fff8f3d47f42cdaffa76c767843998eb4eca59bde8116c5df37978be274105",
+    "data/tien_xu_ly.py": "aea278994d52fc198cd90b2db69fc6a821e7886a8fe66c03ca4a00f896305604",
+    "data/nap.py": "3a7deea9a3f9fac3ac941319932690431fc11a099f086306e01e8ff2ea6e3e7f",
+    "data/chia_du_lieu.py": "9940ae244f24615dc0ab5b5df3068b7a47d4710c9c960e305e0279d236bbbb8d",
+    "data/thu_tien_xu_ly.py": "5371184f35624189838961a6a857b95fbe352a7de401f15d22a3b7f88c97e907",
+    "experiments/cau_hinh.py": "cd9b7244af1dd2b1821be4119fe330a9092f5ab59e73bad6882ff471ffe5aae4",
+    "experiments/chia_fold.py": "8564b863249602126bf2e4758f47bd4bde832ecebd083f62eea7f5e1c5433ad0",
+    "experiments/chay_day_du.py": "0eaae92b332fd7f599681b246e84ede817d314811bf7e5808af2515b4f1402ec",
+    "models/baselines.py": "66e126f4e4ce8259e954a1c256be19cc8d816c023dd488394c7a230c59d532c9",
+    "models/logistic.py": "5e21832096083f2273b158d1edba64ac9797e84fe2b89e8287407ebd6aa9679c",
+    "models/giam_chieu.py": "5d83e2d84dd00fbffd4f15ccb5426e846cc7f2932b0b1e6f655a1febd3dd031f",
+    "models/thu_pca.py": "e25f8fe8db5edfb4989a8ecd26937418b793a74dd0b88964a3c4caaea976af6b",
+    "models/metrics.py": "2816af8264c11135533b8349b5f8bf8e4272246771ce80b7aa57db574da1d922"
+  }
+}
