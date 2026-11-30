@@ -82,3 +82,21 @@ Bốn baseline: toàn âm, Logistic NumPy không trọng số, Logistic sklearn 
 RF balanced. Cấu hình tập trung ở `cau_hinh.py`; chi tiết trong
 `docs/notes/TRI_13_BASELINES.md`. Hiện vật ghi vào `results/baselines/pilot_r01_f01/`.
 Chạy lại cập nhật kết quả cùng đường dẫn. Chưa có kết quả so sánh cuối hoặc PCA/LDA.
+
+## Runner 29 cấu hình — DA01-020
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m experiments.chay_day_du --so-fold 1
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p "test_chay_day_du.py" -v
+```
+
+Bốn baseline, weighted LR full, PCA k=2..21, PCA variance80/90/95 và LDA 1D;
+tổng 29 cấu hình. Inner tuning train-only, cùng outer/inner fold. Có checkpoint
+theo outer fold với hash mã/nguồn và kiểm toán metrics từ score khi chạy tiếp.
+Sau kiểm tra có thể chạy `--so-fold 25` để tiếp tục; không fit lại fold đã lưu hợp lệ.
+
+`results/fold_metrics.csv` chứa các dòng thực sự hoàn tất. Đọc trạng thái
+`results/experiments/full_cv/run.json`: chỉ complete=true khi mỗi cấu hình đủ 25
+fold, tổng 725 dòng. Một fold có 29 dòng, chưa phải kết quả cuối. Tuning, mẫu
+dự đoán và metadata từng fold nằm trong thư mục `folds/`. Chi tiết thiết kế,
+phân công và giới hạn: `docs/notes/TRI_14_THI_NGHIEM.md`.

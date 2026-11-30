@@ -23,3 +23,8 @@ BASELINE_GRIDS = {
     ],
 }
 RF_N_ESTIMATORS = 100
+
+# DA01-020: cùng L2 grid cho weighted LR full/PCA/LDA, ridge LDA đặt trước.
+L2_GRID = (.01, .1, 1.)
+PCA_VARIANCE_TARGETS = (.80, .90, .95)
+LDA_RIDGE_CV = 1e-6

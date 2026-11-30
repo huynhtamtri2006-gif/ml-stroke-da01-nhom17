@@ -24,13 +24,14 @@ def fit_baseline(model_id, X, y, params, seed):
             raise ValueError("Baseline toàn âm không có siêu tham số.")
         model = DummyClassifier(strategy="constant", constant=0)
         config = {"strategy": "constant", "constant": 0}
-    elif model_id in ("logistic_numpy_unweighted", "logistic_sklearn_balanced"):
+    elif model_id in ("logistic_numpy_unweighted", "logistic_numpy_balanced", "logistic_sklearn_balanced"):
         if set(params) != {"l2"} or not np.isfinite(params["l2"]) or params["l2"] <= 0:
             raise ValueError("Cần L2 dương và hữu hạn.")
         l2 = float(params["l2"])
-        if model_id == "logistic_numpy_unweighted":
-            model = LogisticNumpy(l2=l2, class_weight=None, tol=1e-7, max_iter=20000)
-            config = {"l2": l2, "class_weight": None, "tol": 1e-7, "max_iter": 20000}
+        if model_id.startswith("logistic_numpy_"):
+            weight = "balanced" if model_id == "logistic_numpy_balanced" else None
+            model = LogisticNumpy(l2=l2, class_weight=weight, tol=1e-7, max_iter=20000)
+            config = {"l2": l2, "class_weight": weight, "tol": 1e-7, "max_iter": 20000}
         else:
             total = float(trong_so_can_bang(y).sum())
             C = 1. / (l2 * total)
