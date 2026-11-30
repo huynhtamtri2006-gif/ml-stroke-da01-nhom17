@@ -10,3 +10,16 @@ LOGISTIC_CO_DINH = {
     "l2": .1, "class_weight": "balanced", "max_iter": 20000, "tol": 1e-7,
 }
 NGUONG_CO_DINH = .5
+
+# DA01-018: cùng 3 ứng viên x 3 inner fold cho mỗi họ mô hình có tuning.
+# Thứ tự là quy tắc hòa: ưu tiên ứng viên đứng trước, không xem outer evaluation.
+INNER_FOLDS = 3
+BASELINE_GRIDS = {
+    "always_negative": [{}],
+    "logistic_numpy_unweighted": [{"l2": v} for v in (.01, .1, 1.)],
+    "logistic_sklearn_balanced": [{"l2": v} for v in (.01, .1, 1.)],
+    "random_forest_balanced": [
+        {"max_depth": depth, "min_samples_leaf": 5} for depth in (8, 16, None)
+    ],
+}
+RF_N_ESTIMATORS = 100
