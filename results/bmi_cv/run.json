@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "bmi_development_nested_cv_not_final_holdout",
+  "run_signature": "c3027d2179fa4e2015c3c774aead46cf7efaed1957dedbd8a349251de41c63fd",
+  "n_model_configurations": 8,
+  "metric_groups_expected": 14,
+  "records_expected": 350,
+  "records_completed": 350,
+  "n_folds_completed": 25,
+  "counts_per_config_cohort": {
+    "bmi_age_group_full|all_evaluation": 25,
+    "bmi_age_group_full|observed_bmi_common": 25,
+    "bmi_age_group_pca90|all_evaluation": 25,
+    "bmi_age_group_pca90|observed_bmi_common": 25,
+    "bmi_drop_rows_full|observed_bmi_common": 25,
+    "bmi_drop_rows_pca90|observed_bmi_common": 25,
+    "bmi_median_full|all_evaluation": 25,
+    "bmi_median_full|observed_bmi_common": 25,
+    "bmi_median_indicator_full|all_evaluation": 25,
+    "bmi_median_indicator_full|observed_bmi_common": 25,
+    "bmi_median_indicator_pca90|all_evaluation": 25,
+    "bmi_median_indicator_pca90|observed_bmi_common": 25,
+    "bmi_median_pca90|all_evaluation": 25,
+    "bmi_median_pca90|observed_bmi_common": 25
+  },
+  "complete": true,
+  "n_test_used": 0,
+  "n_test_reserved": 1022,
+  "limitations": [
+    "primary cohort observed BMI only, not full population",
+    "supplementary all-evaluation cohort only for three imputation methods",
+    "hyperparameters selected on inner observed-BMI cohort for all methods",
+    "no final test; fixed threshold 0.5; no calibration or best-method claim"
+  ]
+}

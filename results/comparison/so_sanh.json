@@ -1,0 +1,2814 @@
+{
+  "schema_version": 1,
+  "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+  "holdout_manifest_sha256": "af93b0f76b622c59892d4287a8fae8060423b4f355d0e58ca9450c846a926b33",
+  "cv_manifest_sha256": "f95f82b8a4d2f928ecc74dd526d7e640fec46bdf3a7b2aa730c0360bd41f332d",
+  "n_test_used": 0,
+  "n_test_reserved": 1022,
+  "threshold": 0.5,
+  "std_ddof": 1,
+  "protocol": "5-fold phân tầng × 5 lần lặp; 3-fold inner tuning chỉ trong train",
+  "provenance": {
+    "full": {
+      "run_signature": "b9e1ec96e3b61be5f95a49eb65d2577a3ea856c2399c59fd5a0dba1fa8570e3a",
+      "records": 725,
+      "fold_metrics_sha256": "214fb98b698ad60f7b1ac600138784216ea126bc536c9561b38fbe19c930cd01",
+      "identity_sha256": "005f41a1b85e22f086f3defb583eb35b1246e1dab954202a9e419b43d7f2ecae",
+      "run_sha256": "975c7b1a82cb1ca7ae6e9ddae2da4f1882f312df142b04d66caabf08d32d234e"
+    },
+    "bmi": {
+      "run_signature": "c3027d2179fa4e2015c3c774aead46cf7efaed1957dedbd8a349251de41c63fd",
+      "records": 350,
+      "fold_metrics_sha256": "792cda9185f0b9e73834a837d5a7c16914d7f7aa341ed7c0869b71eb6c9bac8d",
+      "identity_sha256": "1821659cad91ebb8fd42a3d9ce4979295f73a3109e74ca003861b4b5f1f16e99",
+      "run_sha256": "7a70fd07df9ff1adc32261937b83f0a9ec73a9ae377eba2d2f17db3e2f6bc784"
+    }
+  },
+  "scopes": {
+    "full_cv": {
+      "title": "29 cấu hình · toàn evaluation",
+      "rows": [
+        {
+          "config_id": "always_negative",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.5243394492941856,
+              "std": 0.00024097343110726963
+            },
+            "average_precision": {
+              "mean": 0.0486788985883712,
+              "std": 0.0004819468622145106
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 0.0014695559999654507,
+            "std": 0.0011345383790078078
+          }
+        },
+        {
+          "config_id": "logistic_numpy_unweighted",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19670907198598456,
+              "std": 0.0479292600259009
+            },
+            "average_precision": {
+              "mean": 0.20700588881549165,
+              "std": 0.04859404335656747
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 3.793777615999943,
+            "std": 2.431106555849163
+          }
+        },
+        {
+          "config_id": "logistic_sklearn_balanced",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 0.0760018680000303,
+            "std": 0.048392249118970894
+          }
+        },
+        {
+          "config_id": "random_forest_balanced",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1781487096723008,
+              "std": 0.038792770155088405
+            },
+            "average_precision": {
+              "mean": 0.18788062140551345,
+              "std": 0.04026164981070851
+            },
+            "precision": {
+              "mean": 0.1574736187639579,
+              "std": 0.019036181706244368
+            },
+            "recall": {
+              "mean": 0.6532820512820513,
+              "std": 0.09881144285061558
+            },
+            "f1": {
+              "mean": 0.2532317900351238,
+              "std": 0.030191430316971687
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 2.011183847999955,
+            "std": 1.0374235561653724
+          }
+        },
+        {
+          "config_id": "weighted_lr_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 2.570992899999992,
+            "std": 1.1717688315436379
+          }
+        },
+        {
+          "config_id": "pca_k02",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.15476452422321668,
+              "std": 0.030096973090182486
+            },
+            "average_precision": {
+              "mean": 0.16426954490422319,
+              "std": 0.030930528136717244
+            },
+            "precision": {
+              "mean": 0.09963582339507787,
+              "std": 0.010927131173640933
+            },
+            "recall": {
+              "mean": 0.6423333333333333,
+              "std": 0.08106154707235036
+            },
+            "f1": {
+              "mean": 0.17235176868362118,
+              "std": 0.018614956095033462
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 2,
+              "max": 2
+            }
+          },
+          "model_seconds": {
+            "mean": 0.17946990399998866,
+            "std": 0.03660943544505297
+          }
+        },
+        {
+          "config_id": "pca_k03",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18547019927035835,
+              "std": 0.04224080979684617
+            },
+            "average_precision": {
+              "mean": 0.19628751677602937,
+              "std": 0.04406888072156386
+            },
+            "precision": {
+              "mean": 0.12531487482583234,
+              "std": 0.010585269110464177
+            },
+            "recall": {
+              "mean": 0.8129743589743589,
+              "std": 0.07374425394658261
+            },
+            "f1": {
+              "mean": 0.21706478755976227,
+              "std": 0.01795939493860539
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 3,
+              "max": 3
+            }
+          },
+          "model_seconds": {
+            "mean": 0.2598800239999855,
+            "std": 0.06099510277920034
+          }
+        },
+        {
+          "config_id": "pca_k04",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1875939883408642,
+              "std": 0.04133720202449303
+            },
+            "average_precision": {
+              "mean": 0.19841866773359196,
+              "std": 0.04280654051078655
+            },
+            "precision": {
+              "mean": 0.12585408564706577,
+              "std": 0.010161769835574484
+            },
+            "recall": {
+              "mean": 0.819076923076923,
+              "std": 0.07195216096141459
+            },
+            "f1": {
+              "mean": 0.21807984462725602,
+              "std": 0.01718280150110067
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 4,
+              "max": 4
+            }
+          },
+          "model_seconds": {
+            "mean": 0.2772514279999996,
+            "std": 0.07418904117426496
+          }
+        },
+        {
+          "config_id": "pca_k05",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1886921248014647,
+              "std": 0.04523126664944945
+            },
+            "average_precision": {
+              "mean": 0.19910529728752838,
+              "std": 0.046363593659243856
+            },
+            "precision": {
+              "mean": 0.1256829161409604,
+              "std": 0.010590160631410587
+            },
+            "recall": {
+              "mean": 0.811051282051282,
+              "std": 0.07235792074017723
+            },
+            "f1": {
+              "mean": 0.21753928719559024,
+              "std": 0.01786783607391055
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 5,
+              "max": 5
+            }
+          },
+          "model_seconds": {
+            "mean": 0.30059413199995105,
+            "std": 0.08811350118102412
+          }
+        },
+        {
+          "config_id": "pca_k06",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18332667692143134,
+              "std": 0.043643473827667506
+            },
+            "average_precision": {
+              "mean": 0.193158788293137,
+              "std": 0.04476221678103438
+            },
+            "precision": {
+              "mean": 0.12560322903115292,
+              "std": 0.010697583759541687
+            },
+            "recall": {
+              "mean": 0.8180256410256409,
+              "std": 0.0744106068897953
+            },
+            "f1": {
+              "mean": 0.21764349863858257,
+              "std": 0.017978977603185425
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 6,
+              "max": 6
+            }
+          },
+          "model_seconds": {
+            "mean": 0.29914877199998047,
+            "std": 0.09176137257758193
+          }
+        },
+        {
+          "config_id": "pca_k07",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18682018708029552,
+              "std": 0.04545723391128118
+            },
+            "average_precision": {
+              "mean": 0.19657844323254473,
+              "std": 0.046125009881366856
+            },
+            "precision": {
+              "mean": 0.12531015627779102,
+              "std": 0.010015913438611405
+            },
+            "recall": {
+              "mean": 0.817025641025641,
+              "std": 0.07248341040633537
+            },
+            "f1": {
+              "mean": 0.21719250662305561,
+              "std": 0.016990106269165948
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 7,
+              "max": 7
+            }
+          },
+          "model_seconds": {
+            "mean": 0.2937118639999426,
+            "std": 0.056992219443796406
+          }
+        },
+        {
+          "config_id": "pca_k08",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18792904481082412,
+              "std": 0.04172862836043775
+            },
+            "average_precision": {
+              "mean": 0.1980215806270151,
+              "std": 0.04283375689119192
+            },
+            "precision": {
+              "mean": 0.13108274617677265,
+              "std": 0.00962203050676973
+            },
+            "recall": {
+              "mean": 0.830153846153846,
+              "std": 0.05933513301646071
+            },
+            "f1": {
+              "mean": 0.22630677682964126,
+              "std": 0.015787149685671645
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 8,
+              "max": 8
+            }
+          },
+          "model_seconds": {
+            "mean": 0.2889934719999928,
+            "std": 0.054278760720025625
+          }
+        },
+        {
+          "config_id": "pca_k09",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18769450274541893,
+              "std": 0.04298577328101677
+            },
+            "average_precision": {
+              "mean": 0.1975963916305484,
+              "std": 0.044269390840769876
+            },
+            "precision": {
+              "mean": 0.1310419058002768,
+              "std": 0.009690763784737379
+            },
+            "recall": {
+              "mean": 0.8231282051282052,
+              "std": 0.06441401900858942
+            },
+            "f1": {
+              "mean": 0.22601116698288012,
+              "std": 0.016312730933316442
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "model_seconds": {
+            "mean": 0.31750165999997987,
+            "std": 0.07348336814472166
+          }
+        },
+        {
+          "config_id": "pca_k10",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18846631259235863,
+              "std": 0.04271812295094794
+            },
+            "average_precision": {
+              "mean": 0.1979277223408855,
+              "std": 0.044009762584421644
+            },
+            "precision": {
+              "mean": 0.13094798971989863,
+              "std": 0.008939567816749691
+            },
+            "recall": {
+              "mean": 0.8241025641025642,
+              "std": 0.06272122801386965
+            },
+            "f1": {
+              "mean": 0.22590655221418057,
+              "std": 0.01508595995521844
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 10,
+              "max": 10
+            }
+          },
+          "model_seconds": {
+            "mean": 0.3356971999999951,
+            "std": 0.07870653172359701
+          }
+        },
+        {
+          "config_id": "pca_k11",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1919062209398662,
+              "std": 0.04504444029048303
+            },
+            "average_precision": {
+              "mean": 0.20202956002523567,
+              "std": 0.045904704964623115
+            },
+            "precision": {
+              "mean": 0.13271162390338012,
+              "std": 0.008577787922095619
+            },
+            "recall": {
+              "mean": 0.825076923076923,
+              "std": 0.06219003787480789
+            },
+            "f1": {
+              "mean": 0.22855642565408846,
+              "std": 0.014458138556883637
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 11,
+              "max": 11
+            }
+          },
+          "model_seconds": {
+            "mean": 0.3882301440000356,
+            "std": 0.11989776649841435
+          }
+        },
+        {
+          "config_id": "pca_k12",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19673370545239238,
+              "std": 0.04637646206447291
+            },
+            "average_precision": {
+              "mean": 0.2068971999797892,
+              "std": 0.04739771810648746
+            },
+            "precision": {
+              "mean": 0.13499893259776763,
+              "std": 0.009502088958265948
+            },
+            "recall": {
+              "mean": 0.8292307692307692,
+              "std": 0.05230909322323786
+            },
+            "f1": {
+              "mean": 0.23210134389769785,
+              "std": 0.015417001069444996
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 12,
+              "max": 12
+            }
+          },
+          "model_seconds": {
+            "mean": 0.4088813080000091,
+            "std": 0.18203484047072258
+          }
+        },
+        {
+          "config_id": "pca_k13",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19713776475034922,
+              "std": 0.048436530371313846
+            },
+            "average_precision": {
+              "mean": 0.20685536748844213,
+              "std": 0.049475208455066116
+            },
+            "precision": {
+              "mean": 0.13477548193944128,
+              "std": 0.009559485716309919
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06492606721013502
+            },
+            "f1": {
+              "mean": 0.23150395072022362,
+              "std": 0.015842227953745795
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 13,
+              "max": 13
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7691280200000256,
+            "std": 0.3474985775988838
+          }
+        },
+        {
+          "config_id": "pca_k14",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609017097746456,
+              "std": 0.04861068712460009
+            },
+            "average_precision": {
+              "mean": 0.2060934946479156,
+              "std": 0.049735704258555155
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 14,
+              "max": 14
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7738609559999623,
+            "std": 0.27136363389570933
+          }
+        },
+        {
+          "config_id": "pca_k15",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 15,
+              "max": 15
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7989428440000119,
+            "std": 0.31143649204558305
+          }
+        },
+        {
+          "config_id": "pca_k16",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 16,
+              "max": 16
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7662076399999569,
+            "std": 0.2987487885524378
+          }
+        },
+        {
+          "config_id": "pca_k17",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 17,
+              "max": 17
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7701165400000264,
+            "std": 0.3322138345740199
+          }
+        },
+        {
+          "config_id": "pca_k18",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 18,
+              "max": 18
+            }
+          },
+          "model_seconds": {
+            "mean": 0.776660380000003,
+            "std": 0.3542220059162118
+          }
+        },
+        {
+          "config_id": "pca_k19",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 19,
+              "max": 19
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7883556079999653,
+            "std": 0.3532199308423554
+          }
+        },
+        {
+          "config_id": "pca_k20",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 20,
+              "max": 20
+            }
+          },
+          "model_seconds": {
+            "mean": 0.774673019999991,
+            "std": 0.33862082670321353
+          }
+        },
+        {
+          "config_id": "pca_k21",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19609230094488947,
+              "std": 0.04861570470185488
+            },
+            "average_precision": {
+              "mean": 0.20609566683697744,
+              "std": 0.04974125040811364
+            },
+            "precision": {
+              "mean": 0.13476217633699336,
+              "std": 0.009876510992381817
+            },
+            "recall": {
+              "mean": 0.8232051282051281,
+              "std": 0.06247314785869983
+            },
+            "f1": {
+              "mean": 0.2314950752820661,
+              "std": 0.0162603323546306
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            }
+          },
+          "model_seconds": {
+            "mean": 0.7669603240000833,
+            "std": 0.5303200689031906
+          }
+        },
+        {
+          "config_id": "pca_var80",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18332667692143134,
+              "std": 0.043643473827667506
+            },
+            "average_precision": {
+              "mean": 0.193158788293137,
+              "std": 0.04476221678103438
+            },
+            "precision": {
+              "mean": 0.12560322903115292,
+              "std": 0.010697583759541687
+            },
+            "recall": {
+              "mean": 0.8180256410256409,
+              "std": 0.0744106068897953
+            },
+            "f1": {
+              "mean": 0.21764349863858257,
+              "std": 0.017978977603185425
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 6,
+              "max": 6
+            }
+          },
+          "model_seconds": {
+            "mean": 0.3280340760000854,
+            "std": 0.20762902950100834
+          }
+        },
+        {
+          "config_id": "pca_var90",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18769450274541893,
+              "std": 0.04298577328101677
+            },
+            "average_precision": {
+              "mean": 0.1975963916305484,
+              "std": 0.044269390840769876
+            },
+            "precision": {
+              "mean": 0.1310419058002768,
+              "std": 0.009690763784737379
+            },
+            "recall": {
+              "mean": 0.8231282051282052,
+              "std": 0.06441401900858942
+            },
+            "f1": {
+              "mean": 0.22601116698288012,
+              "std": 0.016312730933316442
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "model_seconds": {
+            "mean": 0.3490344720000121,
+            "std": 0.20666117422432867
+          }
+        },
+        {
+          "config_id": "pca_var95",
+          "n_folds": 25,
+          "projection": "pca",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1919062209398662,
+              "std": 0.04504444029048303
+            },
+            "average_precision": {
+              "mean": 0.20202956002523567,
+              "std": 0.045904704964623115
+            },
+            "precision": {
+              "mean": 0.13271162390338012,
+              "std": 0.008577787922095619
+            },
+            "recall": {
+              "mean": 0.825076923076923,
+              "std": 0.06219003787480789
+            },
+            "f1": {
+              "mean": 0.22855642565408846,
+              "std": 0.014458138556883637
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 11,
+              "max": 11
+            }
+          },
+          "model_seconds": {
+            "mean": 0.3980367279999973,
+            "std": 0.20841469305205798
+          }
+        },
+        {
+          "config_id": "lda_1d",
+          "n_folds": 25,
+          "projection": "lda",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19902156264195997,
+              "std": 0.047966784012203195
+            },
+            "average_precision": {
+              "mean": 0.20852885926506734,
+              "std": 0.04918268037290356
+            },
+            "precision": {
+              "mean": 0.14317981841337163,
+              "std": 0.012032869113597088
+            },
+            "recall": {
+              "mean": 0.754974358974359,
+              "std": 0.08098437463431599
+            },
+            "f1": {
+              "mean": 0.24056929534693908,
+              "std": 0.020415173072173286
+            }
+          },
+          "ranges": {
+            "n_train": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_evaluation": {
+              "min": 817,
+              "max": 818
+            },
+            "train_positive": {
+              "min": 159,
+              "max": 160
+            },
+            "evaluation_positive": {
+              "min": 39,
+              "max": 40
+            },
+            "n_features_model": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "model_seconds": {
+            "mean": 0.2745876159999443,
+            "std": 0.17588211116517136
+          }
+        }
+      ],
+      "n_records": 725,
+      "n_folds": 25,
+      "summary_csv": "full_cv_summary.csv",
+      "folds_csv": "full_cv_folds.csv",
+      "images": {
+        "pr_auc_trapezoid": "full_cv_pr_auc_trapezoid.png",
+        "average_precision": "full_cv_average_precision.png",
+        "precision": "full_cv_precision.png",
+        "recall": "full_cv_recall.png",
+        "f1": "full_cv_f1.png"
+      }
+    },
+    "bmi_common": {
+      "title": "BMI · cùng mẫu có BMI quan sát",
+      "rows": [
+        {
+          "config_id": "bmi_drop_rows_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "drop_rows",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.20038014895867154,
+              "std": 0.05888356184217372
+            },
+            "average_precision": {
+              "mean": 0.20991627377953345,
+              "std": 0.05970233394573055
+            },
+            "precision": {
+              "mean": 0.12013664908647242,
+              "std": 0.012891802755844742
+            },
+            "recall": {
+              "mean": 0.8141452906305847,
+              "std": 0.08502323137069766
+            },
+            "f1": {
+              "mean": 0.20921522896571118,
+              "std": 0.021684699235870387
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3139,
+              "max": 3157
+            },
+            "n_train_removed": {
+              "min": 113,
+              "max": 131
+            },
+            "train_positive_used": {
+              "min": 132,
+              "max": 139
+            },
+            "train_positive_removed": {
+              "min": 21,
+              "max": 27
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9197807846978393,
+            "max": 0.9215584906847823
+          }
+        },
+        {
+          "config_id": "bmi_drop_rows_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "drop_rows",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18048578794638115,
+              "std": 0.04888559852254292
+            },
+            "average_precision": {
+              "mean": 0.19084085302880469,
+              "std": 0.05011307577385924
+            },
+            "precision": {
+              "mean": 0.11535698150400946,
+              "std": 0.011868407449449378
+            },
+            "recall": {
+              "mean": 0.7966684056095821,
+              "std": 0.07844778952114423
+            },
+            "f1": {
+              "mean": 0.20138679831351208,
+              "std": 0.019983656596597163
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3139,
+              "max": 3157
+            },
+            "n_train_removed": {
+              "min": 113,
+              "max": 131
+            },
+            "train_positive_used": {
+              "min": 132,
+              "max": 139
+            },
+            "train_positive_removed": {
+              "min": 21,
+              "max": 27
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9197807846978393,
+            "max": 0.9215584906847823
+          }
+        },
+        {
+          "config_id": "bmi_median_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1902628505911087,
+              "std": 0.05796928439743805
+            },
+            "average_precision": {
+              "mean": 0.2010708666362291,
+              "std": 0.059016283461529186
+            },
+            "precision": {
+              "mean": 0.12128222573479999,
+              "std": 0.013282249222994563
+            },
+            "recall": {
+              "mean": 0.8140978654361006,
+              "std": 0.0781296331699464
+            },
+            "f1": {
+              "mean": 0.21092536391894892,
+              "std": 0.021928998830426368
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9183833929724917,
+            "max": 0.9199872487772026
+          }
+        },
+        {
+          "config_id": "bmi_median_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1790790296428608,
+              "std": 0.048761925442414436
+            },
+            "average_precision": {
+              "mean": 0.18896576697779516,
+              "std": 0.05009840333724509
+            },
+            "precision": {
+              "mean": 0.11633474012082302,
+              "std": 0.011998513402961992
+            },
+            "recall": {
+              "mean": 0.8118659666159667,
+              "std": 0.07810591654286216
+            },
+            "f1": {
+              "mean": 0.203370104924073,
+              "std": 0.0201347337656574
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9183833929724917,
+            "max": 0.9199872487772026
+          }
+        },
+        {
+          "config_id": "bmi_age_group_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "age_group",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19194276762342993,
+              "std": 0.05930990125177106
+            },
+            "average_precision": {
+              "mean": 0.20258877329931185,
+              "std": 0.06057190620653467
+            },
+            "precision": {
+              "mean": 0.12107320813233213,
+              "std": 0.013410904045054456
+            },
+            "recall": {
+              "mean": 0.8140978654361006,
+              "std": 0.0781296331699464
+            },
+            "f1": {
+              "mean": 0.21061303770167183,
+              "std": 0.022145077617141923
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9184041201906832,
+            "max": 0.920021435653257
+          }
+        },
+        {
+          "config_id": "bmi_age_group_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "age_group",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1794902498080761,
+              "std": 0.05131131989671932
+            },
+            "average_precision": {
+              "mean": 0.18938057758856822,
+              "std": 0.05251958386216117
+            },
+            "precision": {
+              "mean": 0.1169130154574291,
+              "std": 0.012117931937378297
+            },
+            "recall": {
+              "mean": 0.8155023302523303,
+              "std": 0.07750172780889063
+            },
+            "f1": {
+              "mean": 0.20436058663367226,
+              "std": 0.02027578748424527
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9184041201906832,
+            "max": 0.920021435653257
+          }
+        },
+        {
+          "config_id": "bmi_median_indicator_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median_indicator",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19159373957485212,
+              "std": 0.058031326846585816
+            },
+            "average_precision": {
+              "mean": 0.20273609596350056,
+              "std": 0.059633026138050146
+            },
+            "precision": {
+              "mean": 0.12452738776343146,
+              "std": 0.01426319256627793
+            },
+            "recall": {
+              "mean": 0.803598908113614,
+              "std": 0.07979915118164761
+            },
+            "f1": {
+              "mean": 0.21541117084571368,
+              "std": 0.023346901940091876
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 22,
+              "max": 22
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9128979739974479,
+            "max": 0.9147160181411871
+          }
+        },
+        {
+          "config_id": "bmi_median_indicator_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "median_indicator",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1790202257097096,
+              "std": 0.04842296917217992
+            },
+            "average_precision": {
+              "mean": 0.1890980203200964,
+              "std": 0.04986821757585225
+            },
+            "precision": {
+              "mean": 0.11661913046654801,
+              "std": 0.012028838516466602
+            },
+            "recall": {
+              "mean": 0.8107231094731095,
+              "std": 0.07806031226434641
+            },
+            "f1": {
+              "mean": 0.20376700879141102,
+              "std": 0.020171705883400674
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 777,
+              "max": 795
+            },
+            "n_evaluation_excluded": {
+              "min": 23,
+              "max": 41
+            },
+            "evaluation_positive_used": {
+              "min": 30,
+              "max": 37
+            },
+            "evaluation_positive_excluded": {
+              "min": 3,
+              "max": 9
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9128979739974479,
+            "max": 0.9147160181411871
+          }
+        }
+      ],
+      "n_records": 200,
+      "n_folds": 25,
+      "summary_csv": "bmi_common_summary.csv",
+      "folds_csv": "bmi_common_folds.csv",
+      "images": {
+        "pr_auc_trapezoid": "bmi_common_pr_auc_trapezoid.png",
+        "average_precision": "bmi_common_average_precision.png",
+        "precision": "bmi_common_precision.png",
+        "recall": "bmi_common_recall.png",
+        "f1": "bmi_common_f1.png"
+      }
+    },
+    "bmi_all": {
+      "title": "BMI · toàn evaluation (ba cách điền)",
+      "rows": [
+        {
+          "config_id": "bmi_median_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.1958219978961171,
+              "std": 0.04789629810236167
+            },
+            "average_precision": {
+              "mean": 0.20585041769363624,
+              "std": 0.04895170116144705
+            },
+            "precision": {
+              "mean": 0.13492876907686058,
+              "std": 0.009894735355940773
+            },
+            "recall": {
+              "mean": 0.8221794871794872,
+              "std": 0.06475072948700482
+            },
+            "f1": {
+              "mean": 0.2316843552221714,
+              "std": 0.016310640905052562
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9183833929724917,
+            "max": 0.9199872487772026
+          }
+        },
+        {
+          "config_id": "bmi_median_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "median",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.187324008224014,
+              "std": 0.04254086222794192
+            },
+            "average_precision": {
+              "mean": 0.19701904869154266,
+              "std": 0.04368849438234957
+            },
+            "precision": {
+              "mean": 0.1300626778350285,
+              "std": 0.00944123378530316
+            },
+            "recall": {
+              "mean": 0.8241538461538461,
+              "std": 0.06541752774803151
+            },
+            "f1": {
+              "mean": 0.22457311105420102,
+              "std": 0.015860348791713896
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9183833929724917,
+            "max": 0.9199872487772026
+          }
+        },
+        {
+          "config_id": "bmi_age_group_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "age_group",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.19633139158954185,
+              "std": 0.04813621408033265
+            },
+            "average_precision": {
+              "mean": 0.20627622004515966,
+              "std": 0.04951389346183656
+            },
+            "precision": {
+              "mean": 0.13462925849019494,
+              "std": 0.010355106959650869
+            },
+            "recall": {
+              "mean": 0.8211794871794872,
+              "std": 0.0640906719738258
+            },
+            "f1": {
+              "mean": 0.23119564554987368,
+              "std": 0.01694882772621139
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 21,
+              "max": 21
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9184041201906832,
+            "max": 0.920021435653257
+          }
+        },
+        {
+          "config_id": "bmi_age_group_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "age_group",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18725897724784565,
+              "std": 0.04406061660653677
+            },
+            "average_precision": {
+              "mean": 0.1968891434161448,
+              "std": 0.04505602608977063
+            },
+            "precision": {
+              "mean": 0.1305934326182559,
+              "std": 0.009366723729287284
+            },
+            "recall": {
+              "mean": 0.8271538461538462,
+              "std": 0.06478612041327167
+            },
+            "f1": {
+              "mean": 0.2254797955102644,
+              "std": 0.015738832382405053
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9184041201906832,
+            "max": 0.920021435653257
+          }
+        },
+        {
+          "config_id": "bmi_median_indicator_full",
+          "n_folds": 25,
+          "projection": "full",
+          "bmi_method": "median_indicator",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.20368294958180752,
+              "std": 0.045272582735254016
+            },
+            "average_precision": {
+              "mean": 0.21450313693863562,
+              "std": 0.045634755924470555
+            },
+            "precision": {
+              "mean": 0.13812081955311295,
+              "std": 0.011058345713234486
+            },
+            "recall": {
+              "mean": 0.8221025641025641,
+              "std": 0.06619116667421432
+            },
+            "f1": {
+              "mean": 0.2363609391794731,
+              "std": 0.018085356855698592
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 22,
+              "max": 22
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9128979739974479,
+            "max": 0.9147160181411871
+          }
+        },
+        {
+          "config_id": "bmi_median_indicator_pca90",
+          "n_folds": 25,
+          "projection": "pca90",
+          "bmi_method": "median_indicator",
+          "metrics": {
+            "pr_auc_trapezoid": {
+              "mean": 0.18768515145392045,
+              "std": 0.042411851822679196
+            },
+            "average_precision": {
+              "mean": 0.19756105671405366,
+              "std": 0.04365468010006922
+            },
+            "precision": {
+              "mean": 0.13036671720051704,
+              "std": 0.009326304107664727
+            },
+            "recall": {
+              "mean": 0.8231538461538461,
+              "std": 0.0651966776977042
+            },
+            "f1": {
+              "mean": 0.2249921202339335,
+              "std": 0.0156890989683454
+            }
+          },
+          "ranges": {
+            "n_train_original": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_used": {
+              "min": 3270,
+              "max": 3271
+            },
+            "n_train_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "train_positive_used": {
+              "min": 159,
+              "max": 160
+            },
+            "train_positive_removed": {
+              "min": 0,
+              "max": 0
+            },
+            "n_evaluation_original": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_used": {
+              "min": 817,
+              "max": 818
+            },
+            "n_evaluation_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "evaluation_positive_used": {
+              "min": 39,
+              "max": 40
+            },
+            "evaluation_positive_excluded": {
+              "min": 0,
+              "max": 0
+            },
+            "n_features_model": {
+              "min": 9,
+              "max": 9
+            },
+            "pca_k90_train": {
+              "min": 9,
+              "max": 9
+            }
+          },
+          "pca_variance90": {
+            "min": 0.9128979739974479,
+            "max": 0.9147160181411871
+          }
+        }
+      ],
+      "n_records": 150,
+      "n_folds": 25,
+      "summary_csv": "bmi_all_summary.csv",
+      "folds_csv": "bmi_all_folds.csv",
+      "images": {
+        "pr_auc_trapezoid": "bmi_all_pr_auc_trapezoid.png",
+        "average_precision": "bmi_all_average_precision.png",
+        "precision": "bmi_all_precision.png",
+        "recall": "bmi_all_recall.png",
+        "f1": "bmi_all_f1.png"
+      }
+    }
+  },
+  "artifact_sha256": {
+    "bmi_all_average_precision.png": "ffb217800f73ed6e47fae2b6a0abd54a2c3b1e117e688b906aba3ed8a35026b2",
+    "bmi_all_f1.png": "35d84d9d55f99584af90c6a498f682694bdae82ba0c66cd3048d265bfbae75bf",
+    "bmi_all_folds.csv": "6bae6de00f96934d77534186b3e06c4cb2802a3fe7887c61e786936823afae0e",
+    "bmi_all_pr_auc_trapezoid.png": "bcf7aec32bf6daf4af707f52c7ba64b87924c67a101705f102da39e35779928f",
+    "bmi_all_precision.png": "5e56a4f2cedc19d7854704d045554831f16b5acf893b0031698187e4c7770309",
+    "bmi_all_recall.png": "31a27080f65fb221388f471417726c1951193b59cd416356d77d15ba377d5fee",
+    "bmi_all_summary.csv": "c1bfb7139ffeebb9a72c605df6683e0e8891ac86ed8f5f9ce6bd5a2cef15b54d",
+    "bmi_common_average_precision.png": "552ea2bee82897f44a14e026a0a3e1e08b85a68dc88c8c21223e25474d27db14",
+    "bmi_common_f1.png": "dbb30e25eb7dc681afcb712010cddabffb3f179537a8465688c198320858aa4c",
+    "bmi_common_folds.csv": "ec9272c7cbc38ead8965a6047a63c0b871d4ca47ef2e4a49fb30e8c7158cf711",
+    "bmi_common_pr_auc_trapezoid.png": "c8ed4995dddb04024814d1ae43d2407ce981405cf2b4d692593a18d0b44b79e1",
+    "bmi_common_precision.png": "b2ec31d549f6e8fa1fbf6de5efa7e810cb506b936946cc5a83d9c80387445a09",
+    "bmi_common_recall.png": "29b36706a9f78dbe1976f99479d73a849fbf3fa840113df4d56cb644ef3aabc7",
+    "bmi_common_summary.csv": "4f72b8423396b9089b96731937687479f92388c9a300b56ec90672513d547ec5",
+    "full_cv_average_precision.png": "1ebaf2aeda75f6e8bdc689e76f4f71549eb18dd6b6e0b5b0f468af665daa8b41",
+    "full_cv_f1.png": "12b23e9b6af5aac925db1130a51d3c5ac71b273f05484555e653793d8c9b8ece",
+    "full_cv_folds.csv": "214fb98b698ad60f7b1ac600138784216ea126bc536c9561b38fbe19c930cd01",
+    "full_cv_pr_auc_trapezoid.png": "8f4aec082657f9adaefb14169e7166a159c663f0a53b7a0060671881397f2d2d",
+    "full_cv_precision.png": "f51cf679194a1f020357e6a8234a208dbc73efa64afc4730b69a7e8d0b33f980",
+    "full_cv_recall.png": "df8962bdd329e84ca84ecb920a79ecdb83e8ac666a8fd5c0fe2eeacc0a33126b",
+    "full_cv_summary.csv": "d450ae461f59514128971c94da2dc8e6453d6b2e55432f908b2e0fd36db4a1d4"
+  }
+}

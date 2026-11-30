@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DA-01 · So sánh</title><link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/so-sanh.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>DA-01</strong><span>Đồ án Học máy · Nhóm 17</span></div>
+    <nav aria-label="Các màn hình của ứng dụng">
+      <a href="/">Tổng quan</a><a href="/du-doan">Dự đoán</a><a href="/huan-luyen">Huấn luyện</a>
+      <a href="/giam-chieu">Giảm chiều</a><a href="/so-sanh" aria-current="page">So sánh</a>
+      <button disabled title="Chưa triển khai">Ngưỡng cảnh báo</button>
+    </nav>
+  </header>
+  <main id="comparison-main" aria-busy="true">
+    <div class="page-heading"><div><p class="eyebrow">KẾT QUẢ ĐÁNH GIÁ CHÉO</p><h1>So sánh</h1>
+      <p>Hiệu năng và biến thiên giữa các lượt chia dữ liệu.</p></div>
+      <button id="comparison-reload" class="primary" type="button">Tải lại kết quả</button></div>
+    <p id="comparison-status" role="status" aria-live="polite">Đang tải kết quả…</p>
+    <div id="comparison-content" hidden>
+      <section class="panel reduction-panel">
+        <h2>Phạm vi so sánh</h2>
+        <div class="form-grid">
+          <label>Nhóm kết quả<select id="comparison-scope">
+            <option value="full_cv">29 cấu hình · toàn evaluation</option>
+            <option value="bmi_common">BMI · cùng mẫu có BMI quan sát</option>
+            <option value="bmi_all">BMI · toàn evaluation (ba cách điền)</option>
+          </select></label>
+          <label>Độ đo trên biểu đồ<select id="comparison-metric">
+            <option value="pr_auc_trapezoid">PR-AUC hình thang</option><option value="average_precision">Average Precision</option>
+            <option value="f1">F1</option><option value="recall">Recall</option><option value="precision">Precision</option>
+          </select></label>
+        </div>
+        <p id="comparison-protocol" class="notice"></p><p id="comparison-cohort"></p>
+        <p class="hint">Trung bình ± độ lệch chuẩn mẫu (ddof=1) của 25 lượt đánh giá. Các fold lặp có phụ thuộc;
+          thanh sai số mô tả biến thiên, không phải khoảng tin cậy. Ngưỡng 0,5 cố định, chưa hiệu chuẩn.</p>
+        <div class="form-actions"><a id="comparison-summary" download>Tải bảng tổng hợp CSV</a>
+          <a id="comparison-folds" download>Tải kết quả từng fold CSV</a>
+          <a href="/api/so-sanh/tep/so_sanh.json" download>Nguồn và metadata JSON</a></div>
+        <details><summary>Nguồn dữ liệu và cách đọc</summary><p id="comparison-source" class="hash"></p>
+          <p>PR-AUC hình thang và Average Precision (AP) là hai cách tính riêng. Score hằng của baseline luôn âm
+            có PR-AUC hình thang phụ thuộc endpoint; AP bằng tỷ lệ dương. Không dùng riêng PR-AUC này để tuyên bố baseline tốt nhất.</p>
+          <p>Tinh chỉnh tham số chỉ dùng inner train/validation. Khảo sát BMI chọn L2 trên cùng inner validation có BMI quan sát;
+            bảng toàn evaluation dùng lại L2 đó. Mỗi cách điền và PCA chỉ học trên train tương ứng.</p>
+          <p>Đọc mã cấu hình BMI: drop_rows = bỏ dòng thiếu; median = trung vị train; age_group = trung vị theo nhóm tuổi;
+            median_indicator = trung vị kèm cờ thiếu. full dùng đủ đặc trưng; pca90 giữ ≥90% phương sai train.
+            Ở bảng 29 cấu hình, pca_k02…k21 là số chiều cố định; pca_var80/90/95 là ngưỡng phương sai; lda_1d là LDA một chiều.</p>
+          <p>Quét k PCA là khảo sát; chọn k cao nhất từ bảng này rồi báo cùng điểm số sẽ có thiên lệch chọn lựa.
+            Chưa có kiểm định Wilcoxon hoặc kết luận cấu hình thắng. Test cuối vẫn được giữ riêng.</p>
+        </details>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Biểu đồ trung bình và độ lệch chuẩn</h2>
+        <figure><img id="comparison-chart" alt="Biểu đồ hiệu năng trung bình với thanh sai số độ lệch chuẩn qua 25 fold">
+          <figcaption id="comparison-chart-caption"></figcaption></figure>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Bảng hiệu năng</h2><p class="hint">Đơn vị điểm từ 0 đến 1; hiển thị 4 chữ số thập phân. CSV giữ độ chính xác gốc.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng hiệu năng 25 fold">
+          <table class="comparison-table"><thead><tr><th>Cấu hình</th><th>Số fold</th><th>PR-AUC hình thang</th>
+            <th>AP</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số chiều</th></tr></thead><tbody id="comparison-rows"></tbody></table>
+        </div>
+      </section>
+      <section class="panel reduction-panel">
+        <h2>Số mẫu và ảnh hưởng của xử lý BMI</h2>
+        <p class="hint">Các ô ghi min–max giữa 25 fold, không cộng số mẫu qua các lần lặp.
+          “Dương bị loại” giúp thấy tác động của bỏ mẫu BMI thiếu. PCA90 giữ ≥90% phương sai train.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Số mẫu và ca dương được dùng hoặc bị loại">
+          <table class="comparison-table"><thead><tr><th>Cấu hình</th><th>Train dùng / gốc</th><th>Train loại (dương)</th>
+            <th>Evaluation dùng / gốc</th><th>Evaluation loại (dương)</th><th>Dương train / evaluation dùng</th>
+            <th>k90 train</th><th>Phương sai giữ lại ở k90</th></tr></thead><tbody id="comparison-counts"></tbody></table>
+        </div>
+        <details><summary>Thời gian mô hình</summary>
+          <p class="hint">DA01-020 đo thời gian tuning + fit mô hình cuối + chấm điểm, gồm các ứng viên;
+            loại trừ cache tiền xử lý/phép chiếu dùng chung. Không phải thời gian toàn pipeline hoặc độ trễ API.
+            Khảo sát BMI chưa ghi riêng thời gian từng cấu hình.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Thời gian mô hình">
+            <table><thead><tr><th>Cấu hình</th><th>Giây: mean ± std</th></tr></thead><tbody id="comparison-times"></tbody></table>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main><footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
+</body>
+</html>

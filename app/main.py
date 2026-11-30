@@ -11,6 +11,9 @@ from fastapi.staticfiles import StaticFiles
 from app.api.du_doan import router as du_doan_router
 from app.api.huan_luyen import router as huan_luyen_router
 from app.api.giam_chieu import router as giam_chieu_router
+from app.api.so_sanh import router as so_sanh_router
+from analysis.so_sanh import KET_QUA as KET_QUA_SO_SANH
+from experiments.chia_fold import FILE_CV
 from analysis.ve_hinh import KET_QUA as KET_QUA_GIAM_CHIEU
 from app.tac_vu_huan_luyen import QuanLyHuanLuyen
 from models.luu_mo_hinh import GOI_DEMO, nap_goi
@@ -26,7 +29,7 @@ BAO_CAO_TRAIN = STATIC.parents[1] / "results" / "preprocessing" / "kiem_tra_tien
 
 def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
                  file_bao_cao_train=BAO_CAO_TRAIN, thu_muc_mo_hinh=None,
-                 thu_muc_giam_chieu=KET_QUA_GIAM_CHIEU):
+                 thu_muc_giam_chieu=KET_QUA_GIAM_CHIEU, thu_muc_so_sanh=KET_QUA_SO_SANH):
     @asynccontextmanager
     async def lifespan(application):
         try:
@@ -38,6 +41,8 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     ung_dung.include_router(du_doan_router)
     ung_dung.include_router(huan_luyen_router)
     ung_dung.include_router(giam_chieu_router)
+    ung_dung.include_router(so_sanh_router)
+    ung_dung.state.nguon_so_sanh = (thu_muc_so_sanh, duong_dan_csv, file_chia, FILE_CV)
     ung_dung.state.nguon_giam_chieu = (thu_muc_giam_chieu, duong_dan_csv, file_chia)
     duong_dan_csv = Path(duong_dan_csv)
     ung_dung.state.huan_luyen_jobs = QuanLyHuanLuyen(duong_dan_csv, file_chia)
@@ -66,6 +71,10 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     @ung_dung.get("/giam-chieu", include_in_schema=False)
     def man_giam_chieu():
         return FileResponse(STATIC / "giam-chieu.html")
+
+    @ung_dung.get("/so-sanh", include_in_schema=False)
+    def man_so_sanh():
+        return FileResponse(STATIC / "so-sanh.html")
 
     @ung_dung.get("/api/thong-ke")
     def thong_ke():
