@@ -61,4 +61,24 @@ chọn trên outer train, sau đó chỉ đánh giá outer evaluation một lầ
 Nếu tối ưu ngưỡng/hiệu chuẩn, phải tách calibration/threshold-validation bên
 trong outer train theo `docs/EXPERIMENT_PROTOCOL.md`; không dùng outer evaluation.
 Runner hiện tại không chạy inner tuning, không chọn k, không hiệu chuẩn và không
-tìm ngưỡng. Chưa có baseline, so sánh PCA/LDA hoặc Wilcoxon.
+tìm ngưỡng. Baseline có inner tuning được bổ sung ở runner pilot bên dưới;
+chưa có so sánh PCA/LDA hoặc Wilcoxon.
+
+## Baseline pilot — DA01-018
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m experiments.baseline_pilot
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p "test_baselines.py" -v
+```
+
+Đây là runner riêng với inner tuning đã triển khai; `chay.py` phía trên vẫn giữ
+cấu hình Logistic cố định. Pilot chỉ dùng r01_f01, không chạy đủ 25 outer fold.
+Cùng ba inner fold cho mỗi họ có tuning, ba ứng viên mỗi họ, chọn mean PR-AUC
+hình thang; hòa trong 1e-12 ưu tiên ứng viên đứng trước. Mọi thông số học từ dữ
+liệu chỉ fit trên inner train tương ứng, sau đó refit trên outer train. Không
+dùng outer evaluation để chọn tham số, ngưỡng hoặc hiệu chuẩn.
+
+Bốn baseline: toàn âm, Logistic NumPy không trọng số, Logistic sklearn balanced,
+RF balanced. Cấu hình tập trung ở `cau_hinh.py`; chi tiết trong
+`docs/notes/TRI_13_BASELINES.md`. Hiện vật ghi vào `results/baselines/pilot_r01_f01/`.
+Chạy lại cập nhật kết quả cùng đường dẫn. Chưa có kết quả so sánh cuối hoặc PCA/LDA.
