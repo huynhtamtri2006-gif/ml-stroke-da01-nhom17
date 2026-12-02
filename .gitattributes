@@ -8,3 +8,4 @@ results/calibration_study/** -text
 results/calibration.csv -text
 results/paired_analysis/** -text
 results/summary.csv -text
+results/results_report/** -text
