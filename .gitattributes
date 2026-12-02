@@ -6,3 +6,4 @@ results/threshold/pipeline.json -text
 results/threshold/validation.csv -text
 results/threshold/preprocessor.joblib -text
 results/app/** -text
+results/app_validation_029/** -text

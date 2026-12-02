@@ -71,6 +71,22 @@ checklist**. Danh sách thao tác và cách lưu ảnh thật tại
 Theo 07b còn cần thử với 3 người ngoài nhóm, ghi vấn đề/cách sửa thật; chưa
 có bằng chứng hoạt động đó và không tạo phản hồi thay người dùng.
 
+DA01-029 bổ sung bộ kiểm tra runtime và checklist1920/768:
+
+```powershell
+python -m analysis.xac_minh_ung_dung
+```
+
+Đầu ra riêng `results/app_validation_029/report.json`: ba lần train thật,
+API/assets/CSV, chặn socket trong tiến trình Python và hash trước/sau.
+Đây là ASGI; không tự xác nhận render hoặc thử ngắt Wi-Fi trên Chrome.
+Làm theo [checklist DA01-029](docs/evidence/DA01-029/README.md) để ghi
+loading/error/phục hồi, ảnh1920/768 và runtime khi ngắt Internet thực tế.
+Trí đã gửi ảnh khung1920/768, loading/error/phục hồi và train offline
+.437giây; giới hạn từng ảnh và các mục chưa thử ghi trong checklist.
+Ảnh mới ở chat, chưa lưu PNG trong repo; không coi kiểm tra tự động hoặc
+một ảnh là đã nghiệm thu toàn bộ. Khi viết báo cáo chọn/chụp lại ảnh tiêu biểu.
+
 Triển khai trong phiên Trí với AI hỗ trợ; Trí cần đọc/giải thích code, kiểm tra
 trình duyệt và quyết định nghiệm thu. Chi tiết tại
 [`LOCAL_DA01_027_HOAN_THIEN_MAN_HINH.md`](docs/notes/LOCAL_DA01_027_HOAN_THIEN_MAN_HINH.md).
