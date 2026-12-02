@@ -42,6 +42,7 @@ class QuanLyHuanLuyen:
             job_id = uuid4().hex
             stop = Event()
             job = {"job_id": job_id, "status": "queued", "phase": "queued",
+                   "history": [],
                    "config": dict(config), "progress": None, "result": None,
                    "message": "Đã nhận yêu cầu huấn luyện.", "elapsed_seconds": 0.}
             self._jobs[job_id] = {"view": job, "stop": stop, "started": monotonic()}
@@ -113,6 +114,11 @@ class QuanLyHuanLuyen:
         def progress(info):
             with self._condition:
                 record["view"]["progress"] = {key: info[key] for key in ["iteration", "max_iter", "loss", "gradient_norm"]}
+                history = record["view"]["history"]
+                if not history or info["iteration"] != history[-1]["iteration"]:
+                    history.append({"iteration": info["iteration"], "loss": info["loss"]})
+                    if len(history) > 100:
+                        del history[0]
                 record["view"]["phase"] = "training"
                 if not stop.is_set():
                     record["view"]["message"] = "Đang huấn luyện Logistic NumPy."
@@ -132,6 +138,14 @@ class QuanLyHuanLuyen:
                 "scope", "source_sha256", "n_train", "n_validation", "n_test_used", "n_features",
                 "config", "converged", "n_iter", "loss_initial", "loss_final", "validation_confusion_at_0_5",
             ]}
+            c = result["validation_confusion_at_0_5"]
+            # Derive per-class metrics from the exact confusion counts; no copied preprocessing.
+            result["class_metrics"] = []
+            for label, tp, fp, fn, support in ((0, c["tn"], c["fn"], c["fp"], c["tn"]+c["fp"]),
+                                               (1, c["tp"], c["fp"], c["fn"], c["tp"]+c["fn"])):
+                result["class_metrics"].append({"label": label, "support": support,
+                    "precision": tp/(tp+fp) if tp+fp else 0., "recall": tp/(tp+fn) if tp+fn else 0.,
+                    "f1": 2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else 0.})
             status, message = "completed", "Huấn luyện demo hoàn tất; không thay mô hình đang phục vụ dự đoán."
         except DungHuanLuyen:
             status, message = "cancelled", "Đã dừng; không lưu mô hình dang dở."

@@ -6,6 +6,7 @@
   <title>DA-01 · Dự đoán</title>
   <link rel="stylesheet" href="/static/css/style.css">
   <script src="/static/js/du-doan.js?v=2" defer></script>
+  <script src="/static/js/doi-chieu.js?v=1" defer></script>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -25,6 +26,11 @@
     <p class="notice" id="model-notice">Đang kiểm tra trạng thái mô hình…</p>
     <section class="panel">
       <h2>Thông tin đầu vào</h2>
+      <fieldset id="compare-fields" class="model-choices"><legend>Mô hình dùng để so sánh cùng hồ sơ</legend>
+        <div id="compare-models"></div>
+      </fieldset>
+      <p id="compare-model-status" role="status" aria-live="polite">Đang đọc bộ mô hình so sánh…</p>
+      <button id="compare-model-reload" type="button" class="secondary">Tải lại danh sách mô hình</button>
       <p class="hint">Nhập đủ 10 trường. Với BMI chưa biết, chọn “Không có BMI”.
         Các giá trị được gửi đến máy chủ để kiểm tra, không ghi hồ sơ vào file.</p>
       <form id="prediction-form">
@@ -67,9 +73,20 @@
         <div class="form-actions">
           <button type="button" id="fill-example">Điền ví dụ minh họa</button>
           <button type="submit" id="predict-submit" class="primary">Dự đoán</button>
+          <button type="button" id="compare-submit" class="secondary" disabled>So sánh mô hình đã chọn</button>
         </div>
       </form>
       <p id="prediction-status" role="status" aria-live="polite">Chưa gửi hồ sơ.</p>
+      <p id="compare-status" role="status" aria-live="polite">Chưa so sánh mô hình.</p>
+      <section id="compare-result" class="prediction-result" hidden aria-labelledby="compare-title">
+        <h2 id="compare-title">Cùng hồ sơ · các mô hình đã lưu</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="So sánh xác suất hai lớp và thời gian suy luận">
+          <table><thead><tr><th>Mô hình</th><th>P(lớp 0)</th><th>P(lớp 1)</th><th>Nhãn ở 0,5</th><th>Thời gian (ms)</th></tr></thead><tbody id="compare-rows"></tbody></table>
+        </div>
+        <p id="compare-warning" class="notice"></p>
+        <a href="/api/doi-chieu-mo-hinh/nguon" download>Tải nguồn và kết quả validation của các mô hình</a>
+        <p class="hint">Tất cả dùng cùng train/validation demo, BMI trung vị train, chưa hiệu chuẩn. Baseline luôn âm trả P(lớp1)=0; PCA 9 chiều là cấu hình demo cố định. Kết quả đánh giá nằm trong results/app/model_demo.json; không chọn mô hình tốt nhất từ một hồ sơ nhập thử.</p>
+      </section>
       <section id="prediction-result" class="prediction-result" hidden aria-labelledby="result-title">
         <h2 id="result-title">Kết quả từ mô hình demo</h2>
         <dl>

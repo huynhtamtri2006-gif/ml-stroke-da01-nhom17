@@ -3,7 +3,8 @@
 Hiện có Tổng quan, Dự đoán bằng Logistic demo đã lưu, Huấn luyện chạy nền,
 Giảm chiều, So sánh kết quả CV và Ngưỡng cảnh báo.
 Giao diện gọi API thật, có thẻ thống kê, phân bố nhãn, bảng thiếu, nguồn/hash,
-loading/error/thử lại. Sáu màn đã có mã; màn Ngưỡng đang chờ kiểm tra trình duyệt.
+loading/error/thử lại. Bản DA01-027 bổ sung chức năng cho sáu màn; đang chờ
+kiểm tra trình duyệt/ảnh phiên bản mới. Xem `README_APP.md` ở root để chạy3lệnh.
 Bảng 5 mẫu lấy qua `/api/mau` từ train của lượt kiểm tra tiền xử lý,
 có đủ 10 đặc trưng và nhãn. Bản chia/báo cáo phải khớp hash, chỉ số không lẫn test.
 
@@ -141,7 +142,7 @@ p>=t cảnh báo; score/tọa độ/PR-AUC/AP không đổi khi đổi ngưỡng
 
 Chọn điểm hoặc mã dòng để liên kết hai hình; LDA có một trục, không chiều giả.
 Form 10 đặc trưng, BMI có thể thiếu; POST `/api/nguong/chieu` chỉ inference
-bằng tham số JSON đã lưu, không fit. Hồ sơ mới không lưu file và không tính
+bằng bộ tiền xử lý gốc và tham số đã lưu, không fit. Hồ sơ mới không lưu file và không tính
 vào metrics khi chưa có nhãn. GET `/api/nguong` kiểm tra schema/hash/phân hoạch
 và score/tọa độ; thiếu/sai hiện vật 503. CSV/JSON tải qua whitelist
 `/api/nguong/tep/{name}`. Không thay bundle của màn Dự đoán hoặc kết quả CV.

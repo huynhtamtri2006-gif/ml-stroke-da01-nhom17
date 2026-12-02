@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DA-01 · So sánh</title><link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/bieu-do.js?v=1" defer></script>
   <script src="/static/js/so-sanh.js?v=4" defer></script>
+  <script src="/static/js/nghien-cuu.js?v=1" defer></script>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -59,6 +61,8 @@
       </section>
       <section class="panel reduction-panel">
         <h2>Bảng hiệu năng</h2><p class="hint">Đơn vị điểm từ 0 đến 1; hiển thị 4 chữ số thập phân. CSV giữ độ chính xác gốc.</p>
+        <label>Sắp xếp bảng <select id="comparison-sort"><option value="original">Thứ tự cấu hình</option><option value="name">Tên cấu hình A–Z</option><option value="desc">Độ đo đang chọn: cao → thấp</option><option value="asc">Độ đo đang chọn: thấp → cao</option></select></label>
+        <p class="hint">Sắp xếp chỉ đổi bảng, không đổi thứ tự biểu đồ hoặc chọn cấu hình thắng.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng hiệu năng 25 fold">
           <table class="comparison-table"><thead><tr><th>Cấu hình</th><th>Số fold</th><th>PR-AUC hình thang</th>
             <th>AP</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số chiều</th></tr></thead><tbody id="comparison-rows"></tbody></table>
@@ -83,6 +87,26 @@
         </details>
       </section>
     </div>
+    <section class="panel reduction-panel" id="calibration-panel">
+      <h2>Hiệu chuẩn và chi phí · thí nghiệm riêng DA01-026</h2>
+      <button id="research-reload" class="secondary" type="button">Tải lại nghiên cứu</button>
+      <p id="research-status" role="status" aria-live="polite">Đang đọc kết quả hiệu chuẩn…</p>
+      <div id="research-content" hidden>
+        <p class="notice">25 fold; trong mỗi outer train tách model-fit/calibration/threshold-validation 60/20/20. L2=0,1 cố định. PAVA chỉ học calibration; chọn ngưỡng trên threshold-validation rồi chấm outer evaluation. Test cuối dùng 0. Lượng mẫu model-fit khác bảng DA01-020 phía trên, không so điểm hai bảng để quy riêng tác động PAVA.</p>
+        <div class="grid"><div id="cal-brier-chart" class="web-plot"></div><div id="cal-pr-chart" class="web-plot"></div></div>
+        <figure><img id="cal-reliability" alt="Reliability trước và sau PAVA tại PCA k=2,12,21; trục ngang mean score, trục dọc tỷ lệ dương trong bin"><figcaption>Gộp outer evaluation của 25 lượt có lặp hồ sơ, dùng mô tả. Bin ít mẫu có thể rất nhiễu; bảng bin từng fold lưu trong results/calibration_study/reliability.csv.</figcaption></figure>
+        <p><a href="/api/nghien-cuu/tep/reliability.png" target="_blank" rel="noopener">Mở hình reliability kích thước đầy đủ</a></p>
+        <p class="hint">Các đường mean±sample std không phải khoảng tin cậy. PAVA có thể tạo điểm bằng nhau nên PR-AUC/AP có thể đổi; Brier thấp hơn không bảo đảm chi phí thấp hơn.</p>
+        <label for="cost-ratio">Tỷ số chi phí bỏ sót / báo nhầm (C_FN/C_FP)</label>
+        <input id="cost-ratio" type="range" min="5" max="100" step="1" value="20"><output id="cost-ratio-value" for="cost-ratio">20</output>
+        <p class="hint">Chi phí giả định: (FP + tỷ số × FN)/n; TP/TN bằng 0. Ngưỡng tối ưu được chọn riêng từng fold. Mean ngưỡng chỉ mô tả, không phải ngưỡng chung dùng trong ứng dụng.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Chi phí outer evaluation và ngưỡng chọn trên validation">
+          <table class="comparison-table"><thead><tr><th>Cấu hình</th><th>Hiệu chuẩn</th><th>Mean ngưỡng</th><th>Cost mean ± std</th><th>Recall mean ± std</th></tr></thead><tbody id="cost-rows"></tbody></table>
+        </div>
+        <div class="form-actions"><a href="/api/nghien-cuu/tep/calibration_summary.csv" download>Tải tổng hợp hiệu chuẩn CSV</a><a href="/api/nghien-cuu/tep/cost_summary.csv" download>Tải tổng hợp 96 tỷ số chi phí CSV</a><a href="/api/nghien-cuu/tep/report.json" download>Nguồn và metadata nghiên cứu</a></div>
+        <p id="research-source" class="hash hint"></p>
+      </div>
+    </section>
   </main><footer>DA-01 · Phân tích dữ liệu phục vụ đồ án Học máy.</footer>
 </body>
 </html>

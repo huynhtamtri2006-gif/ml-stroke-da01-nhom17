@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DA-01 · Huấn luyện</title>
   <link rel="stylesheet" href="/static/css/style.css">
-  <script src="/static/js/huan-luyen.js" defer></script>
+  <script src="/static/js/huan-luyen.js?v=3" defer></script>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -71,6 +71,7 @@
       <progress id="train-budget" max="2000" value="0"></progress>
       <p class="hint">Thanh này thể hiện số bước đã dùng so với giới hạn, không phải phần trăm hội tụ.
         Huấn luyện có thể hội tụ và kết thúc sớm. Yêu cầu dừng được xử lý giữa các phép toán.</p>
+      <details><summary>Nhật ký loss · tối đa 100 cập nhật gần nhất</summary><pre id="train-log" class="run-log"></pre></details>
     </section>
     <section id="training-result" class="panel training-panel" hidden aria-labelledby="training-result-heading">
       <h2 id="training-result-heading">Kết quả lượt huấn luyện demo</h2>
@@ -82,6 +83,12 @@
         <dt>Loss ban đầu → cuối</dt><dd id="train-loss-change"></dd>
       </dl>
       <h3>Số đếm trên validation ở ngưỡng 0,5</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Độ đo theo lớp trên validation demo">
+        <table><thead><tr><th>Nhãn</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số mẫu thật</th></tr></thead><tbody id="train-class-metrics"></tbody></table>
+      </div>
+      <p class="hint">Mẫu số bằng 0 trả độ đo 0. Chọn ô đếm bên dưới để xem ý nghĩa.</p>
+      <div class="confusion-buttons" id="train-confusion"><button type="button" class="secondary" data-cell="tn">TN</button><button type="button" class="secondary" data-cell="fp">FP</button><button type="button" class="secondary" data-cell="fn">FN</button><button type="button" class="secondary" data-cell="tp">TP</button></div>
+      <p id="train-cell-detail" role="status" aria-live="polite"></p>
       <dl class="training-details">
         <dt>Âm đúng (TN)</dt><dd id="train-tn"></dd>
         <dt>Âm bị đoán dương (FP)</dt><dd id="train-fp"></dd>

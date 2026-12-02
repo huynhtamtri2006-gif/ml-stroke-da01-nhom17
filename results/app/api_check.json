@@ -1,0 +1,122 @@
+{
+  "transport": "in_process_ASGI_not_browser_or_network_latency",
+  "screens": {
+    "/": 200,
+    "/du-doan": 200,
+    "/huan-luyen": 200,
+    "/giam-chieu": 200,
+    "/so-sanh": 200,
+    "/nguong-canh-bao": 200
+  },
+  "n_test_used": 0,
+  "pca_train_points": 3270,
+  "pca_validation_points": 818,
+  "comparison_rows": {
+    "full_cv": 29,
+    "bmi_common": 8,
+    "bmi_all": 6
+  },
+  "cost_rows_ratio_20": 44,
+  "saved_model_comparison_on_static_example": {
+    "rows": [
+      {
+        "model_id": "always_negative",
+        "title": "Baseline luôn âm",
+        "probability_class_0": 1.0,
+        "probability_class_1": 0.0,
+        "label": 0,
+        "threshold": 0.5,
+        "calibration": "none",
+        "elapsed_ms": 5.775999999968917
+      },
+      {
+        "model_id": "logistic_numpy",
+        "title": "Logistic NumPy balanced",
+        "probability_class_0": 0.5903660078522288,
+        "probability_class_1": 0.40963399214777113,
+        "label": 0,
+        "threshold": 0.5,
+        "calibration": "none",
+        "elapsed_ms": 4.628700000466779
+      },
+      {
+        "model_id": "logistic_sklearn",
+        "title": "Logistic scikit-learn balanced",
+        "probability_class_0": 0.5903660701265452,
+        "probability_class_1": 0.40963392987345476,
+        "label": 0,
+        "threshold": 0.5,
+        "calibration": "none",
+        "elapsed_ms": 5.563300001085736
+      },
+      {
+        "model_id": "pca09_numpy",
+        "title": "PCA 9 chiều + Logistic NumPy",
+        "probability_class_0": 0.5816012437365286,
+        "probability_class_1": 0.4183987562634715,
+        "label": 0,
+        "threshold": 0.5,
+        "calibration": "none",
+        "elapsed_ms": 4.827999999179156
+      },
+      {
+        "model_id": "lda_numpy",
+        "title": "LDA 1 chiều + Logistic NumPy",
+        "probability_class_0": 0.5750728768767501,
+        "probability_class_1": 0.42492712312324993,
+        "label": 0,
+        "threshold": 0.5,
+        "calibration": "none",
+        "elapsed_ms": 4.746399999930873
+      }
+    ],
+    "scope": "single_development_split_demo_not_cv_or_final_test",
+    "n_test_used": 0,
+    "warning": "Điểm phân loại nhãn dữ liệu, chưa hiệu chuẩn; không phải nguy cơ đột quỵ theo thời gian. Thời gian gồm tiền xử lý và inference, không gồm mạng."
+  },
+  "training": {
+    "status": "completed",
+    "elapsed_seconds": 0.125,
+    "result": {
+      "scope": "development_inner_split_training_demo_not_final_evaluation",
+      "source_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+      "n_train": 3270,
+      "n_validation": 818,
+      "n_test_used": 0,
+      "n_features": 21,
+      "config": {
+        "l2": 0.1,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "calibration": "none",
+        "selection": "fixed_demo_not_tuned"
+      },
+      "converged": true,
+      "n_iter": 441,
+      "loss_initial": 0.6931471805599445,
+      "loss_final": 0.5455723839681371,
+      "validation_confusion_at_0_5": {
+        "tn": 573,
+        "fp": 205,
+        "fn": 9,
+        "tp": 31
+      },
+      "class_metrics": [
+        {
+          "label": 0,
+          "support": 778,
+          "precision": 0.9845360824742269,
+          "recall": 0.7365038560411311,
+          "f1": 0.8426470588235294
+        },
+        {
+          "label": 1,
+          "support": 40,
+          "precision": 0.13135593220338984,
+          "recall": 0.775,
+          "f1": 0.2246376811594203
+        }
+      ]
+    }
+  }
+}

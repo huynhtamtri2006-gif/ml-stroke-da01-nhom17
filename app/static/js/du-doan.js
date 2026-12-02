@@ -19,13 +19,17 @@ form.addEventListener("change", xoaKetQua);
 
 async function taiTrangThaiMoHinh() {
   const notice = document.getElementById("model-notice");
+  notice.textContent = "Đang kiểm tra mô hình demo…";
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch("/api/mo-hinh", { cache: "no-store" });
+    const response = await fetch("/api/mo-hinh", { cache: "no-store", signal: controller.signal });
     if (!response.ok) throw new Error("Không tải được trạng thái mô hình.");
     const data = await response.json();
     notice.textContent = data.ready ? `Đã nạp ${data.model_id}. ${data.description}` : data.description;
   } catch (error) {
     notice.textContent = "Chưa kiểm tra được mô hình. Kiểm tra kết nối máy chủ rồi tải lại trang.";
+  } finally {
+    clearTimeout(timeout);
   }
 }
 taiTrangThaiMoHinh();
