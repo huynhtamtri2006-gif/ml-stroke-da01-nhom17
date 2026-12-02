@@ -16,3 +16,4 @@ results/results_report/** -text
 # Analysis code is fingerprinted in saved result manifests.
 analysis/phan_tich_ghep_cap.py -text
 analysis/ve_phan_tich_ghep_cap.py -text
+results/final_holdout/** -text
