@@ -4,3 +4,4 @@ data/raw/healthcare-dataset-stroke-data.csv -text
 results/threshold/nguong.json -text
 results/threshold/pipeline.json -text
 results/threshold/validation.csv -text
+results/threshold/preprocessor.joblib -text

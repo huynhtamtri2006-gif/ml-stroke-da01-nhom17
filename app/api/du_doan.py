@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 from app.dau_vao import HoSoDuDoan
+from models.inference import du_doan_goi
 
 
 router = APIRouter()
@@ -29,13 +30,22 @@ class KetQuaDuDoan(BaseModel):
     warnings: list[str]
 
 
+def mo_ta(meta):
+    if meta.get("schema_version") != 2:
+        return CANH_BAO
+    return ("Gói kiểm tra tích hợp cục bộ trên dữ liệu tổng hợp, không phải kết quả Stroke. "
+            + ("Có PAVA fit trên nhóm calibration riêng; chưa đánh giá chất lượng hiệu chuẩn trên Stroke. "
+               if meta["calibration"] == "pava" else "Chưa hiệu chuẩn. ")
+            + "Ngưỡng 0.5 cố định để kiểm thử, không phải ngưỡng tối ưu. Không dùng làm nguy cơ đột quỵ theo thời gian.")
+
+
 @router.get("/api/mo-hinh")
 def trang_thai_mo_hinh(request: Request):
     goi = request.app.state.goi_mo_hinh
     if goi is None:
         return {"ready": False, "description": "Chưa nạp được gói mô hình hợp lệ. Chưa thể dự đoán."}
     _, meta = goi
-    return {"ready": True, "model_id": meta["model_id"], "description": CANH_BAO,
+    return {"ready": True, "model_id": meta["model_id"], "description": mo_ta(meta),
             "calibration": meta["calibration"], "threshold": meta["threshold"]}
 
 
@@ -56,19 +66,16 @@ def du_doan(ho_so: HoSoDuDoan, request: Request):
     start = perf_counter()
     bundle, meta = goi
     try:
-        X = bundle["preprocessor"].transform(ho_so.thanh_bang())
-        if list(X.columns) != meta["transformed_features"]:
-            raise ValueError("Thứ tự đặc trưng không khớp.")
-        probabilities = bundle["model"].predict_proba(X.to_numpy())
+        probabilities = du_doan_goi(bundle, meta, ho_so.thanh_bang())
         if (probabilities.shape != (1, 2) or not np.isfinite(probabilities).all()
                 or (probabilities < 0).any() or (probabilities > 1).any()
                 or not np.allclose(probabilities.sum(axis=1), 1.)):
             raise ValueError("Xác suất không hợp lệ.")
         p = float(probabilities[0, 1])
-    except (ValueError, RuntimeError, TypeError, AttributeError):
+    except (ValueError, RuntimeError, TypeError, AttributeError, FloatingPointError, OverflowError, KeyError):
         raise HTTPException(status_code=503, detail="Không thể dự đoán bằng gói hiện tại; cần kiểm tra mô hình và đầu vào.") from None
     return KetQuaDuDoan(
         model_id=meta["model_id"], probability_class_1=p, threshold=meta["threshold"],
         label=int(p >= meta["threshold"]), calibration=meta["calibration"],
-        elapsed_ms=(perf_counter() - start)*1000, scope=meta["training_scope"], warnings=[CANH_BAO],
+        elapsed_ms=(perf_counter() - start)*1000, scope=meta["training_scope"], warnings=[mo_ta(meta)],
     )

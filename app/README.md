@@ -150,3 +150,29 @@ Kiểm tra trình duyệt: thử ngưỡng 0/.5/1; số cảnh báo không tăng
 chọn cùng điểm ở hai hình; điền ví dụ và thêm/xóa điểm tím không đổi tổng 818;
 BMI thiếu/input sai; mất mạng/tải lại; bố cục 1920/768. Chưa tự động xác nhận
 các tương tác trình duyệt; xem `docs/notes/DA01_023_NGUONG_CANH_BAO.md`.
+
+## DA01-025 — Kiểm tra tích hợp cục bộ
+
+Nhánh `local/da01-025-integration` kế thừa DA01-024 chưa push. Không push nguyên
+nhánh này. Thử luồng gói schema 2 bằng dữ liệu tổng hợp, không đổi gói mặc định:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m experiments.kiem_tra_tich_hop
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p "test_tich_hop.py" -v
+```
+
+Luồng `models/inference.py` dùng BoTienXuLy gốc -> phép chiếu gốc nếu có ->
+Logistic -> PAVA nếu có. API nạp một lần khi khởi tạo; request không fit, không
+nạp lại gói hoặc lưu hồ sơ. Gói schema 1 mặc định vẫn chưa hiệu chuẩn. Schema 2
+chỉ là kiểm tra tích hợp tổng hợp; không trình bày kết quả như chất lượng Stroke.
+
+Màn Ngưỡng đã chuyển sang hiện vật schema 2 có thêm bộ tiền xử lý gốc đã lưu,
+không còn bản sao công thức one-hot/scaling trong app. `analysis.nguong` sinh
+lại khi thiếu/khác phiên bản; không dùng file joblib không rõ nguồn. Metadata
+và hash kiểm tra nhất quán, không thay thế việc kiểm soát nguồn file.
+
+Driver tạo 480 mẫu tổng hợp trong thư mục tạm; bốn nhóm development riêng:
+192 model-fit, 64 calibration, 64 threshold-validation (chưa chọn ngưỡng), 64
+evaluation. Nhóm test tổng hợp giữ riêng không được fit/chấm. So không giảm
+chiều/PCA/LDA + PAVA, roundtrip 64 dự đoán và API. Toàn bộ fixture được dọn khi
+kết thúc; không sửa bundle `app/models/logistic_demo` hoặc đọc CSV Stroke.

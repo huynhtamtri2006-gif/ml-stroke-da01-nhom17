@@ -91,7 +91,7 @@ form.addEventListener("submit", async (event) => {
         || !Number.isFinite(data.threshold) || data.threshold < 0 || data.threshold > 1
         || ![0, 1].includes(data.label) || data.label !== Number(data.probability_class_1 >= data.threshold)
         || !Number.isFinite(data.elapsed_ms) || data.elapsed_ms < 0
-        || data.calibration !== "none" || !Array.isArray(data.warnings)
+        || !["none", "pava"].includes(data.calibration) || !Array.isArray(data.warnings)
         || !data.warnings.every((warning) => typeof warning === "string")) {
       throw new Error("Kết quả máy chủ không đúng cấu trúc; chưa hiển thị dự đoán.");
     }
@@ -100,6 +100,7 @@ form.addEventListener("submit", async (event) => {
     show("result-label", `${data.label} — ${data.label === 1 ? "có nhãn đột quỵ" : "không có nhãn đột quỵ"} theo mô hình`);
     show("result-threshold", new Intl.NumberFormat("vi-VN").format(data.threshold));
     show("result-model", data.model_id);
+    show("result-score-title", data.calibration === "none" ? "Xác suất lớp 1 (chưa hiệu chuẩn)" : "Xác suất lớp 1 (sau PAVA)");
     show("result-time", `${new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(data.elapsed_ms)} ms`);
     show("result-warning", data.warnings.join(" "));
     result.hidden = false;

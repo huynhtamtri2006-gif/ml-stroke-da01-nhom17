@@ -5,6 +5,36 @@ Quy ước ban đầu đã được triển khai cho gói Logistic demo tại `m
 Phép chiếu và hiệu chuẩn vẫn là phần sắp triển khai; HTTP 200 đã nối gói demo.
 Chưa có xác nhận Luân đã đọc hoặc thực hiện theo tài liệu này.
 
+## Bổ sung DA01-025 cục bộ (02/12/2026)
+
+Schema 1 và gói Logistic demo bên dưới vẫn giữ nguyên hợp đồng, chưa hiệu
+chuẩn. Bản trên nhánh local bổ sung schema 2 riêng để kiểm tra tích hợp bằng
+dữ liệu tổng hợp; phụ thuộc PAVA của DA01-024 đang giữ cục bộ, chưa bàn giao.
+
+`models/goi_tich_hop.py` lưu/nạp original BoTienXuLy, LogisticNumpy, tùy chọn
+PCANumpy/LDANumpy và PAVACalibrator trong joblib cục bộ tin cậy. Manifest kiểm
+tra versions, source/holdout/bundle hash, input/transformed feature order, số
+chiều, class labels, trạng thái fit, cấu hình projection/calibration và bốn
+vai trò chỉ số trong `roles.json`. Model-fit/calibration/threshold-validation/
+evaluation không chồng nhau, phủ đúng development, không có test cuối. Kiểm
+tra nguồn/hash/roles trước giải tuần tự hóa; không nhận file upload từ request.
+
+Scope schema 2 hiện chỉ nhận `synthetic_integration_check_not_stroke_performance`,
+model_id `local_synthetic_integration`, ngưỡng .5 cố định để kiểm thử. Không
+coi gói này là classifier đã đánh giá trên Stroke hoặc thay app mặc định.
+Các test chặn các phương thức fit/nạp lại trong request, đối chiếu roundtrip,
+kiểm tra worker cancel/error/timeout không sửa gói đang phục vụ.
+
+API dùng chung `models.inference.du_doan_goi` gọi transform/predict của các
+thành phần đã fit. Metadata `calibration=pava` chỉ khi có PAVA đúng trạng thái;
+không ghi “chưa hiệu chuẩn” cho output PAVA. Màn Dự đoán phân biệt hai trạng
+thái này. Driver kiểm tra API tạm trong bộ nhớ, không nối gói giả vào app chính.
+
+Hiện vật màn Ngưỡng là hợp đồng riêng: metadata schema 2, JSON tham số mô hình/
+hai phép chiếu, CSV score/tọa độ và joblib BoTienXuLy gốc. Không copy công thức
+preprocessing trong app. Bộ tiền xử lý chỉ nạp từ thư mục nhóm kiểm soát sau
+kiểm tra versions/hash/phân hoạch; không xuất joblib qua API tải file.
+
 ## Trạng thái hiện tại
 
 - Đã có schema `app/dau_vao.py`, form `/du-doan` và `POST /api/du-doan`.

@@ -133,6 +133,10 @@ def nap_goi(thu_muc=GOI_DEMO, duong_dan=DUONG_DAN_CSV, file_chia=FILE_CHIA):
     """Chỉ dùng thư mục cục bộ tin cậy; kiểm tra hash trước giải tuần tự hóa."""
     folder = Path(thu_muc)
     meta = json.loads((folder / "manifest.json").read_bytes())
+    if meta.get("schema_version") == 2:
+        # Phụ thuộc hiệu chuẩn chỉ cần cho gói tích hợp local, không cho demo cũ.
+        from models.goi_tich_hop import nap_goi_tich_hop
+        return nap_goi_tich_hop(folder, duong_dan, file_chia)
     if (meta.get("schema_version") != 1 or meta.get("model_id") != "logistic_demo"
             or meta.get("versions") != _versions()
             or meta.get("input_features") != list(DAC_TRUNG)

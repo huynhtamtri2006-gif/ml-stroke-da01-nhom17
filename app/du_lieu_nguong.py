@@ -1,22 +1,28 @@
-"""Đọc tham số số học đã lưu và inference; không fit hoặc giải tuần tự hóa joblib."""
+"""Inference bằng các lớp gốc; joblib tiền xử lý chỉ từ thư mục cục bộ tin cậy."""
 
 import hashlib
+import io
 import json
+import pickle
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 
 from data.chia_du_lieu import SEED
 from data.nap import nap_du_lieu
 from data.thu_tien_xu_ly import kiem_tra_ban_chia
-from data.tien_xu_ly import MaHoaDacTrung, ChuanHoaCotSo
-from models.logistic import sigmoid
+from data.tien_xu_ly import MaHoaDacTrung, ChuanHoaCotSo, BoTienXuLy
+from models.logistic import LogisticNumpy
+from models.giam_chieu import PCANumpy, LDANumpy
+from models.luu_mo_hinh import _versions
 from models.metrics import danh_gia_nhi_phan
 
 KET_QUA = Path(__file__).resolve().parents[1]/"results"/"threshold"
 TEP = {"nguong.json", "pipeline.json", "validation.csv"}
+HIEN_VAT = {"pipeline.json", "validation.csv", "preprocessor.joblib"}
 
 
 def sha(raw):
@@ -45,30 +51,42 @@ def kiem_tra_pipeline(p):
         raise ValueError("Sai hướng/ridge LDA.")
 
 
+def gan_doi_tuong_goc(p, preprocessor):
+    """Nạp trạng thái đã học; không gọi fit hoặc tự tính công thức preprocessing."""
+    kiem_tra_pipeline(p)
+    if type(preprocessor) is not BoTienXuLy or preprocessor.feature_names_ != p["feature_names"]:
+        raise ValueError("Cần bộ tiền xử lý gốc đã fit, đúng thứ tự đặc trưng.")
+    if (preprocessor.bmi_ is None or preprocessor.chuan_hoa_ is None or preprocessor.ma_hoa_ is None
+            or preprocessor.bmi_.trung_vi_ != p["bmi_median"]
+            or preprocessor.chuan_hoa_.mean_.to_dict() != p["mean"]
+            or preprocessor.chuan_hoa_.scale_.to_dict() != p["scale"]):
+        raise ValueError("Thống kê tiền xử lý không khớp metadata.")
+    categories = [a.tolist() for a in preprocessor.ma_hoa_.encoder_.categories_]
+    if categories != list(p["categories"].values()):
+        raise ValueError("Schema one-hot không khớp.")
+    model = LogisticNumpy(l2=.1,class_weight="balanced")
+    model.coef_, model.intercept_ = np.array(p["coef"]), p["intercept"]
+    model.n_features_in_, model.classes_ = 21, np.array([0,1])
+    pca, lda = PCANumpy(2), LDANumpy(ridge=p["lda_ridge"])
+    for obj,key in ((pca,"pca"),(lda,"lda")):
+        obj.mean_, obj.components_ = np.array(p[f"{key}_mean"]), np.array(p[f"{key}_components"])
+        obj.n_features_in_ = 21
+    return {**p,"_preprocessor":preprocessor,"_model":model,"_pca":pca,"_lda":lda}
+
+
 def bien_doi(p, X):
-    """Áp dụng đúng thứ tự 21 cột, thống kê train và schema one-hot đã lưu."""
-    frame = X.copy()
-    frame["bmi"] = frame.bmi.fillna(p["bmi_median"])
-    numeric = frame[MaHoaDacTrung.COT_SO].astype(float).copy()
-    for col in ChuanHoaCotSo.COT_CHUAN_HOA:
-        numeric[col] = (numeric[col]-p["mean"][col])/p["scale"][col]
-    encoded = []
-    for col, values in p["categories"].items():
-        if not frame[col].isin(values).all():
-            raise ValueError("Giá trị ngoài schema.")
-        encoded.extend((frame[col] == value).to_numpy(dtype=float) for value in values)
-    Z = np.column_stack([numeric.to_numpy(), *encoded])
-    if not np.isfinite(Z).all():
-        raise ValueError("Đầu vào biến đổi bị tràn.")
-    return Z
+    Z = p["_preprocessor"].transform(X)
+    if list(Z.columns) != p["feature_names"]:
+        raise ValueError("Thứ tự đặc trưng không khớp hiện vật.")
+    return Z.to_numpy()
 
 
 def chieu_diem(p, X):
     Z = bien_doi(p, X)
     with np.errstate(over="raise", invalid="raise"):
-        scores = sigmoid(Z@np.array(p["coef"])+p["intercept"])
-        pca = (Z-np.array(p["pca_mean"]))@np.array(p["pca_components"]).T
-        lda = (Z-np.array(p["lda_mean"]))@np.array(p["lda_components"]).T
+        scores = p["_model"].predict_proba(Z)[:,1]
+        pca = p["_pca"].transform(Z)
+        lda = p["_lda"].transform(Z)
     values = np.column_stack([scores, pca, lda])
     if not np.isfinite(values).all():
         raise ValueError("Inference không hữu hạn.")
@@ -79,11 +97,12 @@ def doc_nguong(folder, csv, split):
     folder = Path(folder)
     meta = json.loads((folder/"nguong.json").read_bytes())
     raw_csv, raw_split = Path(csv).read_bytes(), Path(split).read_bytes()
-    if (meta["schema_version"] != 1 or meta["scope"] != "demo_validation_threshold_exploration_not_final_test"
+    if (meta["schema_version"] != 2 or meta["versions"] != _versions()
+            or meta["scope"] != "demo_validation_threshold_exploration_not_final_test"
             or meta["model_id"] != "logistic_balanced_demo_threshold" or meta["n_test_used"] != 0
             or meta["default_threshold"] != .5 or meta["calibration"] != "none"
             or meta["source_sha256"] != sha(raw_csv) or meta["holdout_manifest_sha256"] != sha(raw_split)
-            or set(meta["artifact_sha256"]) != TEP-{"nguong.json"}):
+            or set(meta["artifact_sha256"]) != HIEN_VAT):
         raise ValueError("Báo cáo không khớp giao thức/nguồn.")
     artifacts = {name: (folder/name).read_bytes() for name in meta["artifact_sha256"]}
     if any(sha(raw) != meta["artifact_sha256"][name] for name, raw in artifacts.items()):
@@ -99,7 +118,12 @@ def doc_nguong(folder, csv, split):
             or meta["n_train"] != len(tr) or meta["n_validation"] != len(va)
             or not 0 < len(va) < 5000 or meta["n_test_reserved"] != len(manifest["test_indices"])):
         raise ValueError("Sai phân hoạch demo hoặc có test cuối.")
-    import io
+    # Chỉ giải tuần tự hóa bộ tiền xử lý của nhóm sau kiểm tra hash/nguồn/phân hoạch.
+    try:
+        preprocessor = joblib.load(io.BytesIO(artifacts["preprocessor.joblib"]))
+    except (EOFError,pickle.UnpicklingError,ValueError,TypeError,AttributeError,ImportError) as exc:
+        raise ValueError("Không nạp được bộ tiền xử lý cục bộ hợp lệ.") from exc
+    p = gan_doi_tuong_goc(p,preprocessor)
     points = pd.read_csv(io.BytesIO(artifacts["validation.csv"]), converters={k: float for k in ("score", "PC1", "PC2", "LD1")})
     if (list(points.columns) != ["csv_row_position", "y_true", "score", "PC1", "PC2", "LD1"]
             or points.csv_row_position.tolist() != list(va) or not np.array_equal(points.y_true, y.iloc[va])):

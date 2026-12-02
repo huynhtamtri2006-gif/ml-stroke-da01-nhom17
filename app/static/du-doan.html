@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DA-01 · Dự đoán</title>
   <link rel="stylesheet" href="/static/css/style.css">
-  <script src="/static/js/du-doan.js" defer></script>
+  <script src="/static/js/du-doan.js?v=2" defer></script>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 </head>
 <body>
@@ -73,7 +73,7 @@
       <section id="prediction-result" class="prediction-result" hidden aria-labelledby="result-title">
         <h2 id="result-title">Kết quả từ mô hình demo</h2>
         <dl>
-          <dt>Xác suất lớp 1 (chưa hiệu chuẩn)</dt><dd id="result-probability"></dd>
+          <dt id="result-score-title">Xác suất lớp 1 (chưa hiệu chuẩn)</dt><dd id="result-probability"></dd>
           <dt>Nhãn tại ngưỡng đã lưu</dt><dd id="result-label"></dd>
           <dt>Ngưỡng</dt><dd id="result-threshold"></dd>
           <dt>Mô hình</dt><dd id="result-model"></dd>
