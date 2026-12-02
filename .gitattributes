@@ -6,3 +6,5 @@ results/threshold/pipeline.json -text
 results/threshold/validation.csv -text
 results/calibration_study/** -text
 results/calibration.csv -text
+results/paired_analysis/** -text
+results/summary.csv -text
