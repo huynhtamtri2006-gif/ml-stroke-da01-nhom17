@@ -72,7 +72,9 @@
     } catch (error) {
       if (token !== generation) return;
       data = null; content.hidden = true; status.dataset.kind = "error";
-      status.textContent = error.name === "AbortError" ? "Tải kết quả quá thời gian. Bấm Tải lại kết quả để thử lại." : `${error.message} Bấm Tải lại kết quả để thử lại.`;
+      const message = error.name === "AbortError" ? "Tải kết quả quá thời gian." :
+        error instanceof TypeError ? "Không kết nối được máy chủ." : error.message;
+      status.textContent = `${message} Bấm Tải lại kết quả để thử lại.`;
     } finally {
       clearTimeout(timer);
       if (token === generation) { reload.disabled = false; main.setAttribute("aria-busy", "false"); }

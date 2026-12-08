@@ -61,6 +61,10 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
                 "Không nạp được gói Logistic demo; API dự đoán sẽ trả 503.", exc_info=True)
     ung_dung.mount("/static", StaticFiles(directory=STATIC), name="static")
 
+    @ung_dung.get("/favicon.ico", include_in_schema=False)
+    def favicon():
+        return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml")
+
     @ung_dung.get("/", include_in_schema=False)
     def tong_quan():
         return FileResponse(STATIC / "index.html")
