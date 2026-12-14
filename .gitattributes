@@ -7,3 +7,12 @@ results/threshold/validation.csv -text
 results/threshold/preprocessor.joblib -text
 results/app/** -text
 results/app_validation_029/** -text
+results/calibration_study/** -text
+results/calibration.csv -text
+results/paired_analysis/** -text
+results/summary.csv -text
+results/results_report/** -text
+
+# Analysis code is fingerprinted in saved result manifests.
+analysis/phan_tich_ghep_cap.py -text
+analysis/ve_phan_tich_ghep_cap.py -text
