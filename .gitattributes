@@ -16,3 +16,89 @@ results/results_report/** -text
 # Analysis code is fingerprinted in saved result manifests.
 analysis/phan_tich_ghep_cap.py -text
 analysis/ve_phan_tich_ghep_cap.py -text
+results/final_holdout/** -text
+
+# Final lock verifies these historical source bytes exactly.
+analysis/tong_hop_ket_qua.py -text
+experiments/hieu_chuan_chi_phi.py -text
+experiments/ve_hieu_chuan.py -text
+models/calibration.py -text
+
+# Locked Windows inputs require CRLF after checkout, independent of local Git settings.
+data/chia_du_lieu.py text eol=crlf
+data/nap.py text eol=crlf
+data/splits/cv_5x5.json text eol=crlf
+data/splits/holdout_80_20.json text eol=crlf
+data/thu_tien_xu_ly.py text eol=crlf
+data/tien_xu_ly.py text eol=crlf
+experiments/cau_hinh.py text eol=crlf
+experiments/chay_day_du.py text eol=crlf
+experiments/chia_fold.py text eol=crlf
+models/baselines.py text eol=crlf
+models/giam_chieu.py text eol=crlf
+models/logistic.py text eol=crlf
+models/metrics.py text eol=crlf
+models/thu_pca.py text eol=crlf
+results/bmi_cv/fold_metrics.csv text eol=crlf
+results/bmi_cv/identity.json text eol=crlf
+results/bmi_cv/run.json text eol=crlf
+results/comparison/bmi_all_folds.csv text eol=crlf
+results/comparison/bmi_all_summary.csv text eol=crlf
+results/comparison/bmi_common_folds.csv text eol=crlf
+results/comparison/bmi_common_summary.csv text eol=crlf
+results/comparison/full_cv_folds.csv text eol=crlf
+results/comparison/full_cv_summary.csv text eol=crlf
+results/comparison/so_sanh.json text eol=crlf
+results/experiments/full_cv/fold_metrics.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f01.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f01.json text eol=crlf
+results/experiments/full_cv/folds/r01_f02.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f02.json text eol=crlf
+results/experiments/full_cv/folds/r01_f03.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f03.json text eol=crlf
+results/experiments/full_cv/folds/r01_f04.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f04.json text eol=crlf
+results/experiments/full_cv/folds/r01_f05.csv text eol=crlf
+results/experiments/full_cv/folds/r01_f05.json text eol=crlf
+results/experiments/full_cv/folds/r02_f01.csv text eol=crlf
+results/experiments/full_cv/folds/r02_f01.json text eol=crlf
+results/experiments/full_cv/folds/r02_f02.csv text eol=crlf
+results/experiments/full_cv/folds/r02_f02.json text eol=crlf
+results/experiments/full_cv/folds/r02_f03.csv text eol=crlf
+results/experiments/full_cv/folds/r02_f03.json text eol=crlf
+results/experiments/full_cv/folds/r02_f04.csv text eol=crlf
+results/experiments/full_cv/folds/r02_f04.json text eol=crlf
+results/experiments/full_cv/folds/r02_f05.csv text eol=crlf
+results/experiments/full_cv/folds/r02_f05.json text eol=crlf
+results/experiments/full_cv/folds/r03_f01.csv text eol=crlf
+results/experiments/full_cv/folds/r03_f01.json text eol=crlf
+results/experiments/full_cv/folds/r03_f02.csv text eol=crlf
+results/experiments/full_cv/folds/r03_f02.json text eol=crlf
+results/experiments/full_cv/folds/r03_f03.csv text eol=crlf
+results/experiments/full_cv/folds/r03_f03.json text eol=crlf
+results/experiments/full_cv/folds/r03_f04.csv text eol=crlf
+results/experiments/full_cv/folds/r03_f04.json text eol=crlf
+results/experiments/full_cv/folds/r03_f05.csv text eol=crlf
+results/experiments/full_cv/folds/r03_f05.json text eol=crlf
+results/experiments/full_cv/folds/r04_f01.csv text eol=crlf
+results/experiments/full_cv/folds/r04_f01.json text eol=crlf
+results/experiments/full_cv/folds/r04_f02.csv text eol=crlf
+results/experiments/full_cv/folds/r04_f02.json text eol=crlf
+results/experiments/full_cv/folds/r04_f03.csv text eol=crlf
+results/experiments/full_cv/folds/r04_f03.json text eol=crlf
+results/experiments/full_cv/folds/r04_f04.csv text eol=crlf
+results/experiments/full_cv/folds/r04_f04.json text eol=crlf
+results/experiments/full_cv/folds/r04_f05.csv text eol=crlf
+results/experiments/full_cv/folds/r04_f05.json text eol=crlf
+results/experiments/full_cv/folds/r05_f01.csv text eol=crlf
+results/experiments/full_cv/folds/r05_f01.json text eol=crlf
+results/experiments/full_cv/folds/r05_f02.csv text eol=crlf
+results/experiments/full_cv/folds/r05_f02.json text eol=crlf
+results/experiments/full_cv/folds/r05_f03.csv text eol=crlf
+results/experiments/full_cv/folds/r05_f03.json text eol=crlf
+results/experiments/full_cv/folds/r05_f04.csv text eol=crlf
+results/experiments/full_cv/folds/r05_f04.json text eol=crlf
+results/experiments/full_cv/folds/r05_f05.csv text eol=crlf
+results/experiments/full_cv/folds/r05_f05.json text eol=crlf
+results/experiments/full_cv/identity.json text eol=crlf
+results/experiments/full_cv/run.json text eol=crlf

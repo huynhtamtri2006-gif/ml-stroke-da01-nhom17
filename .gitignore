@@ -1,5 +1,7 @@
 # Môi trường và bộ nhớ đệm
 .venv/
+.venv-offline/
+.venv-check/
 venv/
 __pycache__/
 *.py[cod]
@@ -27,6 +29,7 @@ app/models/*
 offline_packages/
 *.log
 !results/app_validation_029/unit_tests.log
+!results/final_holdout/unit_tests.log
 # Tệp tạm Office/hệ điều hành
 ~$*
 Thumbs.db

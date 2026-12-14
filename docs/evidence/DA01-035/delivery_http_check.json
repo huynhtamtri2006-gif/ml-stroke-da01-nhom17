@@ -1,0 +1,24 @@
+{
+  "pages_and_stats_status": {
+    "/": 200,
+    "/du-doan": 200,
+    "/huan-luyen": 200,
+    "/giam-chieu": 200,
+    "/so-sanh": 200,
+    "/nguong-canh-bao": 200,
+    "/api/thong-ke": 200
+  },
+  "prediction": {
+    "model_id": "logistic_demo",
+    "probability_class_1": 0.40963399214777113,
+    "threshold": 0.5,
+    "label": 0,
+    "calibration": "none",
+    "elapsed_ms": 5.888499999855412,
+    "scope": "development_inner_split_training_demo_not_final_evaluation",
+    "warnings": [
+      "Mô hình demo học trên train trong tập phát triển, chưa đánh giá test cuối. Xác suất chưa hiệu chuẩn; ngưỡng 0.5 cố định chưa tối ưu. Đầu ra là điểm phân loại nhãn trong bộ dữ liệu, không phải nguy cơ đột quỵ theo thời gian."
+    ]
+  },
+  "scope": "Fresh offline virtual environment on same computer; local HTTP calls, no browser rendering or other machine."
+}
