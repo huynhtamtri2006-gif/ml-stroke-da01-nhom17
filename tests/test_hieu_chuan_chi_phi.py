@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from experiments.kiem_tra_tich_hop import tao_fixture
+from experiments.du_lieu_thu_hieu_chuan import tao_fixture
 from experiments.chia_fold import tao_manifest_cv
 from experiments.hieu_chuan_chi_phi import (threshold_scan, select_thresholds, score_costs,
     split_roles, fit_scores, one_fold, validate_checkpoint, csv_bytes, run)
