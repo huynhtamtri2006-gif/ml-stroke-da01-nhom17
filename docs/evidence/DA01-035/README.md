@@ -1,5 +1,32 @@
 # DA01-035 — Nhật ký kiểm tra môi trường và offline
 
+## Cập nhật 14/12/2026 — ba script trên môi trường mới
+
+AI đã kiểm tra trong bản làm việc `DA01_Publish_030_035`, trên cùng máy Trí:
+
+- Môi trường `.venv-offline` chưa tồn tại trước lượt thử. Chạy
+  `install_offline.cmd`: tạo môi trường mới, cài đủ 35 gói từ các wheel
+  cục bộ với `--no-index --find-links`, pip check không có xung đột.
+- Hash/kích thước của đủ 35 wheel khớp `wheel_manifest.json`.
+- `prepare_app.cmd` hoàn tất: 5 mô hình demo, train 3.270/validation 818,
+  test dùng 0; save/load giữ dự đoán; báo cáo 25 fold; 6 trang và tài nguyên
+  cục bộ/ID duy nhất được kiểm tra. Mười cặp màu khai báo đạt >=4,5:1.
+- `run_app.cmd` khởi động máy chủ tại localhost:8001. Gọi HTTP cả sáu trang
+  và `/api/thong-ke` đều trả 200. POST hồ sơ nữ 49 tuổi, glucose 112,31,
+  BMI thiếu trả score 0,4096339921, nhãn 0 ở ngưỡng 0,5. Bản ghi tại
+  `delivery_http_check.json`. Máy chủ thử được dừng sau khi kiểm tra.
+- Dùng Python của chính môi trường mới chạy verify 030 thành công:
+  chỉ kiểm tra dự đoán đã lưu, không fit hoặc chấm lại test.
+
+Lượt này kiểm tra script từ môi trường mới và HTTP thực, không phải thao
+tác render trình duyệt; không ngắt adapter mạng để chứng minh offline bằng
+phần cứng. Pip được cấu hình chỉ dùng kho wheel cục bộ. Chưa thử máy khác,
+chưa kiểm tra gói ZIP sau giải nén hoặc thử nghiệm ba người ngoài nhóm.
+Các mục cũ nói chưa thử tạo môi trường trống đã được bổ sung bởi lượt này;
+các giới hạn máy khác/gói ZIP/người dùng thật vẫn còn.
+
+## Nhật ký kiểm tra trước đó
+
 Ngày ghi nhận: 05/12/2026. Người thao tác: Huỳnh Tâm Trí, hướng dẫn và script
 được chuẩn bị với AI hỗ trợ. Đây là kiểm tra kỹ thuật, không phải biên bản UX.
 

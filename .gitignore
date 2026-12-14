@@ -1,5 +1,7 @@
 # Môi trường và bộ nhớ đệm
 .venv/
+.venv-offline/
+.venv-check/
 venv/
 __pycache__/
 *.py[cod]
