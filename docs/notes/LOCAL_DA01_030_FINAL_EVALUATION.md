@@ -1,5 +1,29 @@
 # DA01-030 — Khóa cấu hình và đánh giá test cuối, bản cục bộ
 
+## Cập nhật ngày 14/12/2026 — đã chấm xong test cuối
+
+Trí đã cho phép chấm và tự chạy lệnh evaluate trên bản khóa, sau đó verify.
+Kết quả: **1.022 hồ sơ, 50 nhãn dương**, primary `lda_1d`; không fit/tuning lại.
+Ngày chuẩn bị bàn giao, AI chạy verify trên chính nhánh này: completed
+evaluation verified from saved predictions; no refit or new model selection.
+**10 tests** của `test_danh_gia_cuoi.py` đạt (5,236 giây), dùng fixture giả,
+không phải chấm lại tập test thật. Các dòng “96 heldout rows” trong test
+là dữ liệu giả ở thư mục tạm.
+
+LDA: precision 0,1245, recall 0,6800, F1 0,2105, PR-AUC hình thang 0,1790,
+AP 0,1854; TP=34, FP=239, TN=733, FN=16. Chi tiết tại
+`results/final_holdout/LOCK_README.md`, `metrics.csv`, `evaluation.json`.
+Lock SHA256 vẫn là `864aed39a658a24871666f31afb1b60d497552f905b1dd89bba5cbc5eac7403a`.
+
+Yêu cầu mới của Trí cho phép đưa cả mã/khóa/kết quả 030 lên GitHub; thay
+lựa chọn giữ cục bộ trước đó. Chưa push trong lúc chuẩn bị nhánh này.
+Không tự ghi Luân đã bàn giao, không tự đóng Issue hoặc điền tiến độ giả.
+
+## Nhật ký trước khi chấm — giữ nguyên để đối chiếu lịch sử
+
+Những câu “chưa chấm/chưa push” phía dưới mô tả thời điểm cũ, không phải
+trạng thái hiện tại. Kết quả hiện tại đã hoàn tất như phần cập nhật trên.
+
 Ngày 2026-12-02, nhánh `local/da01-030-final-evaluation` kế thừa029
 `7c45bd2`. Phân công kế hoạch thuộc Cao Minh Luân. Triển khai trong phiên
 do Trí có AI hỗ trợ; chưa ghi nhận Luân bàn giao/review. Giữ local, chưa

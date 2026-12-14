@@ -17,3 +17,9 @@ results/results_report/** -text
 analysis/phan_tich_ghep_cap.py -text
 analysis/ve_phan_tich_ghep_cap.py -text
 results/final_holdout/** -text
+
+# Final lock verifies these historical source bytes exactly.
+analysis/tong_hop_ket_qua.py -text
+experiments/hieu_chuan_chi_phi.py -text
+experiments/ve_hieu_chuan.py -text
+models/calibration.py -text

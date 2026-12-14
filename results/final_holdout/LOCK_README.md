@@ -1,26 +1,46 @@
-# DA01-030 — Cấu hình đã khóa, chưa chấm test
+# DA01-030 — Test cuối đã hoàn tất
 
-Mô hình chính theo development: **lda_1d**.
-Các cấu hình chấm cố định: always_negative, weighted_lr_full, pca_k13, lda_1d.
-Chọn bằng PR-AUC hình thang mean25fold trong họ Logistic balanced tự viết; AP/F1 riêng.
-Đây là lựa chọn hậu nghiệm từ development, không khẳng định cấu hình thắng độc lập.
-Baseline âm chỉ là đối chứng; PR-AUC hình thang của score hằng có cảnh báo endpoint.
+Đã chấm một lần trên **1.022 hồ sơ, 50 nhãn dương**, sau khi khóa cấu hình.
+`evaluation.json` có `complete=true`; kiểm tra lại chỉ đọc dự đoán đã lưu,
+không huấn luyện, không chấm lại hoặc chọn mô hình/ngưỡng mới.
 
-Fit lại trên 4088 mẫu development; inner3fold chỉ development chọn L2 .01/.1/1.
-Ngưỡng .5; BMI trung vị từ phần fit, schema gốc21chiều; PCA/LDA chỉ fit cùng phần train.
-Không hiệu chuẩn PAVA, không chọn tỷ số chi phí, không đổi mô hình ứng dụng.
+## Khóa được giữ nguyên
 
-| Cấu hình | L2 | Số chiều mô hình |
-|---|---:|---:|
-| always_negative | không có | 21 |
-| weighted_lr_full | 0.1 | 21 |
-| pca_k13 | 0.1 | 13 |
-| lda_1d | 0.01 | 1 |
+- SHA256 lock: `864aed39a658a24871666f31afb1b60d497552f905b1dd89bba5cbc5eac7403a`.
+- Mô hình chính chọn từ development: **lda_1d**.
+- Fit trên 4.088 mẫu development; LDA1 + Logistic balanced, L2=0,01.
+- Đối chứng cố định: luôn âm, Logistic đủ đặc trưng và PCA13 + Logistic.
+- Ngưỡng 0,5; chưa hiệu chuẩn PAVA; không tự thay mô hình Web Demo.
+- `lock.json` vẫn ghi `n_test_used_at_lock=0` và trạng thái trước chấm:
+  đó là thông tin lịch sử đúng lúc khóa, không phải trạng thái hoàn tất hiện tại.
+- Không sửa lock, model hoặc kết quả JSON/CSV sau khi xem test.
 
-Test giữ riêng: 1022; đã dùng tại lúc khóa: **0**.
-SHA256 lock: `864aed39a658a24871666f31afb1b60d497552f905b1dd89bba5cbc5eac7403a`
+## Kết quả một lần đánh giá độc lập
 
-Lock ghi code/source/model/version hashes. Không sửa khóa sau khi xem test.
-Chuẩn bị mã và kiểm tra lock trước; evaluate cần truyền đúng SHA đã đọc.
-Nếu định tích hợp thuật toán mới từ Luân, cân nhắc đợi bản tích hợp ổn định rồi mới chấm.
-Chấm bản cục bộ hiện tại sẽ làm holdout không còn mới đối với các thay đổi sau đó.
+| Cấu hình | Precision | Recall | F1 | PR-AUC hình thang | AP | Brier |
+|---|---:|---:|---:|---:|---:|---:|
+| Luôn âm | 0.0000 | 0.0000 | 0.0000 | 0.5245 | 0.0489 | 0.0489 |
+| Logistic đầy đủ | 0.1205 | 0.7400 | 0.2073 | 0.1617 | 0.1666 | 0.1765 |
+| PCA13 + Logistic | 0.1205 | 0.7400 | 0.2073 | 0.1622 | 0.1671 | 0.1765 |
+| LDA1 + Logistic (chính) | 0.1245 | 0.6800 | 0.2105 | 0.1790 | 0.1854 | 0.1715 |
+
+LDA chính: TP=34, FP=239, TN=733, FN=16. Đây không phải mean ± SD của CV.
+Baseline có score hằng, PR-AUC hình thang chịu ảnh hưởng endpoint; đọc thêm
+AP, recall và F1. LDA có recall thấp hơn Logistic đủ đặc trưng/PCA13 (0,74);
+không kết luận thắng mọi chỉ số hoặc dùng bảng test để chọn lại mô hình.
+
+## Xác minh
+
+```powershell
+python -m experiments.danh_gia_cuoi verify
+```
+
+Các file: `lock.json`, `LOCK.sha256`, `model.joblib`, `evaluation_started.json`,
+`evaluation.json`, `metrics.csv`, `predictions.csv`. Kết quả hoàn tất được
+xác minh từ các file đã lưu. Không chạy evaluate hoặc prepare để tái tạo
+một kết quả chấm mới. Holdout đã được xem, không còn là tập chưa từng xem
+cho các thay đổi mô hình về sau.
+
+Theo phân công thuộc Luân; bản hỗ trợ và thao tác do Trí thực hiện có AI
+hỗ trợ, chưa xác nhận Luân tự thực hiện hoặc review. Nhật ký trước ngày
+chấm trong docs được giữ như lịch sử, không thay trạng thái hoàn tất này.
