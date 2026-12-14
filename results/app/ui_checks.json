@@ -41,7 +41,7 @@
       "local_assets": [
         "/static/css/style.css",
         "/static/js/bieu-do.js?v=1",
-        "/static/js/so-sanh.js?v=3",
+        "/static/js/so-sanh.js?v=4",
         "/static/js/nghien-cuu.js?v=1"
       ],
       "unique_ids": true
