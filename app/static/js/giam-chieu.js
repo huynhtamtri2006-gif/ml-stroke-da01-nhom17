@@ -26,6 +26,9 @@
     get("pca-k-summary").textContent = `Giữ ${k} chiều: ${percent(retained)} phương sai train. ` +
       `Kích thước train ${number.format(data.n_train)} × ${k}; validation ${number.format(data.n_validation)} × ${k}. ` +
       `Hạng train sau centering: ${data.pca.train_rank} / ${d}.`;
+    let cumulativeCurve = 0;
+    window.DACharts.curve(get("variance-interactive"), "Phương sai tích lũy trên train demo", "Tỷ lệ phương sai (0–1)", [{label:"Tích lũy",points:data.pca.explained_variance_ratio.map((ratio,i)=>({k:i+1,mean:cumulativeCurve+=ratio}))}],k);
+    document.dispatchEvent(new CustomEvent("pca-k-change",{detail:k}));
     const selected = Math.min(Number(component.value || 0), k - 1);
     component.replaceChildren(...Array.from({length: k}, (_, i) => {
       const option = document.createElement("option"); option.value = String(i); option.textContent = `PC${i+1}`; return option;
@@ -91,5 +94,21 @@
     kInput.value = String(Math.max(2, data.pca.thresholds[button.dataset.target].k)); updateK();
   });
   reload.addEventListener("click", load);
+  let scatterGeneration=0;
+  async function scatterLoad() {
+    const token=++scatterGeneration, status=get("scatter-status"), chart=get("scatter-interactive");
+    chart.replaceChildren(); get("scatter-selected").textContent=""; status.dataset.kind="loading"; status.textContent="Đang đọc tọa độ…";
+    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),10000);
+    try {
+      const response=await fetch(`/api/giam-chieu/diem?subset=${encodeURIComponent(get("scatter-subset").value)}`,{cache:"no-store",signal:controller.signal});
+      const p=await response.json();if(!response.ok)throw new Error(p.detail||"Không tải được tọa độ.");
+      if(token!==scatterGeneration)return;
+      if(!Array.isArray(p.points)||p.points.length>=5000||p.n_shown!==p.points.length)throw new Error("Tọa độ vượt giới hạn hoặc sai cấu trúc.");
+      window.DACharts.scatter(chart,p.points,text=>{get("scatter-selected").textContent=text;});
+      status.dataset.kind="success";status.textContent=`Đã hiển thị ${p.n_shown}/${p.n_original} điểm ${p.subset}; test cuối dùng 0.`;
+    }catch(error){if(token===scatterGeneration){chart.replaceChildren();status.dataset.kind="error";status.textContent="Chưa tải được tọa độ. Bấm Tải lại tọa độ để thử lại.";}}
+    finally{clearTimeout(timeout);}
+  }
+  get("scatter-subset").addEventListener("change",scatterLoad);get("scatter-reload").addEventListener("click",scatterLoad);scatterLoad();
   load();
 })();

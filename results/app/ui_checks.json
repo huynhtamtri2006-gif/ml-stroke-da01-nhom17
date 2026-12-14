@@ -1,0 +1,132 @@
+{
+  "scope": "static_assets_and_declared_srgb_text_pairs_not_browser_or_user_test",
+  "pages": [
+    {
+      "page": "index.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/tong-quan.js"
+      ],
+      "unique_ids": true
+    },
+    {
+      "page": "du-doan.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/du-doan.js?v=2",
+        "/static/js/doi-chieu.js?v=1"
+      ],
+      "unique_ids": true
+    },
+    {
+      "page": "huan-luyen.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/huan-luyen.js?v=3"
+      ],
+      "unique_ids": true
+    },
+    {
+      "page": "giam-chieu.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/bieu-do.js?v=1",
+        "/static/js/giam-chieu.js?v=3",
+        "/static/js/nghien-cuu.js?v=1"
+      ],
+      "unique_ids": true
+    },
+    {
+      "page": "so-sanh.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/bieu-do.js?v=1",
+        "/static/js/so-sanh.js?v=4",
+        "/static/js/nghien-cuu.js?v=1"
+      ],
+      "unique_ids": true
+    },
+    {
+      "page": "nguong-canh-bao.html",
+      "local_assets": [
+        "/static/css/style.css",
+        "/static/js/nguong.js?v=2"
+      ],
+      "unique_ids": true
+    }
+  ],
+  "contrast": [
+    {
+      "use": "body",
+      "foreground": "#17283b",
+      "background": "#f3f6fa",
+      "contrast_ratio": 13.807743675661875,
+      "passes_4_5": true
+    },
+    {
+      "use": "panel",
+      "foreground": "#17283b",
+      "background": "#ffffff",
+      "contrast_ratio": 14.966840144691316,
+      "passes_4_5": true
+    },
+    {
+      "use": "hint",
+      "foreground": "#4c5e73",
+      "background": "#ffffff",
+      "contrast_ratio": 6.654114036819637,
+      "passes_4_5": true
+    },
+    {
+      "use": "notice",
+      "foreground": "#17283b",
+      "background": "#eaf0f7",
+      "contrast_ratio": 13.046523554435918,
+      "passes_4_5": true
+    },
+    {
+      "use": "button",
+      "foreground": "#ffffff",
+      "background": "#174d81",
+      "contrast_ratio": 8.695730004669056,
+      "passes_4_5": true
+    },
+    {
+      "use": "error",
+      "foreground": "#8e251d",
+      "background": "#fceae7",
+      "contrast_ratio": 7.425254767350821,
+      "passes_4_5": true
+    },
+    {
+      "use": "link",
+      "foreground": "#155eaa",
+      "background": "#ffffff",
+      "contrast_ratio": 6.535086850279329,
+      "passes_4_5": true
+    },
+    {
+      "use": "nav_active",
+      "foreground": "#123f70",
+      "background": "#e5effa",
+      "contrast_ratio": 9.163594249866463,
+      "passes_4_5": true
+    },
+    {
+      "use": "nav_inactive",
+      "foreground": "#4c5e73",
+      "background": "#f1f4f8",
+      "contrast_ratio": 6.0317611078373945,
+      "passes_4_5": true
+    },
+    {
+      "use": "plot_text",
+      "foreground": "#17283b",
+      "background": "#f8fafc",
+      "contrast_ratio": 14.30487074678591,
+      "passes_4_5": true
+    }
+  ],
+  "browser_verified": false,
+  "external_user_test_completed": false
+}

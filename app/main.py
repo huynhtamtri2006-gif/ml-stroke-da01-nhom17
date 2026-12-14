@@ -13,6 +13,10 @@ from app.api.huan_luyen import router as huan_luyen_router
 from app.api.giam_chieu import router as giam_chieu_router
 from app.api.so_sanh import router as so_sanh_router
 from app.api.nguong import router as nguong_router
+from app.api.doi_chieu import router as doi_chieu_router
+from app.api.nghien_cuu import router as nghien_cuu_router
+from analysis.tong_hop_ung_dung import OUTPUT as NGHIEN_CUU
+from models.ung_dung import FOLDER as BO_MO_HINH, load as nap_bo_mo_hinh
 from app.du_lieu_nguong import KET_QUA as KET_QUA_NGUONG
 from analysis.so_sanh import KET_QUA as KET_QUA_SO_SANH
 from experiments.chia_fold import FILE_CV
@@ -32,7 +36,8 @@ BAO_CAO_TRAIN = STATIC.parents[1] / "results" / "preprocessing" / "kiem_tra_tien
 def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
                  file_bao_cao_train=BAO_CAO_TRAIN, thu_muc_mo_hinh=None,
                  thu_muc_giam_chieu=KET_QUA_GIAM_CHIEU, thu_muc_so_sanh=KET_QUA_SO_SANH,
-                 thu_muc_nguong=KET_QUA_NGUONG):
+                 thu_muc_nguong=KET_QUA_NGUONG, thu_muc_so_mo_hinh=None,
+                 thu_muc_nghien_cuu=NGHIEN_CUU):
     @asynccontextmanager
     async def lifespan(application):
         try:
@@ -46,6 +51,15 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     ung_dung.include_router(giam_chieu_router)
     ung_dung.include_router(so_sanh_router)
     ung_dung.include_router(nguong_router)
+    ung_dung.include_router(doi_chieu_router)
+    ung_dung.include_router(nghien_cuu_router)
+    ung_dung.state.nguon_nghien_cuu = (thu_muc_nghien_cuu, duong_dan_csv, file_chia)
+    ung_dung.state.bo_mo_hinh = None
+    if thu_muc_so_mo_hinh is not None:
+        try:
+            ung_dung.state.bo_mo_hinh = nap_bo_mo_hinh(thu_muc_so_mo_hinh, duong_dan_csv, file_chia)
+        except Exception:
+            logging.getLogger(__name__).warning("Chưa nạp được bộ mô hình đối chiếu.", exc_info=True)
     ung_dung.state.nguon_nguong = (thu_muc_nguong, duong_dan_csv, file_chia)
     ung_dung.state.nguon_so_sanh = (thu_muc_so_sanh, duong_dan_csv, file_chia, FILE_CV)
     ung_dung.state.nguon_giam_chieu = (thu_muc_giam_chieu, duong_dan_csv, file_chia)
@@ -131,4 +145,4 @@ def tao_ung_dung(duong_dan_csv=DUONG_DAN_CSV, file_chia=FILE_CHIA,
     return ung_dung
 
 
-app = tao_ung_dung(thu_muc_mo_hinh=GOI_DEMO)
+app = tao_ung_dung(thu_muc_mo_hinh=GOI_DEMO, thu_muc_so_mo_hinh=BO_MO_HINH)

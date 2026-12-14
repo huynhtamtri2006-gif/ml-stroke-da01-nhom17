@@ -19,13 +19,17 @@ form.addEventListener("change", xoaKetQua);
 
 async function taiTrangThaiMoHinh() {
   const notice = document.getElementById("model-notice");
+  notice.textContent = "Đang kiểm tra mô hình demo…";
+  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch("/api/mo-hinh", { cache: "no-store" });
+    const response = await fetch("/api/mo-hinh", { cache: "no-store", signal: controller.signal });
     if (!response.ok) throw new Error("Không tải được trạng thái mô hình.");
     const data = await response.json();
     notice.textContent = data.ready ? `Đã nạp ${data.model_id}. ${data.description}` : data.description;
   } catch (error) {
     notice.textContent = "Chưa kiểm tra được mô hình. Kiểm tra kết nối máy chủ rồi tải lại trang.";
+  } finally {
+    clearTimeout(timeout);
   }
 }
 taiTrangThaiMoHinh();
@@ -91,7 +95,7 @@ form.addEventListener("submit", async (event) => {
         || !Number.isFinite(data.threshold) || data.threshold < 0 || data.threshold > 1
         || ![0, 1].includes(data.label) || data.label !== Number(data.probability_class_1 >= data.threshold)
         || !Number.isFinite(data.elapsed_ms) || data.elapsed_ms < 0
-        || data.calibration !== "none" || !Array.isArray(data.warnings)
+        || !["none", "pava"].includes(data.calibration) || !Array.isArray(data.warnings)
         || !data.warnings.every((warning) => typeof warning === "string")) {
       throw new Error("Kết quả máy chủ không đúng cấu trúc; chưa hiển thị dự đoán.");
     }
@@ -100,6 +104,7 @@ form.addEventListener("submit", async (event) => {
     show("result-label", `${data.label} — ${data.label === 1 ? "có nhãn đột quỵ" : "không có nhãn đột quỵ"} theo mô hình`);
     show("result-threshold", new Intl.NumberFormat("vi-VN").format(data.threshold));
     show("result-model", data.model_id);
+    show("result-score-title", data.calibration === "none" ? "Xác suất lớp 1 (chưa hiệu chuẩn)" : "Xác suất lớp 1 (sau PAVA)");
     show("result-time", `${new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(data.elapsed_ms)} ms`);
     show("result-warning", data.warnings.join(" "));
     result.hidden = false;

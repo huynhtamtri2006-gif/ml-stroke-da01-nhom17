@@ -8,6 +8,11 @@ const states = {
 };
 const terminal = new Set(["completed", "cancelled", "timed_out", "failed"]);
 const number = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 6 });
+byId("train-confusion").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-cell]");if(!button||!job?.result)return;
+  const meanings={tn:"Nhãn thật 0, dự đoán 0: âm đúng",fp:"Nhãn thật 0, dự đoán 1: báo nhầm",fn:"Nhãn thật 1, dự đoán 0: bỏ sót",tp:"Nhãn thật 1, dự đoán 1: dương đúng"};
+  byId("train-cell-detail").textContent=`${meanings[button.dataset.cell]} — ${job.result.validation_confusion_at_0_5[button.dataset.cell]} mẫu.`;
+});
 let job = null;
 let busy = false;
 let polling = false;
@@ -70,6 +75,8 @@ function render(snapshot) {
   text("train-steps", `${number.format(iteration)} / ${number.format(job.config.max_iter)}`);
   text("train-loss", job.progress ? number.format(job.progress.loss) : "Chưa có cập nhật");
   text("train-elapsed", `${number.format(job.elapsed_seconds)} giây`);
+  text("train-log",(job.history||[]).map(r=>`Bước ${r.iteration}: loss ${number.format(r.loss)}`).join("\n")||"Chưa có cập nhật loss.");
+  text("train-cell-detail","");
   byId("train-budget").max = job.config.max_iter;
   byId("train-budget").value = iteration;
   byId("training-result").hidden = true;
@@ -81,6 +88,8 @@ function render(snapshot) {
     text("train-feature-count", number.format(result.n_features));
     text("train-loss-change", `${number.format(result.loss_initial)} → ${number.format(result.loss_final)}`);
     for (const key of ["tn", "fp", "fn", "tp"]) text(`train-${key}`, number.format(result.validation_confusion_at_0_5[key]));
+    byId("train-class-metrics").replaceChildren(...(result.class_metrics||[]).map(r=>{const tr=document.createElement("tr");for(const value of [r.label,number.format(r.precision),number.format(r.recall),number.format(r.f1),r.support]){const td=document.createElement("td");td.textContent=value;tr.append(td);}return tr;}));
+    for(const b of byId("train-confusion").querySelectorAll("button"))b.textContent=`${b.dataset.cell.toUpperCase()}: ${result.validation_confusion_at_0_5[b.dataset.cell]}`;
     byId("training-result").hidden = false;
   }
   message(job.message, ["failed", "timed_out"].includes(job.status) ? "error" : "info");

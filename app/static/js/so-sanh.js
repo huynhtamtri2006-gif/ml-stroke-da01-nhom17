@@ -29,7 +29,10 @@
       const value = r.ranges[field];
       return !value ? "—" : value.min === value.max ? String(value.min) : `${value.min}–${value.max}`;
     };
-    get("comparison-rows").replaceChildren(...scope.rows.map(r => row([r.config_id, r.n_folds,
+    const sorted=scope.rows.slice(), sort=get("comparison-sort").value;
+    if(sort==="name")sorted.sort((a,b)=>a.config_id.localeCompare(b.config_id));
+    if(sort==="desc"||sort==="asc")sorted.sort((a,b)=>(a.metrics[metric].mean-b.metrics[metric].mean)*(sort==="asc"?1:-1));
+    get("comparison-rows").replaceChildren(...sorted.map(r => row([r.config_id, r.n_folds,
       ...Object.keys(labels).map(m => meanStd(r.metrics[m])), range(r, "n_features_model")])));
     get("comparison-counts").replaceChildren(...scope.rows.map(r => {
       const bmi = key !== "full_cv";
@@ -81,5 +84,6 @@
     }
   }
   scopeInput.addEventListener("change", update); metricInput.addEventListener("change", update);
+  get("comparison-sort").addEventListener("change",update);
   reload.addEventListener("click", load); load();
 })();

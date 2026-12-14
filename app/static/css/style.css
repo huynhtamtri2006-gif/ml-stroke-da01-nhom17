@@ -1,4 +1,5 @@
 :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #17283b; background: #f3f6fa; }
+:root { --ink: #17283b; --muted: #4c5e73; --blue: #174d81; --surface: #fff; }
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.6; }
 [hidden] { display: none !important; }
@@ -41,6 +42,19 @@ p { margin: 0 0 12px; }
 .distribution { margin-bottom: 22px; }
 .hint { color: #4c5e73; font-size: 14px; }
 .table-wrap { overflow-x: auto; }
+.web-plot { min-width: 0; }
+.web-plot svg { display: block; width: 100%; height: auto; background: #f8fafc; border-radius: 8px; }
+.web-plot text { fill: var(--ink); font: 13px "Segoe UI", Arial, sans-serif; }
+.web-plot .plot-title { font-size: 15px; font-weight: 600; }
+.web-plot [role="button"] { cursor: pointer; }
+.web-plot [role="button"]:focus-visible { outline: 2px solid #ba4b18; }
+.model-choices { border: 1px solid #dbe3ed; padding: 16px; margin: 12px 0; min-width: 0; }
+.model-choices label { display: block; margin: 6px 0; }
+.run-log { max-height: 260px; overflow: auto; padding: 12px; background: #f0f4f9; white-space: pre-wrap; }
+.confusion-buttons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+#cost-ratio { display: block; width: 100%; margin: 16px 0; accent-color: #174d81; }
+#research-status, #scatter-status, #compare-status, #compare-model-status { padding: 12px 16px; border-radius: 6px; background: #eaf0f7; overflow-wrap: anywhere; }
+#research-status[data-kind="error"], #scatter-status[data-kind="error"], #compare-status[data-kind="error"], #compare-model-status[data-kind="error"] { color: #8e251d; background: #fceae7; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 caption { text-align: left; color: #4c5e73; margin-bottom: 10px; }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e3e9f1; }
@@ -91,6 +105,7 @@ footer { text-align: center; color: #4c5e73; font-size: 13px; padding: 12px 24px
 .prediction-result dd { font-weight: 600; }
 @media (max-width: 600px) { .prediction-result dl { grid-template-columns: 1fr; gap: 4px; } }
 .form-grid label { display: block; font-weight: 600; }
+.form-grid select { margin-left: 0; }
 .form-grid input:not([type="checkbox"]), .form-grid select { display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 10px; border: 1px solid #7d8b9c; border-radius: 6px; font: inherit; background: white; color: #17283b; }
 .form-grid input:disabled { background: #edf1f6; }
 input:focus-visible, select:focus-visible { outline: 3px solid #ba4b18; outline-offset: 2px; }
