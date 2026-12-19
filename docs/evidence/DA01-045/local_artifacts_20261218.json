@@ -1,0 +1,81 @@
+{
+  "initial_date": "2026-12-18",
+  "updated": "2026-12-19",
+  "base_main": "65de25d62eccb799727a7cff87b0d950acde0871",
+  "artifacts": [
+    {
+      "label": "Báo cáo Word",
+      "source_path": "Report\\Báo cáo Đồ án cuối kỳ.docx",
+      "repository_path": "reports/final/BaoCao_DoAn_HocMay_Nhom17.docx",
+      "sha256": "8b9e85fe1ee4cdadf3d1df3fdcdde330475efbdcfbd5419e3cf56df68959dc5b",
+      "bytes": 1050871,
+      "status": "Bản hiện có; cần người nộp duyệt cuối."
+    },
+    {
+      "label": "PowerPoint",
+      "source_path": "Report\\SlideDeck\\Slide thuyết trình Đồ án cuối kỳ .pptx",
+      "repository_path": "presentations/BaoVe_DoAn_HocMay_DA01_Nhom17.pptx",
+      "sha256": "58acd755ceb09d0fc6609b4c438e0c29f2b7a23a963cddad09de0b9e89e01a93",
+      "bytes": 958924,
+      "status": "17 slide, không Speaker Notes."
+    },
+    {
+      "label": "Tự thuật Trí",
+      "source_path": "DA01_Tri_HoSo_DongGop\\reports\\contributions\\Tự Thuật - Huỳnh Tâm Trí.docx",
+      "repository_path": "reports/contributions/Tự Thuật - Huỳnh Tâm Trí.docx",
+      "sha256": "8b85a78121a1d2d01667e5709fec1972be8741af4794d866f058c37cdc076408",
+      "bytes": 66539,
+      "status": "Có file; chờ xác nhận cá nhân và chữ ký khi nộp."
+    },
+    {
+      "label": "Tự thuật Luân",
+      "source_path": "DA01_Tri_HoSo_DongGop\\reports\\contributions\\Tự Thuật - Cao Minh Luân.docx",
+      "repository_path": "reports/contributions/Tự Thuật - Cao Minh Luân.docx",
+      "sha256": "64b2c5c20c1cab19322fb3b84abbe1170ebb8a53ba00d500e1624b49bcdc2b52",
+      "bytes": 61626,
+      "status": "Chưa có xác nhận cá nhân của Luân trong thông tin cung cấp; không coi là tự thuật đã ký."
+    },
+    {
+      "label": "Thử nghiệm 3 người ngoài nhóm",
+      "source_path": "Report\\UserStudy\\Báo Cáo Tự Thuật 3 người ngoài nhóm.docx",
+      "repository_path": "reports/user-study/BaoCao_ThuNghiem_03_NguoiDung_CHUA_XAC_NHAN.docx",
+      "sha256": "f7878ddb979ddbdc1937073a6ce55c797b13414a4a227148ac0ed671339e0865",
+      "bytes": 305830,
+      "status": "Chưa có minh chứng ba lượt thử thật và phản hồi được xác nhận; không đánh dấu hoàn thành thử nghiệm người dùng."
+    },
+    {
+      "label": "Bảng nhiệm vụ Trí",
+      "source_path": "do_an_DA01_nhom17\\reports\\planning\\Bảng phân công - Huỳnh Tâm Trí.docx",
+      "repository_path": "reports/planning/03_Nhiem_vu_Huynh_Tam_Tri_theo_ngay.docx",
+      "sha256": "6f156b804304a988d4f6520560ca7be5f501b7dd2c4e7fc32d4e31c89ce8dd41",
+      "bytes": 79704,
+      "status": "Bản dạng bảng đã được Trí kiểm tra; ngày là mốc kế hoạch."
+    },
+    {
+      "label": "Bảng nhiệm vụ Luân",
+      "source_path": "do_an_DA01_nhom17\\reports\\planning\\Bảng phân công - Cao Minh Luân.docx",
+      "repository_path": "reports/planning/04_Nhiem_vu_Cao_Minh_Luan_theo_ngay.docx",
+      "sha256": "70e59dccbf9fe6051d30e9597b2511f7f28cbe5a827a768e7992be85f839db9f",
+      "bytes": 75743,
+      "status": "Bản dạng bảng đã được Trí kiểm tra; không xác nhận người được giao đã làm đủ."
+    },
+    {
+      "label": "Kịch bản slide",
+      "source_path": "Report\\Kịch bản thuyết trình slide.docx",
+      "repository_path": "presentations/scripts/KichBan_ThuyetTrinh_Slide.docx",
+      "sha256": "164063dcf95d554381dce2aae976c1aef67ae00e9cb63dce7cd97b8bfbb0868b",
+      "bytes": 43522,
+      "status": "Đồng bộ 17 slide; 12 phút 40 giây gồm demo 5 phút."
+    },
+    {
+      "label": "Kịch bản Web Demo",
+      "source_path": "Report\\DemoScript\\KichBan_Demo_Web_DA01_5Phut_20261208_205745.docx",
+      "repository_path": "presentations/scripts/KichBan_Demo_Web_DA01_5Phut.docx",
+      "sha256": "9f105acbe5abc720dcb86eac95b607b9f0d5d1ba82817650b82ddac14caa11eb",
+      "bytes": 46795,
+      "status": "Đồng bộ lệnh chạy .venv và phần thao tác 5 phút."
+    }
+  ],
+  "prepared_only": true,
+  "commit_or_push_performed": false
+}
